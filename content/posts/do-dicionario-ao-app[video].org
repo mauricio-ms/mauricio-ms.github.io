@@ -1,0 +1,329 @@
+#+TITLE: Do dicionário ao App: Como digitalizar um dicionário em PDF utilizando Compiladores
+#+DATE: <2024-08-11>
+#+COVER: /blog/do-dicionario-ao-app/cover.jpg
+
+Fala, pessoal! Eu sou o Maurício, seja bem-vindo ao canal Vida em 8 Bits!
+
+No vídeo de hoje eu vou te contar a saga de como eu digitalizei um PDF de um dicionário de Inglês para criar um app de estudo de vocabulário usando… compiladores.
+
+Faz muitos anos que não tenho dificuldades pra ler livros técnicos em Inglês. E tem um motivo: o vocabulário desses livros é bem específico. Uma vez que você entende os termos principais, dá pra seguir tranquilo.
+
+Mas a história muda completamente de figura quando o assunto é literatura, filosofia, história ou economia. Sempre que eu começo a estudar um novo tema, me vejo parando mil vezes durante a leitura pra procurar traduções. Eu costumo usar tradutores online, e normalmente aprendo novas palavras sem grandes dificuldades.
+
+Só que… tem um grupo pequeno de palavras que simplesmente não entram na minha cabeça. Eu procuro a mesma palavra várias vezes antes de lembrar o que ela significa. Ou pior, eu lembro que já procurei por aquela palavra, mas ainda assim não lembro do significado.
+
+Tentei resolver isso fazendo listas de palavras, mas percebi logo que era ineficiente. Então meu instinto de programador falou mais alto: "automatiza isso aí!"
+
+A maneira mais eficiente que encontrei pra continuar lendo sem perder o foco foi usando apps de tradução. Então o que eu precisava era de um app parecido, mas com memória. Um que lembrasse quais palavras eu tenho mais dificuldade e que me ajudasse a treinar esse vocabulário.
+
+A ideia geral do app seria:
+- Replicar a experiência dos apps de tradução que já uso;
+- Possuir a funcionalidade de treinamento.
+
+Estruturei o treinamento da seguinte maneira:
+Cada vez que você pesquisa uma palavra, ela é enviada pra uma lista especial que eu chamei de Limbo — basicamente um purgatório de palavras que você ainda está tentando memorizar.
+Na tela de treinamento, o app apresenta essas palavras, e cada acerto ou erro atualiza um contador. A ideia é simples: quanto mais você acerta, menor esse contador fica. Quando ele chega a zero, a palavra é considerada “aprendida” e sai do Limbo.
+
+Tecnicamente, a implementação de um app como esse é simples. Dá pra usar alguma API de tradução - de alguma plataforma tradicional, ou já que estamos em tempos de IA, de alguma API baseada em um Large Language Model. Mas eu queria algo que atendesse dois requisitos:
+
+- O aplicativo não deve gerar custos financeiros;
+- A implementação tem que ser divertida 🥸.
+
+Bem, a implementação via API não cumpre nenhum desses requisitos 😅 ... integração via API é o dia-a-dia de todo programador WEB, é boring.
+
+Não demorei muito pra perceber que o que eu precisava era de um simples dicionário, e não de um sistema de tradução completo, já que o meu foco é traduzir palavras isoladas, não sentenças completas. Esta constatação simplificou MUITO o problema.
+
+Com o escopo definido, a próxima etapa era conseguir os dados — e no meu caso, os dados eram um dicionário. Procurei versões digitalizadas pela internet, mas não encontrei nada realmente completo ou adequado pro que eu precisava.
+
+Então decidi: vou digitalizar um dicionário eu mesmo.
+
+Primeiro, eu precisava converter o PDF de algum dicionário para texto puro.
+Aí, a partir desse texto, era simplesmente uma questão de gerar uma estrutura de dados onde cada entrada do dicionário (palavra) se liga a uma lista de traduções - um simples Map.
+
+# Screen: Transformando PDF em texto
+
+Tentei não perder muito nessa parte usando ferramentas online, mas me deparei com um problema, dicionários são divididos em 2 colunas, e estas ferramentas não entendem isso, elas esperam arquivos normais sem subdivisão em uma mesma página:
+
+#+DOWNLOADED: screenshot @ 2024-07-06 17:52:50
+#+CAPTION: Estrutura básica de um dicionário
+#+ATTR_HTML: :alt Estrutura básica de um dicionário
+[[file:Transformando_PDF_em_texto/2024-07-06_17-52-50_screenshot.png]]
+
+O que eu precisava era extrair, página por página, mas primeiro o texto da coluna da esquerda, depois o da direita. A biblioteca [[https://itextpdf.com/][iText]] resolve isso facilmente, basta definir as áreas de cada coluna  — como se você desenhasse retângulos em volta delas. Aqui está a classe Java que implementei — ela define as margens e a largura da página e faz a extração com base nessas áreas.
+
+#+begin_src java
+  import com.itextpdf.text.Rectangle;
+  import com.itextpdf.text.pdf.PdfReader;
+  import com.itextpdf.text.pdf.parser.*;
+
+  import java.io.FileOutputStream;
+  import java.io.IOException;
+
+  class PdfConverter {
+      private static final byte[] NL = "\n".getBytes();
+
+      private static final int VERTICAL_MARGIN = 38;
+      private static final int X_MAX = 432;
+      private static final int Y_MAX = 663;
+  	
+      public void convertToText(int startPage, int endPage) throws IOException {
+          PdfReader reader = new PdfReader("input-file.pdf");
+          float middlePdfPage = ((float) X_MAX / 2) + 2;
+          var leftColumn = new Rectangle(0, VERTICAL_MARGIN, middlePdfPage, Y_MAX - VERTICAL_MARGIN);
+          var rightColumn = new Rectangle(middlePdfPage, VERTICAL_MARGIN, X_MAX, Y_MAX - VERTICAL_MARGIN);
+
+          try (var outStream = new FileOutputStream("out-file.txt")) {
+              for (int i = startPage; i <= endPage; i++) {
+                  outStream.write(extractText(reader, leftColumn, i).getBytes());
+                  outStream.write(NL);
+                  outStream.write(extractText(reader, rightColumn, i).getBytes());
+                  outStream.write(NL);
+              }
+          }
+      }
+
+      private String extractText(PdfReader reader, Rectangle region, int pageNumber) throws IOException {
+          RenderFilter[] filter = {new RegionTextRenderFilter(region)};
+  	  var extractionStrategy = new LocationTextExtractionStrategy(); 
+          var strategy = new FilteredTextRenderListener(extractionStrategy, filter);
+          return PdfTextExtractor.getTextFromPage(reader, pageNumber, strategy);
+      }
+  }
+#+end_src
+
+# Screen: Estruturando o texto em um mapa de traduções
+
+É aqui que começa a parte divertida. 😄
+
+Dicionários têm uma estrutura muito bem definida. Cientistas da computação sabem há decadas como analisar este tipo de texto: com compiladores!
+
+Um exemplo disso são linguagens de programação, independente de qual você utilize, por trás dela sempre haverá um compilador ou um interpretador.
+
+Bora entender como um compilador funciona!
+
+Computadores não entendem seus ifs e elses, no nível da execução só entendem 0s e 1s. Linguagens compiladas precisam de um compilador para transformar seu programa em uma linguagem de máquina que o computador possa executar. Isso significa que, antes da rodar o seu programa, todo o código-fonte precisa ser traduzido (ou seja, compilado) para uma linguagem de mais baixo nível.
+
+Compiladores completos realizam a tradução da linguagem de origem para uma linguagem de montagem como Assembly. Mas acontece que, existem compiladores extremamente maduros para linguagens como C, então não faz muito sentido toda nova linguagem de programação implementar um compilador do zero, uma abordagem mais simples e extremamente eficiente é realizar a tradução para uma linguagem intermediária como o próprio C, para aproveitar compiladores extremamente otimizados - como o GCC ou o Clang - para gerar o Assembly final com alta performance.
+
+Já no caso de linguagens interpretadas, a lógica é diferente, não existe um compilador, mas sim um interpretador que analisa e executa cada comando fornecido para a geração de um resultado.
+
+Um elemento fundamental para compiladores e interpretadores são as gramáticas. São elas que definem como as estruturas das linguagens de programação são estruturadas. A partir das regras da gramática, o compilador constrói uma estrutura de dados para representar o código-fonte: a /Syntax Tree/.
+
+Um bom exemplo pra visualizar isso é o JSON. Em linguagens como JavaScript, parece que "funciona por mágica", mas não é mágica, é um /parser/ ancorado em uma gramática fazendo o trabalho duro.
+
+Pra entender melhor tudo isso, vamos olhar uma gramática simples para representar arquivos JSON (Parr, 2013):
+
+#+begin_src antlr
+  json: object
+  	| array
+  	;
+
+  object: '{' pair (',' pair)* '}'
+  	  | '{' '}' // empty object
+  	  ;
+  pair: STRING ':' value ;
+
+  array: '[' value (',' value)* ']'
+  	 | '[' ']' // empty array
+  	 ;
+
+  value: STRING
+  	 | NUMBER
+  	 | object // recursion
+  	 | array  // recursion
+  	 | 'true' // keywords
+  	 | 'false'
+  	 | 'null'
+  	 ;     
+#+end_src
+
+Nessa gramática conseguimos ver claramente os principais elementos de um objeto JSON:
+
+- O símbolo =json= representa o próprio objeto composto de outros objetos ou arrays;
+- O =object= é uma estrutura entre chaves que pode conter 0 ou mais pares chave-valor;
+- O =array= é uma estrutura entre colchetes que pode conter 0 ou mais valores;
+- E por fim o =value= representa os valores primitivos, ou de forma recursiva outro objeto ou array.
+  
+Com a gramática definida, o trabalho do compilador é analisar o programa para garantir o cumprimento da estrutura definida na gramática. Depois disso, ele pode gerrar o código equivalente em outra linguagem - seja Assembly, C, bytecode, etc.
+
+Esse processo de análise e tradução é feito por diferentes componentes dentro do compilador, e a gente vai passar por eles com a ajuda de um clássico que todo mundo da área conhece: o temido Livro do Dragão 🐉🔥 (Aho et al., 2006).
+
+Vamos começar olhando para o primeiro estágio da compilação: o analisador léxico. Ele é responsável por processar o texto do programa original e quebrá-lo em unidades menores chamadas tokens. Cada token tem a forma =<token, valor>=, onde o valor aponta para uma entrada em uma tabela de símbolos - uma estrutura de dados usada durante todas as fases do compilador para armazenar informações sobre variáveis, funções e outros elementos do código.
+
+Nesse exemplo de código, o analisador léxico geraria essa sequência de tokens:
+*Exemplo*:
+Código-fonte: =price = base + rate * 15=
+Tokens: =<id,1> <=> <id,2> <+> <id,3> <*> <15>=
+
+Com os tokens gerados, entra em cena o analisador sintático. Ele organiza os tokens em uma estrutura em árvore — a Syntax Tree — que representa a estrutura gramatical do programa. Syntax Trees são muito utilizadas por editores e IDEs, para apontar erros de sintaxe.
+
+A Syntax Tree para o exemplo que a gente viu, estrutura o código de uma forma que garanta =rate * 15=  seja resolvido antes de somar com =base=, respeitando a precedência dos operadores.
+
+#+CAPTION: Exemplo de Syntax Tree
+#+ATTR_HTML: :alt Exemplo de Syntax Tree
+[[file:Estruturando_o_texto_em_um_mapa_de_traduções/assignment-example.png]]
+
+Agora é o momento do analisador semântico. Ele usa tanto a tabela de símbolos quanto a Syntax Tree para garantir a consistência semântica do programa. Isso inclui checar tipos de dados e aplicar promoções de tipo, se a linguagem permitir.
+
+Por exemplo: se a variável =rate= for um =float=, o número =15=, que é =int=, precisa ser promovido para =float= também, garantindo consistência. O analisador semântico faz isso enriquecendo a Syntax Tree:
+
+#+CAPTION: Exemplo de Syntax Tree com promoção de tipo
+#+ATTR_HTML: :alt Exemplo de Syntax Tree com promoção de tipo
+[[file:Estruturando_o_texto_em_um_mapa_de_traduções/assignment-type-promotion-example.png]]
+
+Com a /Syntax Tree/ pronta, é chegado o momento da geração de código. Este código utiliza uma representação intermediária que deve ser simples de produzir e de converter em código de linguagem de montagem. O grande objetivo aqui é simplificar para tornar eficientes os próximos componentes do compilador. Um tipo comum de representação intermediária é o código de três endereços: uma sequência de instruções /assembly-like/ com três operandos por instrução.
+
+Para e trecho de código, temos a conversão de =15= para =float=, a multiplicação desse valor por =rate=, a soma do resultado com =base=, e por fim a atribuição do resultado à variável =price=.
+
+#+begin_src asm
+  t1 = intToFloat(15)
+  t2 = id3 * t1
+  t3 = id2 + t2
+  id1 = t3
+#+end_src
+
+Agora entra em jogo a otimização de código, que busca gerar um código mais eficiente. Por exemplo, se a conversão para =float= puder ser feita diretamente com o número literal, o código pode ser simplificado reduzindo o número de instruções necessárias:
+
+#+begin_src asm
+  t1 = id3 * 15.0
+  id1 = id2 + t1
+#+end_src
+
+Por fim, temos a geração de código, onde o compilador traduz o código intermediário para a linguagem de destino — que pode ser um Assembly como esse:
+
+#+begin_src asm
+  LDF  R2, id3
+  MULF R2, R2, #15.0
+  LDF  R1, id2
+  ADDF R1, R1, R2
+  STD id1, R1
+#+end_src
+
+Não criemos pânico, se você anda com o seu Assembly meio enferrujado, não é muito complicado, cada instrução trabalha com registradores (como =R1= e =R2=), o =F= apenas indica que são operações com ponto flutuante. O primeiro operando é sempre o destino da operação.
+
+Então, o vamor armazenado no endereço de memória referenciado por =id3= é carregado no registrador =R2=;
+=R2= é multiplicado pela constante =15=, armazenando o resultado no próprio =R2=;
+O valor armazendo em =id2= é carregado no registrador =R1=;
+=R1= é somado com =R2=, armazenando o resultado em =R1=;
+Por fim, o valor do registrador =R1= é armazenado no endereço de memória referenciado por =id1=.
+
+E assim o compilador transforma aquele código fonte simples em algo que a máquina consegue executar!
+
+# Screen: De volta ao dicionário
+Depois de uma enorme tangente, vamos voltar ao dicionário.
+
+Obviamente, eu não escrevi um compilador do zero, eu não preciso. Já existem muitas ferramentas para auxiliar nesse processo. A minha escolha foi o ANTLR, um projeto muito conhecido no mundo Java. Ele gera parsers automaticamente a partir de uma gramática. O ANTRL permite a geração de /parsers/ para a tradução, execução ou processamento de arquivos de texto estruturado ou binários. Tudo o que você precisa fornecer é uma gramática, a partir disso a ferramenta gera um /parser/ baseado em /Design Patterns/ como o /Visitor/ que pode ser utilizado para a solução do problema, como por exemplo: gerar um mapa de traduções.
+
+Para a criação da gramática, precisamos identificar a estrutura do dicionário, a partir de um primeiro exemplo já identificamos alguns elementos - a palavra de origem, sua classe gramatical, o contexto, tradução:
+#+DOWNLOADED: screenshot @ 2024-07-06 19:57:57
+#+CAPTION: Exemplo de uma entrada de um dicionário
+#+ATTR_HTML: :alt Exemplo de uma entrada de um dicionário
+[[file:Estruturando_o_texto_em_um_mapa_de_traduções/2024-07-06_19-57-57_screenshot.png]]
+
+Estamos interessados na plavra de origem e tradução. Por sorte, tudo o que não interessa para é demarcado com um =;= facilitando a definição da gramática. A partir dessa estrutura podemos definir uma gramática inicial na linguagem utilizada pelo ANTLR:
+
+#+begin_src antlr
+  grammar EnPtDictionary;
+
+  compilationUnit: (entry '\n'?)* EOF ;
+
+  entry: enWord context? grammaticalClass ptWord examples ;
+
+  context: '(' .*? ')' ;
+
+  grammaticalClass: 'adj' 'adv'?
+                  | 'adj' 'pp'?
+                  | 'adv'
+                  | 'npr' 'adj'?
+                  | 'n' 'adj'?
+                  | 'pp' 'adj'?
+                  | 'prep'
+                  | 'vr'
+                  | 'vt' ('/' 'vi')?
+                  | 'vt' (',' 'vi')?
+                  | 'vt' ('/' 'vr')?
+                  | 'vt' (',' 'vr')?
+                  | 'vi'
+                  ;
+
+  enWord: word ;
+  ptWord: word SEX? ;
+  word: WORD | '\n' ;
+
+  examples: ';' .*? '.' '\n'
+          | '.' '\n'
+          ;
+
+  NUMBER: DIGIT+ ;
+  fragment DIGIT: '0'..'9' ;
+
+  SEX: 'm' (',' 'f')? | 'f' ;
+  COMMA: ',' ;
+  WORD: [a-zA-Z]+ ;
+
+  WS: [ \t\r]+ -> skip ;
+#+end_src
+
+Alguns elementos, como contexto por exemplo, não aparecem em todas as entradas do dicionário, para esses casos podemos utilizar o caractere =?= para marcar como opcional.
+
+Depois, com exemplos de múltiplas traduções, percebi que precisava tratar listas de palavras separadas por vírgula. Fiz ajustes na gramática e pronto: agora dava pra capturar várias traduções por palavra.
+
+Com mais um exemplo, percebi que uma tradução não era o suficiente, precisamos de uma lista de traduções, que é nada mais que palavras separadas por vírgula:
+#+DOWNLOADED: screenshot @ 2024-07-06 20:25:20
+#+CAPTION: Exemplo de uma entrada de um dicionário com múltiplas traduções
+#+ATTR_HTML: :alt Exemplo de uma entrada de um dicionário com múltiplas traduções
+[[file:Estruturando_o_texto_em_um_mapa_de_traduções/2024-07-06_20-25-20_screenshot.png]]
+
+Um pequeno ajuste na gramática e pronto: agora podemos extrair várias traduções por palavra:
+#+begin_src antlr
+  entry: enWord context? grammaticalClass ptWord+ examples ;
+  word: WORD | COMMA | '\n' ;
+  COMMA: ',' ;
+#+end_src
+
+Aqui estou simplificando ao máximo e incluindo a vírgula como uma palavra, sendo assim, no /parser/ será necessário remover palavras que são vírgulas. Isto poderia ser tratado na gramática, mas é útil para demonstrar que a gramática não precisa estar perfeita para resolver o seu problema, muita coisa pode ser resolvida no /parser/.
+
+Após algumas iterações melhorando a gramática e você terá uma que atenda as suas necessidades. Detalhes sangrentos como o tratamento de caracteres especiais deixei de fora dos exemplos para facilitar o entendimento. A implementação completa você encontra no meu [[https://github.com/mauricio-ms/dictionary-parser][GitHub]].
+
+Com a gramática pronta podemos gerar o /parser/:
+
+#+begin_src shell
+  java -cp "/tools/antlr-4.13.1-complete.jar:$CLASSPATH" org.antlr.v4.Tool -visitor -o ../src/main/java/antlr -package antlr EnPtGrammar
+#+end_src
+
+Após a execução do comando, você terá a seguinte estrutura:
+#+DOWNLOADED: screenshot @ 2024-07-06 20:51:19
+#+CAPTION: Estrutura do projeto após a compilação da gramática
+#+ATTR_HTML: :alt Estrutura do projeto após a compilação da gramática
+[[file:Estruturando_o_texto_em_um_mapa_de_traduções/2024-07-06_20-51-19_screenshot.png]]
+
+De todos estes arquivos, o que realmente interessa é a classe Java =EnPtDicionaryBaseVisitor=, que é uma implementação padrão do /parser/. Para cada elemento da gramática você vai encontrar um método com a assinatura =visitElement(var cx)= que podemos sobreescrever:
+
+#+begin_src java
+  class EnPtDictionary extends EnPtDictionaryBaseVisitor<Void> {
+      @Override
+      public Void visitEntry(EnPtDictionaryParser.EntryContext ctx) {
+          String enWord = ctx.enWord().getText();
+          List<String> ptWords = ctx.ptWord().stream()
+  			.map(RuleContext::getText)
+  			.toList();
+          return super.visitEntry(ctx);
+      }
+  }
+#+end_src
+
+E Voilá, agora para cada entrada do dicionário, temos acesso a palavra de origem e a lista de traduções, podemos realizar qualquer processamento necessário não tratado na gramática - como a remoção das vírgulas - e então colocar os resultados em um mapa. Um arquivo JSON pode ser criado a partir desse mapa para servir como base de dados do app, que pode rodar completamente offline.
+
+Se você chegou até aqui e está se perguntando se o tal aplicativo foi de fato criado, sim, foi, e tá sendo super útil nas minhas leituras 📚.
+
+Esse foi só um exemplo de como é possível aplicar conceitos de compiladores em problemas do dia a dia. Basta utilizar a sua criatividade.
+
+Se curtiu a ideia, o código completo tá lá no meu GitHub, e tem um post no blog, todos os links estão na descrição. Não esquece de sentar o dedo no like, se inscrever e configurar o sino para não perder as próximas aventuras.
+
+Isso é tudo pessoal 🐰🥕!
+
+*Referências*
+
+Parr, T. (2013). Definitive ANTLR 4 Reference (2nd ed.). Pragmatic Programmers.
+
+Aho, A. V., Lam, M. S., Sethi, R., & Ullman, J. D. (2006). Compilers: Principles, techniques, and tools (2nd ed.). Pearson.

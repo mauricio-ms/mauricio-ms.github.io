@@ -187,7 +187,7 @@ Em cada operação:
 - O =F= indica que a operação trabalha com operandos de ponto flutuante.
 
 ** De volta ao dicionário
-Com uma visão geral de compiladores, voltemo-nos agora ao dicionário. Obviamente não criei um compilador do zero, utilizei ferramentas existentes para me auxiliar neste processo. Uma ferramenta muito conhecida no mundo Java é o [[https://www.antlr.org/][ANTLR]]. O ANTRL permite a geração de /parsers/ para a tradução, execução ou processamento de arquivos de texto estruturado ou binários. Tudo o que o ANTLR precisa é de uma gramática, a partir disso a ferramenta gera um /parser/ baseado em /Design Patterns/ como o /Visitor/ que pode ser utilizado para a solução do problema, como por exemplo: gerar um mapa de traduções.
+Com uma visão geral de compiladores, voltemo-nos agora ao dicionário. Obviamente não criei um compilador do zero, utilizei ferramentas existentes para me auxiliar neste processo. Uma ferramenta muito conhecida no mundo Java é o [[https://www.antlr.org/][ANTLR]]. O ANTLR permite a geração de /parsers/ para a tradução, execução ou processamento de arquivos de texto estruturado ou binários. Tudo o que o ANTLR precisa é de uma gramática, a partir disso a ferramenta gera um /parser/ baseado em /Design Patterns/ como o /Visitor/ que pode ser utilizado para a solução do problema, como por exemplo: gerar um mapa de traduções.
 
 Para a criação da gramática, é preciso identificar a estrutura do dicionário, vejamos um exemplo:
 #+DOWNLOADED: screenshot @ 2024-07-06 19:57:57
