@@ -1,3 +1,7 @@
+# Claude Instructions
+
+Use `AGENTS.md` for repository-specific agent instructions.
+
 # Temporary files
 
 Use `.scratch/` in the repository root for temporary work, including scratch

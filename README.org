@@ -1,4 +1,25 @@
-# BLOG
+#+TITLE: Vida em 8 Bits Blog
+
+Static blog generated from Org files with Emacs Lisp. Sources live in =content/=,
+static assets in =assets/=, and the generated site deployed to GitHub Pages in
+=public/=.
+
+* Project Structure
+
+- =content/index.org= - home page source.
+- =content/404.org= - not-found page source.
+- =content/blog.org= - generated blog index; do not edit by hand.
+- =content/posts/*.org= - blog post sources.
+- =content/posts/<post-slug>/= - images and other assets for a specific post.
+- =assets/= - global CSS, JS, images and fonts copied into the output.
+- =templates/= - HTML templates for pages, articles, cards, header and footer.
+- =site-data.el= - shared post metadata, draft detection and date labels.
+- =site-render.el= - template rendering and blog cards.
+- =generate-blog-page.el= - regenerates =content/blog.org= from post metadata.
+- =build-site.el= - publishes Org content and assets into the output directory.
+- =build.sh= - full rebuild wrapper.
+- =tests/check_site.py= - validates the generated output.
+- =public/= - generated output deployed to GitHub Pages.
 
 * Build and preview
 
