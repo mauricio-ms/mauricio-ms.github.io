@@ -25,8 +25,8 @@
                 (blog/escape (substring title (+ split 2))) "</span>")
       (blog/escape title))))
 
-(defun blog/card (post index &optional featured heading-level)
-  "Render POST as card INDEX, optionally FEATURED."
+(defun blog/card (post &optional featured heading-level)
+  "Render POST as a card, optionally FEATURED."
   (let* ((title (plist-get post :title))
          (cover (plist-get post :cover))
          (visual (if (string-empty-p cover)
@@ -44,7 +44,6 @@
       (cons "class" (if featured "post-card featured-post" "post-card"))
       (cons "url" (blog/escape (plist-get post :url)))
       (cons "visual" visual)
-      (cons "number" (format "%02d" index))
       (cons "date" (blog/escape (plist-get post :date)))
       (cons "date-label" (blog/date-label (plist-get post :date) t))
       (cons "heading-tag" (if (equal heading-level 3) "h3" "h2"))
@@ -54,5 +53,5 @@
 (defun blog/cards (posts &optional heading-level)
   "Render POSTS with the latest post featured."
   (cl-loop for post in posts for index from 1
-           concat (blog/card post index (= index 1) heading-level)))
+           concat (blog/card post (= index 1) heading-level)))
 (provide 'site-render)
