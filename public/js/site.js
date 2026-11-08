@@ -6,7 +6,7 @@
     theme = theme === 'light' ? 'light' : 'dark';
     root.dataset.theme = theme;
     var label = theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro';
-    button.setAttribute('aria-label', label);
+    button.setAttribute('aria-checked', theme === 'light' ? 'true' : 'false');
     button.title = label;
     button.hidden = false;
     if (persist) {
