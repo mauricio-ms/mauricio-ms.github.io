@@ -1,4 +1,5 @@
 #+TITLE: Do dicionário ao App: Como digitalizar um dicionário em PDF utilizando Compiladores
+#+DRAFT: t
 #+DATE: <2024-08-11>
 #+COVER: /blog/do-dicionario-ao-app/cover.jpg
 

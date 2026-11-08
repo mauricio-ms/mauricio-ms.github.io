@@ -1,5 +1,63 @@
 # BLOG
 
-=M-x httpd-serve-directory= - Start blog locally
+* Build and preview
+
+The blog is authored in Org and exported with Emacs. Emacs with Org and the
+=htmlize= package is required. The build uses =.packages/=; if htmlize is missing,
+the publisher installs it from MELPA. No Node build step is required.
+
+Build the tracked output for GitHub Pages:
+
+#+begin_src sh
+./build.sh
+#+end_src
+
+Build an isolated preview without changing =public/=:
+
+#+begin_src sh
+BLOG_OUTPUT_DIR=/tmp/vida-blog-ui-preview ./build.sh
+python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/vida-blog-ui-preview
+#+end_src
+
+Validate the generated routes, local assets and heading anchors with:
+
+#+begin_src sh
+python3 tests/check_site.py /tmp/vida-blog-ui-preview
+#+end_src
+
+Open http://127.0.0.1:8765. Emacs users can also serve the output directory with
+=M-x httpd-serve-directory=.
+
+The build overwrites generated files and removes known draft HTML pages. It does
+not recursively delete the output directory. Use a fresh preview directory when
+checking a clean build. =BLOG_SITE_URL= optionally overrides the canonical origin;
+it defaults to =https://vidaem8bits.com=. Assets always use local root-relative URLs.
+
+* Authoring
+
+Posts live in =content/posts/*.org=. Use =TITLE=, =DATE=, optional =COVER= and
+=DESCRIPTION= keywords. =DESCRIPTION= supplies the card excerpt and page metadata.
+Set =#+DRAFT: t= to exclude a post from the listing and publication. The existing
+=[video].org= script is also excluded for compatibility.
+
+=site-data.el= supplies shared metadata. =generate-blog-page.el= generates
+=content/blog.org=. Edit post metadata or =templates/card.html= instead of editing
+the generated list. =build-site.el= exports full Org content through =templates/=.
+
+* UI
+
+The header uses the glasses character from the existing transparent logo. The
+theme control switches between dark and cream, remembers the choice across
+pages, and supports keyboard input. The initial theme is dark; reading works
+without JavaScript.
+
+Styles live in =assets/css/site.css= and =assets/css/code.css=. Theme behavior is
+in =assets/js/site.js=. Fonts and images are served locally.
 
 Analytics: https://clicky.com/
+
+* Publication
+
+The GitHub Actions workflow publishes the committed =public/= directory to
+=gh-pages= on pushes to =master=. It currently does not run the build. Regenerate
+and review =public/= before publishing source changes.

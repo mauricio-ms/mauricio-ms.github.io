@@ -1,4 +1,5 @@
-#+title: Home
+#+TITLE: Vida em 8 Bits
+#+DESCRIPTION: Sistemas, compiladores, algoritmos e ferramentas. Estudos e experiências de quem aprende construindo software.
 
 Seja bem-vindo ao blog Vida em 8 Bits. Meu nome é Maurício Mussatto Scopel, sou formado em Ciência da Computação, tenho trabalhado com tecnologia por mais de 10 anos, atuei em diversos projetos em empresas brasileiras e internacionais, tenho experiência com grandes monolitos e também com sistemas distribuídos.
 
