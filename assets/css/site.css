@@ -126,7 +126,7 @@ a,button {
   gap:26px
 }
 .primary-nav>a {
-  font-size:13px;
+  font-size:14px;
   text-decoration:none;
   color:var(--muted);
   padding:10px 0;
@@ -206,7 +206,7 @@ html[data-theme=light] .theme-switch-sun {
   align-items:center
 }
 .eyebrow {
-  font:9px/1.5 Jet,monospace;
+  font:12px/1.5 Jet,monospace;
   letter-spacing:.1em;
   color:var(--muted);
   margin:0 0 22px
@@ -242,7 +242,7 @@ html[data-theme=light] .theme-switch-sun {
   text-decoration:none
 }
 .channel-eyebrow {
-  font:8px/1.5 Jet,monospace;
+  font:12px/1.5 Jet,monospace;
   color:var(--muted);
   letter-spacing:.05em;
   display:flex;
@@ -268,7 +268,7 @@ html[data-theme=light] .theme-switch-sun {
   color:var(--accent)
 }
 .channel-description {
-  font-size:12px;
+  font-size:14px;
   line-height:1.6;
   color:var(--muted);
   max-width:190px;
@@ -278,7 +278,7 @@ html[data-theme=light] .theme-switch-sun {
   display:inline-flex;
   align-items:center;
   gap:12px;
-  font-size:11px
+  font-size:14px
 }
 .channel-cta>span {
   color:var(--accent);
@@ -296,7 +296,7 @@ html[data-theme=light] .theme-switch-sun {
   border:0;
   background:transparent;
   color:var(--text);
-  font:600 12px/1.4 Aile,system-ui,sans-serif;
+  font:600 14px/1.4 Aile,system-ui,sans-serif;
   text-decoration:none
 }
 .action-link>span,.read-link>span {
@@ -320,7 +320,7 @@ html[data-theme=light] .theme-switch-sun {
   margin-bottom:25px
 }
 .section-heading .eyebrow {
-  font-size:8px;
+  font-size:12px;
   margin-bottom:10px
 }
 .section-heading h2 {
@@ -332,9 +332,11 @@ html[data-theme=light] .theme-switch-sun {
   color:var(--accent)
 }
 .post-count {
-  font:9px Jet,monospace;
+  font:12px/1.5 Jet,monospace;
   color:var(--muted);
-  margin-bottom:5px
+  margin-bottom:5px;
+  flex-shrink:0;
+  white-space:nowrap
 }
 .post-grid {
   display:grid;
@@ -385,7 +387,7 @@ html[data-theme=light] .theme-switch-sun {
   display:flex;
   gap:16px;
   align-items:center;
-  font:8px Jet,monospace;
+  font:12px/1.5 Jet,monospace;
   letter-spacing:.04em;
   color:var(--muted);
   margin-bottom:12px
@@ -408,7 +410,7 @@ html[data-theme=light] .theme-switch-sun {
 }
 .card-subtitle {
   display:block;
-  font-size:.55em;
+  font-size:max(15px,.55em);
   font-weight:400;
   line-height:1.5;
   letter-spacing:0;
@@ -416,14 +418,14 @@ html[data-theme=light] .theme-switch-sun {
   color:var(--muted)
 }
 .card-content>p {
-  font-size:14px;
+  font-size:16px;
   line-height:1.7;
   color:var(--muted);
   max-width:450px;
   margin:0 0 18px
 }
 .featured-post .card-content>p {
-  font-size:15px
+  font-size:16px
 }
 .card-image-code {
   display:flex;
@@ -442,7 +444,7 @@ html[data-theme=light] .theme-switch-sun {
   color:var(--text)
 }
 .code-art-comment {
-  font-size:10px;
+  font-size:13px;
   color:var(--muted)
 }
 .code-art b {
@@ -455,7 +457,7 @@ html[data-theme=light] .theme-switch-sun {
 }
 .code-art small {
   display:block;
-  font-size:7px;
+  font-size:12px;
   color:var(--muted);
   letter-spacing:.12em;
   margin-top:10px
@@ -470,7 +472,7 @@ html[data-theme=light] .theme-switch-sun {
 }
 .about-heading .eyebrow {
   margin-bottom:18px;
-  font-size:8px
+  font-size:12px
 }
 .about-heading h2 {
   font:600 37px/1.06 Aile,system-ui,sans-serif;
@@ -488,7 +490,7 @@ html[data-theme=light] .theme-switch-sun {
 }
 .about-copy p {
   color:var(--muted);
-  font-size:14px;
+  font-size:16px;
   line-height:1.8;
   margin:0 0 15px
 }
@@ -509,7 +511,7 @@ html[data-theme=light] .theme-switch-sun {
   letter-spacing:-.04em
 }
 .footer-identity p {
-  font-size:10px;
+  font-size:13px;
   color:var(--muted);
   margin:9px 0 0
 }
@@ -520,7 +522,7 @@ html[data-theme=light] .theme-switch-sun {
   flex-wrap:wrap
 }
 .footer-actions .action-link {
-  font-size:11px;
+  font-size:14px;
   font-weight:400;
   gap:8px;
   color:var(--muted)
@@ -533,7 +535,7 @@ html[data-theme=light] .theme-switch-sun {
   height:13px
 }
 .footer-contact {
-  font-size:11px;
+  font-size:14px;
   text-decoration:none;
   color:var(--muted);
   padding:8px 0
@@ -546,7 +548,7 @@ html[data-theme=light] .theme-switch-sun {
   padding-top:33px
 }
 .back-link {
-  font-size:11px;
+  font-size:14px;
   color:var(--muted);
   text-decoration:none
 }
@@ -554,7 +556,7 @@ html[data-theme=light] .theme-switch-sun {
   display:flex;
   gap:20px;
   align-items:center;
-  font:9px Jet,monospace;
+  font:12px/1.5 Jet,monospace;
   color:var(--muted);
   margin:40px 0 18px
 }
@@ -562,7 +564,7 @@ html[data-theme=light] .theme-switch-sun {
   color:var(--soft)
 }
 .article-meta>span {
-  font-size:8px
+  font-size:12px
 }
 .article-masthead h1 {
   font:600 clamp(38px,5.1vw,65px)/1.06 Aile,system-ui,sans-serif;
@@ -610,7 +612,7 @@ html[data-theme=light] .theme-switch-sun {
   align-self:start
 }
 .contents>p {
-  font:9px Jet,monospace;
+  font:12px/1.5 Jet,monospace;
   color:var(--muted);
   letter-spacing:.06em;
   margin:0 0 20px
@@ -622,7 +624,7 @@ html[data-theme=light] .theme-switch-sun {
 }
 .contents nav a {
   text-decoration:none;
-  font-size:11px;
+  font-size:14px;
   color:var(--muted);
   display:flex;
   gap:12px;
@@ -632,7 +634,7 @@ html[data-theme=light] .theme-switch-sun {
   color:var(--text)
 }
 .contents nav a>span {
-  font:8px Jet,monospace;
+  font:12px/1.5 Jet,monospace;
   color:var(--accent);
   padding-top:3px
 }
@@ -644,7 +646,7 @@ html[data-theme=light] .theme-switch-sun {
   margin:25px 0 17px
 }
 .contents-top {
-  font-size:10px;
+  font-size:13px;
   color:var(--muted);
   text-decoration:none
 }
@@ -693,7 +695,7 @@ html[data-theme=light] .theme-switch-sun {
   justify-content:space-between;
   padding:11px 16px;
   border-bottom:1px solid var(--line);
-  font:8px Jet,monospace;
+  font:12px/1.5 Jet,monospace;
   color:var(--muted);
   gap:15px
 }
@@ -701,7 +703,7 @@ html[data-theme=light] .theme-switch-sun {
   overflow-x:auto;
   padding:20px;
   margin:0;
-  font:12px/1.9 Jet,monospace;
+  font:14px/1.9 Jet,monospace;
   tab-size:2;
   color:var(--text)
 }
@@ -725,12 +727,12 @@ html[data-theme=light] .theme-switch-sun {
   border-radius:var(--radius)
 }
 .article-note>span {
-  font:8px Jet,monospace;
+  font:12px/1.5 Jet,monospace;
   letter-spacing:.07em;
   color:var(--soft)
 }
 .article-note>p {
-  font-size:13px;
+  font-size:14px;
   color:var(--muted);
   margin:10px 0 0;
   line-height:1.7
@@ -741,7 +743,7 @@ html[data-theme=light] .theme-switch-sun {
   margin-top:45px;
   display:flex;
   justify-content:space-between;
-  font-size:12px;
+  font-size:14px;
   gap:20px
 }
 .article-end>span {
@@ -769,7 +771,7 @@ html[data-theme=light] .theme-switch-sun {
     font-size:48px
   }
   .hero-description {
-    font-size:15px
+    font-size:16px
   }
   .featured-post {
     gap:26px
@@ -781,7 +783,7 @@ html[data-theme=light] .theme-switch-sun {
     font-size:24px
   }
   .card-meta {
-    font-size:7px;
+    font-size:12px;
     gap:12px
   }
   .article-grid {
@@ -812,7 +814,7 @@ html[data-theme=light] .theme-switch-sun {
     flex-shrink:0
   }
   .primary-nav>a {
-    font-size:12px;
+    font-size:14px;
     padding:10px 0
   }
   .theme-toggle {
@@ -825,7 +827,7 @@ html[data-theme=light] .theme-switch-sun {
     padding-block:31px 27px
   }
   .eyebrow {
-    font-size:7px;
+    font-size:12px;
     margin-bottom:17px;
     letter-spacing:.08em
   }
@@ -836,7 +838,7 @@ html[data-theme=light] .theme-switch-sun {
     letter-spacing:-.045em
   }
   .hero-description {
-    font-size:14px;
+    font-size:16px;
     line-height:1.7
   }
   .hero-channel {
@@ -849,7 +851,7 @@ html[data-theme=light] .theme-switch-sun {
     margin-top:24px
   }
   .channel-eyebrow {
-    font-size:7px;
+    font-size:12px;
     gap:7px;
     margin:0;
     grid-column:1
@@ -873,7 +875,7 @@ html[data-theme=light] .theme-switch-sun {
     grid-column:2;
     grid-row:1/span 2;
     align-self:center;
-    font-size:10px;
+    font-size:14px;
     gap:9px;
     padding-bottom:5px
   }
@@ -882,7 +884,7 @@ html[data-theme=light] .theme-switch-sun {
     height:14px
   }
   .action-link,.read-link {
-    font-size:12px
+    font-size:14px
   }
   .section-heading {
     padding-top:23px;
@@ -892,12 +894,12 @@ html[data-theme=light] .theme-switch-sun {
     font-size:26px
   }
   .section-heading .eyebrow {
-    font-size:6px;
+    font-size:12px;
     letter-spacing:.08em;
     margin-bottom:9px
   }
   .post-count {
-    font-size:8px
+    font-size:12px
   }
   .post-grid {
     display:block
@@ -920,7 +922,7 @@ html[data-theme=light] .theme-switch-sun {
     padding-top:18px
   }
   .card-meta {
-    font-size:7px;
+    font-size:12px;
     margin-bottom:10px;
     gap:20px
   }
@@ -930,15 +932,15 @@ html[data-theme=light] .theme-switch-sun {
     max-width:100%
   }
   .card-content>p,.featured-post .card-content>p {
-    font-size:14px;
+    font-size:16px;
     margin-bottom:16px
   }
   .card-subtitle {
-    font-size:.53em;
+    font-size:max(15px,.53em);
     line-height:1.5
   }
   .read-link {
-    font-size:12px
+    font-size:14px
   }
   .code-art {
     font-size:16px
@@ -955,14 +957,14 @@ html[data-theme=light] .theme-switch-sun {
     font-size:35px
   }
   .about-heading .eyebrow {
-    font-size:7px;
+    font-size:12px;
     margin-bottom:16px
   }
   .about-copy {
     margin-top:24px
   }
   .about-copy p {
-    font-size:14px
+    font-size:16px
   }
   .footer-inner {
     display:block;
@@ -972,29 +974,29 @@ html[data-theme=light] .theme-switch-sun {
     font-size:20px
   }
   .footer-identity p {
-    font-size:10px
+    font-size:13px
   }
   .footer-actions {
     margin-top:18px;
     gap:21px
   }
   .footer-actions .action-link,.footer-contact {
-    font-size:11px
+    font-size:14px
   }
   .article-masthead {
     padding-top:23px
   }
   .back-link {
-    font-size:10px
+    font-size:14px
   }
   .article-meta {
     display:block;
-    font-size:9px;
+    font-size:12px;
     margin:28px 0 15px
   }
   .article-meta>span {
     display:block;
-    font-size:7px;
+    font-size:12px;
     margin-top:9px
   }
   .article-masthead h1 {
@@ -1027,20 +1029,20 @@ html[data-theme=light] .theme-switch-sun {
     border-radius:var(--radius)
   }
   .contents>p {
-    font-size:8px;
+    font-size:12px;
     margin-bottom:12px
   }
   .contents nav {
     gap:8px
   }
   .contents nav a {
-    font-size:11px
+    font-size:14px
   }
   .contents-rule,.contents-top {
     display:none
   }
   .article-prose {
-    font-size:17px;
+    font-size:18px;
     line-height:1.8
   }
   .article-prose .article-lead {
@@ -1057,24 +1059,32 @@ html[data-theme=light] .theme-switch-sun {
     margin:26px 0
   }
   .code-block pre {
-    font-size:10px;
+    font-size:14px;
     padding:15px;
     line-height:1.8
   }
   .code-header {
-    font-size:6px;
+    font-size:12px;
     padding:10px 12px
   }
   .article-note {
     padding:17px
   }
   .article-end {
-    font-size:10px;
+    font-size:14px;
     gap:15px;
     margin-top:30px
   }
   .article-note>p {
-    font-size:12px
+    font-size:14px
+  }
+}
+@media(max-width:380px) {
+  .header-inner {
+    gap:8px
+  }
+  .primary-nav {
+    gap:12px
   }
 }
 @media(max-width:360px) {
@@ -1109,20 +1119,20 @@ html[data-theme=light] .theme-switch-sun {
     gap:23px
   }
   .primary-nav>a {
-    font-size:11px;
+    font-size:14px;
     padding:7px 0
   }
   .hero h1 {
     font-size:36px
   }
   .eyebrow {
-    font-size:6px
+    font-size:12px
   }
   .section-heading h2 {
     font-size:24px
   }
   .code-art {
-    font-size:13px
+    font-size:14px
   }
   .article-masthead h1 {
     font-size:38px
@@ -1137,7 +1147,7 @@ html[data-theme=light] .theme-switch-sun {
     font-size:16px
   }
   .channel-cta {
-    font-size:9px
+    font-size:14px
   }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -1247,7 +1257,7 @@ body > main { flex: 1; }
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
-  font: 12px/1.9 Jet, monospace;
+  font: 14px/1.9 Jet, monospace;
 }
 .article-prose :not(pre) > code {
   font-family: Jet, monospace;
@@ -1261,7 +1271,7 @@ body > main { flex: 1; }
 .article-prose .figure > p:last-child,
 .article-prose figcaption,
 .article-prose .figure-number {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
 }
@@ -1288,10 +1298,10 @@ body > main { flex: 1; }
 .article-prose sup { line-height: 0; }
 @media (max-width: 720px) {
   .listing-heading { padding-block: 31px 25px; }
-  .listing-heading > p:last-child { font-size: 14px; }
+  .listing-heading > p:last-child { font-size: 16px; }
   .listing-page { padding-bottom: 40px; }
   .not-found { padding-block: 45px 60px; }
   .contents { position: static; max-height: none; overflow: visible; }
-  .article-prose pre { padding: 16px; font-size: 11px; }
+  .article-prose pre { padding: 16px; font-size: 14px; }
   .article-prose h3 { font-size: 23px; }
 }
