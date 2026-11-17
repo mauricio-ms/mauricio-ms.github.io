@@ -5,8 +5,17 @@
 
 #+begin_export html
 <div class="post-grid">
-<a class="post-card featured-post" href="/blog/por-que-computadores-so-entendem-0s-e-1s/">
-  <div class="card-image"><img src="/blog/por-que-computadores-so-entendem-0s-e-1s/cover.png" alt="Ilustração do artigo Por que computadores só entendem 0s e 1s?" fetchpriority="high"></div>
+<a class="post-card featured-post" href="/blog/aprendendo-a-programar-em-c-o-inicio/">
+  <div class="card-image"><img src="/blog/aprendendo-a-programar-em-c-o-inicio/cover.png" alt="Ilustração do artigo Aprendendo a Programar em C - O início" fetchpriority="high"></div>
+  <div class="card-content">
+    <div class="card-meta"><time datetime="2026-08-18">18 AGO 2026</time></div>
+    <h2 class="card-title">Aprendendo a Programar em C - O início</h2>
+    <p>Uma introdução à linguagem C no estilo do primeiro capítulo do K&amp;R: hello world, compilação, variáveis, laços, entrada e saída, arrays, funções, passagem de parâmetros e escopos.</p>
+    <span class="read-link">Ler artigo <span aria-hidden="true">→</span></span>
+  </div>
+</a>
+<a class="post-card" href="/blog/por-que-computadores-so-entendem-0s-e-1s/">
+  <div class="card-image"><img src="/blog/por-que-computadores-so-entendem-0s-e-1s/cover.png" alt="Ilustração do artigo Por que computadores só entendem 0s e 1s?" loading="lazy"></div>
   <div class="card-content">
     <div class="card-meta"><time datetime="2025-12-12">12 DEZ 2025</time></div>
     <h2 class="card-title">Por que computadores só entendem 0s e 1s?</h2>
