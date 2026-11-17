@@ -1230,6 +1230,7 @@ body > main { flex: 1; }
   max-height: calc(100vh - 48px);
   overflow-y: auto;
   scrollbar-width: thin;
+  padding-right: 14px; /* room between the entries and the scrollbar */
 }
 .article-prose h2 > a,
 .article-prose h3 > a,
@@ -1326,7 +1327,7 @@ body > main { flex: 1; }
   .listing-heading > p:last-child { font-size: 16px; }
   .listing-page { padding-bottom: 40px; }
   .not-found { padding-block: 45px 60px; }
-  .contents { position: static; max-height: none; overflow: visible; }
+  .contents { position: static; max-height: none; overflow: visible; padding-right: 18px; }
   .article-prose pre { padding: 16px; font-size: 14px; }
   .article-prose h3 { font-size: 23px; }
 }
