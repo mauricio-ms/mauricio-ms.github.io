@@ -86,8 +86,10 @@ Photos: `magick in.jpg -strip -quality 85 out.jpg`.
 ## Covers
 
 The cover is `cover.png` (or `.jpg`) in the post folder. The article frame is
-16:9 and the home cards are 1.9:1, so 16:9 covers show whole. Resize to
-1280x720 when a cover is over about 500 KB.
+16:9, so a 16:9 cover shows whole there. The home cards are 1.9:1 and zoom 2.5%
+on hover, which cuts about 16 px off the top and bottom of a 640x360 drawing
+(48 px at 1920x1080); keep text clear of those strips. Resize to 1280x720 when
+a cover is over about 500 KB.
 
 A new cover is designed from the post's content, in a style that fits its
 subject. Do not copy the style of another post's cover: the home page shows the
