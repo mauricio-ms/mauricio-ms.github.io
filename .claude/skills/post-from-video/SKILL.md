@@ -21,7 +21,9 @@ ai-jail), one folder per video, `<N>-<slug>/`.
   (`grep -rIl`), and ask the user when nothing turns up.
 - **Cover:** `<video>/0<n>_cover/` (older videos: `<video>/cover/`). These
   folders hold several versions, candidates and drafts. Ask which one to use
-  unless the user named it; do not pick the newest file on your own.
+  unless the user named it; do not pick the newest file on your own. A folder
+  with a single version holds only the YouTube thumbnail: do not reuse it, make
+  a blog cover from the post's content (step 3).
 - **Images:** `<video>/images/`, `<video>/drawings/` (Xournal++ `.xopp`,
   exportable with `xournalpp`) and `00_content/assets/` (mapped to transcript
   lines in `assets/README.md`). Prefer the author's own diagrams and generated
@@ -55,9 +57,17 @@ table of contents.
 ### The narration is verbatim
 
 The user rejects edits to the narration, even corrections of real factual
-errors. Keep the wording, numbers, informal style and typos exactly as in the
-transcript. Check facts if useful, but report doubts (facts, spelling) in the
-final message and apply only the fixes the user approves.
+errors. Keep the wording, numbers and informal style exactly as in the
+transcript.
+
+Typos and grammar errors are fixed, but only after the user confirms them:
+list every fix as `from → to` (`ínicio` → `início`, `destinada à funções` →
+`destinada a funções`) and apply the confirmed ones through `APPROVED_FIXES`.
+Check facts if useful, but report doubts about facts and code without changing
+them unless the user asks.
+
+Links to other posts are the one addition to the prose (`CLAUDE.md`, "Linking
+posts"); add them through `APPROVED_FIXES` too.
 
 Only add structure:
 
@@ -93,7 +103,8 @@ python3 -I .claude/skills/post-from-video/scripts/check_narration.py <transcript
 ```
 
 The check compares the prose of both files and prints every difference. Only
-lines moved into code blocks, lists or tables, and approved fixes, may differ.
+lines moved into code blocks, lists or tables, confirmed fixes and links may
+differ.
 
 ### Org pitfalls in this build
 
@@ -111,6 +122,29 @@ Keep files small, in the post folder:
 - **Cover:** copy the chosen file as `cover.png` (or `.jpg`). Resize to
   1280x720 only when it is over about 500 KB. The article frame is 16:9, like a
   YouTube thumbnail, and cards are 1.9:1, so 16:9 covers show whole.
+- **New cover** (when the channel has only the YouTube thumbnail): design one
+  from the post's content, in a style that fits its subject. Do not copy the
+  style of another post's cover: the home page shows the covers side by side,
+  and a repeated style makes the grid monotonous. Look at the existing
+  `content/posts/*/cover.*` first. Propose three or four distinct ideas, in
+  words with a rough sketch, and let the user choose. The user may pick one, or
+  ask to render a few of them in `.scratch/covers/` to compare. Do not install a
+  cover before the user chooses. Keep to the blog's 8-bit identity: pixel font,
+  the site palette (`assets/css/site.css`), the banner's yellow, and the pixel
+  avatar (`assets/img/vida-em-8-bits-me.piskel`, a 32x32 PNG in base64 inside
+  the JSON). Draw with ImageMagick at 640x360 with `+antialias` and scale 3x
+  with `-sample 300%`, which keeps every pixel crisp. Pillow is not installed.
+  The channel's pixel font, Press Start 2P, is not installed either, and Google
+  Fonts and GitHub fail at the ai-jail proxy, but npm works:
+
+  ```sh
+  mkdir -p .scratch/fonts && curl -sSL https://registry.npmjs.org/@fontsource/press-start-2p/-/press-start-2p-5.3.0.tgz \
+    | tar -xz -C .scratch/fonts --strip-components=2 package/files/press-start-2p-latin-400-normal.woff
+  ```
+
+  Its accented capitals render as lowercase (`Í` looks like `í`). With
+  `-gravity`, `-annotate` aligns each string by its own top, so glyphs placed
+  one by one need `+gravity` and a baseline `y`.
 - **Diagrams from video frames:**
   `magick in.png -trim +repage -bordercolor white -border 40 -resize '900x>' -strip out.png`
 - **Photos:** `magick in.jpg -strip -quality 85 out.jpg`
@@ -127,6 +161,9 @@ Keep files small, in the post folder:
 4. In the final message, include:
    - the transcript path;
    - the cover and date used;
+   - the typo and grammar fixes, as a `from → to` list to confirm (or, once
+     confirmed, applied);
+   - the links added to other posts;
    - every doubt left unapplied.
 
 Do not commit unless asked. A commit that publishes the post also needs a

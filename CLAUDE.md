@@ -12,6 +12,10 @@ Only create or save preview images and screenshots when the user explicitly asks
 for them. Store requested previews in `.scratch/` so they can be opened directly
 from the workspace. Do not automatically save previews for routine changes.
 
+Anything temporary meant for the user to look at or choose from, such as cover
+options, drafts or previews, also goes in `.scratch/`, never in a system temp
+directory or the session scratchpad. Give the user the paths.
+
 # YouTube channel
 
 This blog is the companion site for the Vida em 8 Bits YouTube channel,
@@ -21,6 +25,14 @@ a separate git repository, `~/Personal/development/projects/canal`.
 
 To create a post from a video, use the `post-from-video` skill
 (`.claude/skills/post-from-video/`).
+
+# Linking posts
+
+Cite the blog's other posts wherever a post mentions their subject, such as a
+previous video or a concept another post explains, in every post, not only
+those made from videos. Link the mention itself with a relative Org link,
+`[[../<slug>/][texto]]`; `tests/check_site.py` fails on links whose target
+does not exist. List the links you added in the final message.
 
 # Local preview
 

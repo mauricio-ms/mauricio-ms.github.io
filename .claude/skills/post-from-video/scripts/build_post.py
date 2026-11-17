@@ -19,7 +19,8 @@ HEADER = """#+TITLE: TODO
 #+VIDEO: https://youtu.be/TODO
 """
 
-# Fixes the user approved, as (old, new); each old text must occur once.
+# Fixes the user confirmed (typos, grammar) and links to other posts, as
+# (old, new); each old text must occur once.
 APPROVED_FIXES = []
 
 
