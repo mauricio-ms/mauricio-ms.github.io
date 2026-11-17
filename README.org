@@ -77,7 +77,7 @@ without JavaScript.
 Styles live in =assets/css/site.css= and =assets/css/code.css=. Theme behavior is
 in =assets/js/site.js=. Fonts and images are served locally.
 
-Analytics: https://clicky.com/
+Analytics: GoatCounter, https://vidaem8bits.goatcounter.com/
 
 * Publication
 
