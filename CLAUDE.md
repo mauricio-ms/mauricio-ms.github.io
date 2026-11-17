@@ -16,15 +16,11 @@ from the workspace. Do not automatically save previews for routine changes.
 
 This blog is the companion site for the Vida em 8 Bits YouTube channel,
 https://www.youtube.com/@vidaem8bits. The home hero (`templates/home.html`) and
-the footer (`templates/footer.html`) link to it.
+the footer (`templates/footer.html`) link to it. Video production files live in
+a separate git repository, `~/Personal/development/projects/canal`.
 
-Video production files live outside this repo, in its own git repository at
-`~/Personal/development/projects/canal`: one folder per video (Kdenlive
-projects, footage, covers, descriptions), plus shared assets and scripts. See its
-`CLAUDE.md` and `README.org` for details. When a post has a matching video, the
-video script is kept here as `content/posts/<slug>[video].org`, which the build
-never publishes, and the published post sets `#+VIDEO: <YouTube URL>` so the
-article page embeds the video at the top of the post.
+To create a post from a video, use the `post-from-video` skill
+(`.claude/skills/post-from-video/`).
 
 # Local preview
 

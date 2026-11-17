@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Build a blog post from a video transcript without touching the narration.
+
+Copy to .scratch/, fill in HEADER, APPROVED_FIXES and build(), then run:
+
+    python3 -I .scratch/build_post.py <transcript.org> content/posts/<slug>.org
+
+Every operation finds its place by the start of a transcript line and fails
+when that start is missing or not unique.
+"""
+import re
+import sys
+from pathlib import Path
+
+HEADER = """#+TITLE: TODO
+#+DATE: <YYYY-MM-DD>
+#+DESCRIPTION: TODO
+#+COVER: /blog/TODO/cover.png
+#+VIDEO: https://youtu.be/TODO
+"""
+
+# Fixes the user approved, as (old, new); each old text must occur once.
+APPROVED_FIXES = []
+
+
+def build(post):
+    """Structural operations only. Examples from the 0s e 1s post:
+
+    post.heading("Estamos acostumados a manipular números", "Sistemas de numeração")
+    post.wrap("12 / 2 = 6, resto 0", 4)
+    post.header_row("| AND |")
+    post.pairs_table("  16: 20", ":", ("Decimal", "Octal"))
+    post.as_list("01 significa", "10 significa", "11 significa", "00 não")
+    post.image("Um relé consiste de um switch", "rele.png",
+               "Um relé controlando uma lâmpada",
+               "Diagrama de um relé com um switch e uma lâmpada")
+    """
+
+
+class Post:
+    def __init__(self, lines):
+        self.lines = lines
+
+    def find(self, prefix):
+        hits = [i for i, line in enumerate(self.lines) if line.startswith(prefix)]
+        assert len(hits) == 1, f"{prefix!r} matches lines {hits}"
+        return hits[0]
+
+    def wrap(self, prefix, count):
+        """Put COUNT lines, from the one starting with PREFIX, in a text block."""
+        i = self.find(prefix)
+        block = self.lines[i:i + count]
+        self.lines[i:i + count] = ["", "#+begin_src text", *block, "#+end_src", ""]
+
+    def heading(self, prefix, title, level=1):
+        i = self.find(prefix)
+        self.lines[i:i] = ["", f"{'*' * level} {title}", ""]
+
+    def header_row(self, prefix):
+        """Mark the table row starting with PREFIX as the header."""
+        i = self.find(prefix)
+        columns = self.lines[i].strip().strip("|").count("|") + 1
+        self.lines[i:i + 1] = ["", self.lines[i], "|" + "+".join(["---"] * columns) + "|"]
+
+    def pairs_table(self, last_entry, sep, headers):
+        """Turn the text block ending in LAST_ENTRY, made of `key SEP value`
+        lines, into a table of HEADERS shown as two side-by-side halves."""
+        end = self.find(last_entry)
+        start = max(i for i in range(end) if self.lines[i].startswith("#+begin_src"))
+        assert self.lines[end + 1] == "#+end_src", "LAST_ENTRY must end its block"
+        entries = [tuple(part.strip() for part in line.split(sep, 1))
+                   for line in self.lines[start + 1:end + 1]]
+        half = (len(entries) + 1) // 2
+        row = lambda cells: "| " + " | ".join(cells) + " |"
+        rows = [row(headers * 2), "|" + "+".join(["---"] * len(headers) * 2) + "|"]
+        for i in range(half):
+            right = entries[i + half] if i + half < len(entries) else ("",) * len(headers)
+            rows.append(row((*entries[i], *right)))
+        self.lines[start:end + 2] = ["", *rows, ""]
+
+    def table(self, prefix, count, rows):
+        """Replace COUNT loose lines with ROWS (first row is the header).
+        The cells must hold exactly the transcript's text."""
+        i = self.find(prefix)
+        row = lambda cells: "| " + " | ".join(cells) + " |"
+        out = [row(rows[0]), "|" + "+".join(["---"] * len(rows[0])) + "|"]
+        out += [row(cells) for cells in rows[1:]]
+        self.lines[i:i + count] = ["", *out, ""]
+
+    def as_list(self, *prefixes):
+        for prefix in prefixes:
+            i = self.find(prefix)
+            self.lines[i] = "- " + self.lines[i]
+
+    def image(self, prefix, name, caption, alt, before=False):
+        """Add an image after (or BEFORE) the line starting with PREFIX."""
+        i = self.find(prefix) + (0 if before else 1)
+        self.lines[i:i] = ["", f"#+CAPTION: {caption}", f"#+ATTR_HTML: :alt {alt}",
+                           f"[[file:{name}]]", ""]
+
+    def render(self):
+        text = "\n".join(self.lines).strip("\n")
+        return re.sub(r"\n{3,}", "\n\n", text) + "\n"
+
+
+def load(path):
+    text = Path(path).read_text()
+    for old, new in APPROVED_FIXES:
+        assert text.count(old) == 1, f"{old!r} must occur once"
+        text = text.replace(old, new)
+    lines, in_block = [], False
+    for line in text.rstrip("\n").split("\n"):
+        lower = line.lower()
+        if lower.startswith("#+begin_"):
+            in_block = True
+        elif lower.startswith("#+end_"):
+            in_block = False
+        elif not in_block and (
+                lower.startswith(("#+options", "#+property", "#+title"))
+                or line == "#" or line.startswith("# ")):
+            continue  # transcript production lines, not narration
+        lines.append(line)
+    return lines
+
+
+def main():
+    if len(sys.argv) != 3:
+        raise SystemExit("usage: build_post.py <transcript.org> <post.org>")
+    post = Post(load(sys.argv[1]))
+    build(post)
+    Path(sys.argv[2]).write_text(HEADER + "\n" + post.render())
+
+
+if __name__ == "__main__":
+    main()
