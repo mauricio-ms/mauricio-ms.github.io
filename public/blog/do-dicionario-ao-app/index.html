@@ -66,7 +66,7 @@
 <figure class="article-cover"><img src="/blog/do-dicionario-ao-app/cover.png" alt="Capa do artigo Do dicionário ao App: Como digitalizar um dicionário em PDF utilizando Compiladores" fetchpriority="high"></figure>
     </div>
     <div class="article-grid site-wrap">
-<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#org7392cb9"><span>01</span>Transformando PDF em texto</a><a href="#org5b31712"><span>02</span>Estruturando o texto em um mapa de traduções</a><a href="#org28bb1ac"><span>03</span>Analisador Léxico:</a><a href="#org6caaf1b"><span>04</span>Analisador Sintático:</a><a href="#orgf9e2fa4"><span>05</span>Analisador Semântico:</a><a href="#orgf9a54c3"><span>06</span>Geração de código intermediário:</a><a href="#org2795750"><span>07</span>Otimização de código:</a><a href="#orgfbb69b9"><span>08</span>Geração de código:</a><a href="#org4774e3c"><span>09</span>De volta ao dicionário</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
+<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#org034b3be"><span>01</span>Transformando PDF em texto</a><a href="#orgc57725d"><span>02</span>Estruturando o texto em um mapa de traduções</a><a href="#org7a4e3ec"><span>03</span>Analisador Léxico:</a><a href="#orgc9507ea"><span>04</span>Analisador Sintático:</a><a href="#org0094f60"><span>05</span>Analisador Semântico:</a><a href="#orge642289"><span>06</span>Geração de código intermediário:</a><a href="#orgd0f47d6"><span>07</span>Otimização de código:</a><a href="#org773b7ad"><span>08</span>Geração de código:</a><a href="#org0765922"><span>09</span>De volta ao dicionário</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
       <div class="article-prose">
 <figure class="article-video"><iframe src="https://www.youtube-nocookie.com/embed/dse7AP6iaDo" title="Vídeo do artigo Do dicionário ao App: Como digitalizar um dicionário em PDF utilizando Compiladores" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>
         <p>
@@ -109,15 +109,15 @@ Bem, a implementação via API não se encaixa em nenhum destes requisitos 😅.
 <li><code>entrada do dicionário =&gt; lista de traduções</code>.</li>
 </ul></li>
 </ul>
-<div id="outline-container-org7392cb9" class="outline-2">
-<h2 id="org7392cb9"><a href="#org7392cb9">Transformando PDF em texto</a></h2>
-<div class="outline-text-2" id="text-org7392cb9">
+<div id="outline-container-org034b3be" class="outline-2">
+<h2 id="org034b3be"><a href="#org034b3be">Transformando PDF em texto</a></h2>
+<div class="outline-text-2" id="text-org034b3be">
 <p>
 Tentei não perder muito tempo com esta etapa recorrendo a ferramentas online, mas não demorei muito para perceber um problema, dicionários são divididos em 2 colunas, e estas ferramentas não entendem isso:
 </p>
 
 
-<div id="org851083a" class="figure">
+<div id="org93d0538" class="figure">
 <p><img src="Transformando_PDF_em_texto/2024-07-06_17-52-50_screenshot.png" alt="Estrutura básica de um dicionário" />
 </p>
 <p><span class="figure-number">Figura 1: </span>Estrutura básica de um dicionário</p>
@@ -169,9 +169,9 @@ O texto é gerado considerando arquivos normais sem subdivisão em um mesma pág
 </div>
 </div>
 </div>
-<div id="outline-container-org5b31712" class="outline-2">
-<h2 id="org5b31712"><a href="#org5b31712">Estruturando o texto em um mapa de traduções</a></h2>
-<div class="outline-text-2" id="text-org5b31712">
+<div id="outline-container-orgc57725d" class="outline-2">
+<h2 id="orgc57725d"><a href="#orgc57725d">Estruturando o texto em um mapa de traduções</a></h2>
+<div class="outline-text-2" id="text-orgc57725d">
 <p>
 É nesta etapa que a diversão começa. Dicionários tem uma estrutura muito bem definida e cientistas da computação sabem há décadas como analisar este tipo de texto: compiladores. Um exemplo disso são linguagens de programação, independente de qual você utilize, por trás dela sempre haverá um compilador ou um interpretador.
 </p>
@@ -233,9 +233,9 @@ Na gramática acima podemos visualizar os elementos de um objeto JSON:
 Com a gramática definida, o compilador precisa analisar o programa para garantir que este respeita a estrutura definida na gramática e realizar a tradução para a linguagem destino. Este trabalho é definido em um conjunto de componentes que vamos analisar brevemente com a ajuda do temido livro do dragão 🐉🔥 (Aho et al., 2006).
 </p>
 </div>
-<div id="outline-container-org28bb1ac" class="outline-3">
-<h3 id="org28bb1ac"><a href="#org28bb1ac">Analisador Léxico:</a></h3>
-<div class="outline-text-3" id="text-org28bb1ac">
+<div id="outline-container-org7a4e3ec" class="outline-3">
+<h3 id="org7a4e3ec"><a href="#org7a4e3ec">Analisador Léxico:</a></h3>
+<div class="outline-text-3" id="text-org7a4e3ec">
 <p>
 O analisador léxico é o primeiro componente de um compilador, ele é responsável pelo processamento do texto do programa na linguagem de origem. A saída deste componente é um conjunto de tokens na estrutura: <code>&lt;token,value&gt;</code>.
 </p>
@@ -257,9 +257,9 @@ Onde cada <code>token</code> é um símbolo abstrato e <code>value</code> aponta
 </p>
 </div>
 </div>
-<div id="outline-container-org6caaf1b" class="outline-3">
-<h3 id="org6caaf1b"><a href="#org6caaf1b">Analisador Sintático:</a></h3>
-<div class="outline-text-3" id="text-org6caaf1b">
+<div id="outline-container-orgc9507ea" class="outline-3">
+<h3 id="orgc9507ea"><a href="#orgc9507ea">Analisador Sintático:</a></h3>
+<div class="outline-text-3" id="text-orgc9507ea">
 <p>
 A partir dos tokens gerados pelo analisador léxico, o analisador sintático gera uma <i>Syntax Tree</i> para representar a estrutura do programa. <i>Syntax Tree's</i> são amplamente utilizadas por IDE's e editores de texto para apontarem erros de sintaxe.
 </p>
@@ -269,16 +269,16 @@ A <i>Syntax Tree</i> do exemplo acima pode ser representada da seguinte forma:
 </p>
 
 
-<div id="org3a3be6e" class="figure">
+<div id="org2af3379" class="figure">
 <p><img src="Estruturando_o_texto_em_um_mapa_de_traduções/assignment-example.png" alt="Exemplo de Syntax Tree" />
 </p>
 <p><span class="figure-number">Figura 2: </span>Exemplo de Syntax Tree</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf9e2fa4" class="outline-3">
-<h3 id="orgf9e2fa4"><a href="#orgf9e2fa4">Analisador Semântico:</a></h3>
-<div class="outline-text-3" id="text-orgf9e2fa4">
+<div id="outline-container-org0094f60" class="outline-3">
+<h3 id="org0094f60"><a href="#org0094f60">Analisador Semântico:</a></h3>
+<div class="outline-text-3" id="text-org0094f60">
 <p>
 O analisador semântico utiliza os dados armazendos na <i>Symbol table</i> e a <i>Syntax Tree</i> para analisar a consistência semântica do programa de acordo com a definição da linguagem na gramática. Esta etapa realiza tarefas como checagem de tipos e promoção de tipos - caso a linguagem sendo analisada permita.
 </p>
@@ -288,16 +288,16 @@ Se a variável <code>rate</code> do exemplo fosse do tipo ponto flutuante, a <i>
 </p>
 
 
-<div id="orgc4c446c" class="figure">
+<div id="org13f5043" class="figure">
 <p><img src="Estruturando_o_texto_em_um_mapa_de_traduções/assignment-type-promotion-example.png" alt="Exemplo de Syntax Tree com promoção de tipo" />
 </p>
 <p><span class="figure-number">Figura 3: </span>Exemplo de Syntax Tree com promoção de tipo</p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf9a54c3" class="outline-3">
-<h3 id="orgf9a54c3"><a href="#orgf9a54c3">Geração de código intermediário:</a></h3>
-<div class="outline-text-3" id="text-orgf9a54c3">
+<div id="outline-container-orge642289" class="outline-3">
+<h3 id="orge642289"><a href="#orge642289">Geração de código intermediário:</a></h3>
+<div class="outline-text-3" id="text-orge642289">
 <p>
 Com a <i>Syntax Tree</i> pronta, é chegado o momento de produzir código em uma representação intermediária. Este código deve ser simples de produzir e de converter em código de linguagem de montagem, de modo a simplificar e tornar eficientes os próximos componentes do compilador. Um tipo comum de representação intermediária é o código de três endereços: uma sequência de instruções <i>assembly-like</i> com três operandos por instrução.
 </p>
@@ -315,9 +315,9 @@ A representação em código de três endereços para o exemplo seria algo assim
 </div>
 </div>
 </div>
-<div id="outline-container-org2795750" class="outline-3">
-<h3 id="org2795750"><a href="#org2795750">Otimização de código:</a></h3>
-<div class="outline-text-3" id="text-org2795750">
+<div id="outline-container-orgd0f47d6" class="outline-3">
+<h3 id="orgd0f47d6"><a href="#orgd0f47d6">Otimização de código:</a></h3>
+<div class="outline-text-3" id="text-orgd0f47d6">
 <p>
 A partir da representação intermediária, inúmeras otimizações podem ser aplicadas de forma a tornar o código mais eficiente.
 </p>
@@ -333,9 +333,9 @@ Seguindo com o exemplo, o conjunto de instruções gerado na etapa anterior pode
 </div>
 </div>
 </div>
-<div id="outline-container-orgfbb69b9" class="outline-3">
-<h3 id="orgfbb69b9"><a href="#orgfbb69b9">Geração de código:</a></h3>
-<div class="outline-text-3" id="text-orgfbb69b9">
+<div id="outline-container-org773b7ad" class="outline-3">
+<h3 id="org773b7ad"><a href="#org773b7ad">Geração de código:</a></h3>
+<div class="outline-text-3" id="text-org773b7ad">
 <p>
 Com o código intermediário otimizado, é hora da geração do código na linguagem destino. Caso esta seja linguagem de montagem, o código gerado poderia ser um Assembly como este:
 </p>
@@ -358,9 +358,9 @@ Em cada operação:
 </ul>
 </div>
 </div>
-<div id="outline-container-org4774e3c" class="outline-3">
-<h3 id="org4774e3c"><a href="#org4774e3c">De volta ao dicionário</a></h3>
-<div class="outline-text-3" id="text-org4774e3c">
+<div id="outline-container-org0765922" class="outline-3">
+<h3 id="org0765922"><a href="#org0765922">De volta ao dicionário</a></h3>
+<div class="outline-text-3" id="text-org0765922">
 <p>
 Com uma visão geral de compiladores, voltemo-nos agora ao dicionário. Obviamente não criei um compilador do zero, utilizei ferramentas existentes para me auxiliar neste processo. Uma ferramenta muito conhecida no mundo Java é o <a href="https://www.antlr.org/">ANTLR</a>. O ANTLR permite a geração de <i>parsers</i> para a tradução, execução ou processamento de arquivos de texto estruturado ou binários. Tudo o que o ANTLR precisa é de uma gramática, a partir disso a ferramenta gera um <i>parser</i> baseado em <i>Design Patterns</i> como o <i>Visitor</i> que pode ser utilizado para a solução do problema, como por exemplo: gerar um mapa de traduções.
 </p>
@@ -369,7 +369,7 @@ Com uma visão geral de compiladores, voltemo-nos agora ao dicionário. Obviamen
 Para a criação da gramática, é preciso identificar a estrutura do dicionário, vejamos um exemplo:
 </p>
 
-<div id="org79a019a" class="figure">
+<div id="orgb0452f3" class="figure">
 <p><img src="Estruturando_o_texto_em_um_mapa_de_traduções/2024-07-06_19-57-57_screenshot.png" alt="Exemplo de uma entrada de um dicionário" />
 </p>
 <p><span class="figure-number">Figura 4: </span>Exemplo de uma entrada de um dicionário</p>
@@ -447,7 +447,7 @@ Elementos como sexo e contexto não aparecem em todas as entradas do dicionário
 Com mais um exemplo, percebemos que uma palavra de tradução não é o suficente, precisamos de uma lista de traduções, que é nada mais que palavras separadas por vírgula:
 </p>
 
-<div id="org69c7755" class="figure">
+<div id="orgde0baa1" class="figure">
 <p><img src="Estruturando_o_texto_em_um_mapa_de_traduções/2024-07-06_20-25-20_screenshot.png" alt="Exemplo de uma entrada de um dicionário com múltiplas traduções" />
 </p>
 <p><span class="figure-number">Figura 5: </span>Exemplo de uma entrada de um dicionário com múltiplas traduções</p>
@@ -491,7 +491,7 @@ Com a gramática pronta podemos gerar o <i>parser</i>:
 Após a execução do comando, você terá a seguinte estrutura:
 </p>
 
-<div id="org1f2a45e" class="figure">
+<div id="org49c8fc9" class="figure">
 <p><img src="Estruturando_o_texto_em_um_mapa_de_traduções/2024-07-06_20-51-19_screenshot.png" alt="Estrutura do projeto após a compilação da gramática" />
 </p>
 <p><span class="figure-number">Figura 6: </span>Estrutura do projeto após a compilação da gramática</p>

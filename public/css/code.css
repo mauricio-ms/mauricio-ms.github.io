@@ -27,6 +27,11 @@ html[data-theme="light"] {
 .org-warning, .org-error { color: var(--syntax-warning); }
 .org-variable-name, .org-antlr-default { color: inherit; }
 .org-org-document-info, .org-org-document-info-keyword { color: var(--syntax-comment); }
+.org-diff-added, .org-diff-indicator-added { color: var(--syntax-string); }
+.org-diff-removed, .org-diff-indicator-removed { color: var(--syntax-warning); }
+.org-diff-header, .org-diff-hunk-header { color: var(--syntax-type); }
+.org-diff-file-header { color: var(--syntax-type); font-weight: 700; }
+.org-diff-context { color: inherit; }
 .org-bold { font-weight: 700; }
 .org-italic { font-style: italic; }
 .org-underline { text-decoration: underline; }
