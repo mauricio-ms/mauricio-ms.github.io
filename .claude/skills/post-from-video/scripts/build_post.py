@@ -12,11 +12,13 @@ import re
 import sys
 from pathlib import Path
 
+DIAGRAMS = Path(__file__).resolve().parent / "diagrams"  # the post's SVG files
+FIGURE = "Figura {n}"  # placeholder, numbered in document order by render()
+
 HEADER = """#+TITLE: TODO
 #+DATE: <YYYY-MM-DD>
 #+DESCRIPTION: TODO
 #+COVER: /blog/TODO/cover.png
-#+VIDEO: https://youtu.be/TODO
 """
 
 # Fixes the user confirmed (typos, grammar) and links to other posts, as
@@ -35,6 +37,12 @@ def build(post):
     post.image("Um relé consiste de um switch", "rele.png",
                "Um relé controlando uma lâmpada",
                "Diagrama de um relé com um switch e uma lâmpada")
+
+    From the ColdCard post:
+
+    post.figure("O conceito de entradas e saídas", "utxo.svg",
+                "Bob paga 0,1 BTC para Alice com duas entradas e recebe o troco")
+    post.dedent("  --- a/shared/seed.py")  # diff-mode needs the lines unindented
     """
 
 
@@ -46,6 +54,21 @@ class Post:
         hits = [i for i, line in enumerate(self.lines) if line.startswith(prefix)]
         assert len(hits) == 1, f"{prefix!r} matches lines {hits}"
         return hits[0]
+
+    def block(self, prefix):
+        """Return the (begin, end) line indexes of the block holding PREFIX."""
+        i = self.find(prefix)
+        begin = max(j for j in range(i) if self.lines[j].lower().startswith("#+begin_"))
+        end = next(j for j in range(i, len(self.lines))
+                   if self.lines[j].lower().startswith("#+end_"))
+        return begin, end
+
+    def dedent(self, prefix):
+        """Strip the common indentation of the block holding PREFIX."""
+        begin, end = self.block(prefix)
+        body = self.lines[begin + 1:end]
+        cut = min(len(line) - len(line.lstrip(" ")) for line in body if line.strip())
+        self.lines[begin + 1:end] = [line[cut:] for line in body]
 
     def wrap(self, prefix, count):
         """Put COUNT lines, from the one starting with PREFIX, in a text block."""
@@ -93,6 +116,17 @@ class Post:
             i = self.find(prefix)
             self.lines[i] = "- " + self.lines[i]
 
+    def figure(self, prefix, svg, caption):
+        """Add the inline SVG in DIAGRAMS/SVG as a numbered figure after PREFIX,
+        in the markup Org gives image figures (render() fills in the number).
+        The svg's <title> is the alt text; see CLAUDE.md, "Images"."""
+        i = self.find(prefix) + 1
+        body = (DIAGRAMS / svg).read_text().rstrip("\n").split("\n")
+        self.lines[i:i] = ["", "#+begin_export html", '<div class="figure">',
+                           '<div class="diagram">', *body, "</div>",
+                           f'<p><span class="figure-number">{FIGURE}: </span>{caption}</p>',
+                           "</div>", "#+end_export", ""]
+
     def image(self, prefix, name, caption, alt, before=False):
         """Add an image after (or BEFORE) the line starting with PREFIX."""
         i = self.find(prefix) + (0 if before else 1)
@@ -101,6 +135,10 @@ class Post:
 
     def render(self):
         text = "\n".join(self.lines).strip("\n")
+        assert FIGURE not in text or "[[file:" not in text, \
+            "Org numbers its own images apart from the SVG figures: use one kind"
+        count = iter(range(1, text.count(FIGURE) + 1))
+        text = re.sub(re.escape(FIGURE), lambda _: f"Figura {next(count)}", text)
         return re.sub(r"\n{3,}", "\n\n", text) + "\n"
 
 

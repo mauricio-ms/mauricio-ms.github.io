@@ -1,12 +1,17 @@
 ---
 name: post-from-video
-description: Create a blog post from a Vida em 8 Bits YouTube video, using the narration transcript, cover and images in the channel repo (~/Personal/development/projects/canal). Use when the user asks to create, write or publish a post for a video.
+description: Create a blog post from a Vida em 8 Bits YouTube video, using the narration transcript, cover and images in the channel repo (~/Personal/development/projects/canal), and add the video to it once it is on YouTube. Use when the user asks to create, write or publish a post for a video, or sends the YouTube link of a video whose post is already published.
 ---
 
 # Post from a video
 
 The blog is the companion site of the YouTube channel. A post made from a video
 is the video's narration, kept verbatim, with the video embedded above it.
+
+The post goes live before the video: the video's YouTube description links to
+the post, so the post must exist first, and the video URL does not exist yet.
+Publish without the video (step 5), then add it when the user sends the link
+(step 6).
 
 This skill covers what is particular to videos. `CLAUDE.md` ("Writing posts")
 has what applies to every post: the file and header, fixing the author's text,
@@ -33,12 +38,13 @@ ai-jail), one folder per video, `<N>-<slug>/`.
   lines in `assets/README.md`). Prefer the author's own diagrams and generated
   images. Third-party images need their license (`description.org`,
   `licenses/`); ask before using them.
-- **Date:** the day the video was posted on YouTube, never the day the post is
+- **Date:** the day the video goes up on YouTube, never the day the post is
   written. `published/<YYYY-MM-DD>/` folders record it for some videos, not all.
   Ask the user when the video has no dated folder.
-- **YouTube URL:** ask the user. YouTube is unreachable from ai-jail (yt-dlp and
-  web fetches fail at the proxy) and the channel repo stores no video links. It
-  goes in `#+VIDEO:`.
+- **YouTube URL:** usually there is none yet, so do not wait for it: the post
+  is published without `#+VIDEO:` (step 5). If the video is already up, ask for
+  the link. YouTube is unreachable from ai-jail (yt-dlp and web fetches fail at
+  the proxy) and the channel repo stores no video links.
 
 ## 2. Write the post
 
@@ -89,8 +95,12 @@ differ.
 
 - **Chosen cover:** copy it as `cover.png` (or `.jpg`), sized as `CLAUDE.md`
   ("Covers") says.
-- **Diagrams from video frames:**
-  `magick in.png -trim +repage -bordercolor white -border 40 -resize '900x>' -strip out.png`
+- **The video's diagrams:** redraw them as inline SVG (`CLAUDE.md`, "Images")
+  instead of using frames of the video. Keep the video's layout, labels and
+  arrows and change only the style; the user rejected a redesign: "i want it
+  similar just changed in style". Find each drawing in the export
+  (`*_vstudio/output.mp4`, by the `@draw-board` times in `project.json`) and
+  copy its structure.
 
 ## 4. Check and preview
 
@@ -103,3 +113,24 @@ describes. In the final message, include:
   confirmed, applied);
 - the links added to other posts;
 - every doubt left unapplied.
+
+## 5. Publish without the video
+
+When the user asks to publish, follow `CLAUDE.md` ("Checking a post"): a
+`./build.sh` into `public/`, then commit the post, its folder,
+`content/blog.org` and `public/`. Give the user the post's public URL,
+`https://vidaem8bits.com/blog/<slug>/`, for the YouTube description.
+
+From here on the committed post is the source: the build script in `.scratch/`
+was only for the first draft and may be gone.
+
+## 6. Add the video
+
+When the user sends the YouTube link of a published post:
+
+1. Add `#+VIDEO: <link>` to the post's header, after `#+COVER:`. Change nothing
+   else in the post.
+2. Rebuild the preview and run the checks in `CLAUDE.md`; the post's HTML must
+   now have the `article-video` iframe with the right video ID.
+3. Give the user the preview URL, and commit (with a `./build.sh` into
+   `public/`) when asked.

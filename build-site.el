@@ -12,6 +12,21 @@
   (require 'htmlize))
 (require 'ox-publish)
 (require 'ox-html)
+(require 'diff-mode)
+
+(define-derived-mode git-log-mode fundamental-mode "Git-Log"
+  "Color `git log --stat' output in `#+begin_src git-log' blocks."
+  (setq-local font-lock-defaults
+              '((("^\\(commit\\) \\([0-9a-f]+\\)"
+                  (1 font-lock-keyword-face) (2 font-lock-constant-face))
+                 ("^\\(?:Author\\|Commit\\|Date\\|Merge\\):" . font-lock-keyword-face)
+                 ("<[^>\n]+@[^>\n]+>" . font-lock-string-face)
+                 ("^    .+" . font-lock-function-name-face)
+                 ("^ \\([^ |\n][^|\n]*?\\) +| +\\([0-9]+\\) \\(\\+*\\)\\(-*\\)$"
+                  (1 font-lock-type-face) (2 font-lock-constant-face)
+                  (3 'diff-added) (4 'diff-removed))
+                 ("^ \\(?:\\.\\.\\.\\|[0-9]+ files? changed\\).*" . font-lock-comment-face))
+                t)))
 
 (defconst blog/output-directory
   (file-name-as-directory

@@ -21,6 +21,53 @@ Anything temporary meant for the user to look at or choose from, such as cover
 options, drafts or previews, also goes in `.scratch/`, never in a system temp
 directory or the session scratchpad. Give the user the paths.
 
+# Memories
+
+A memory is a handoff note that lets a later session pick up unfinished work.
+In this repository, "create a memory" (or "save where we are") means writing
+`.scratch/memories/<slug>.md`, not Claude Code's built-in memory. The slug names
+the task (`post-o-ataque-da-coldcard.md`). If a memory for the task exists,
+update it instead of starting another.
+
+Write it so a session with no context can resume without asking again what was
+already decided. Use repo-relative paths, quote the user's decisions, and keep
+only what the files and git history do not show. Scratch artifacts the work
+depends on need the script or command that regenerates them, saved in
+`.scratch/`.
+
+```markdown
+# <Task>
+
+Status: in progress | waiting on the user | done
+Updated: <YYYY-MM-DD>
+Skill: <skill in use, if any>
+
+## Goal
+What the finished work is, in one or two sentences.
+
+## Decisions
+What the user chose, quoted when useful, so it is not asked again.
+
+## State
+What exists now: files created or changed, what is uncommitted, scratch
+artifacts and the commands that rebuild them, and the last checks run.
+
+## Waiting on the user
+Each open question, with the options already shown.
+
+## Next steps
+Ordered and concrete; each step names the file or command.
+
+## Notes
+Doubts, pitfalls, and anything a new session would otherwise rediscover.
+```
+
+To continue from a memory, read it; when the user names none, list
+`.scratch/memories/` and ask if more than one is unfinished. Check that its
+State still holds (`git status`, the listed files), then resume from "Waiting on
+the user" (ask those questions again) or "Next steps". Keep the file updated as
+the work moves, and delete it once the work is committed or dropped.
+
 # YouTube channel
 
 This blog is the companion site for the Vida em 8 Bits YouTube channel,
@@ -83,6 +130,16 @@ Keep files small, in the post folder. Give each image a `#+CAPTION:` and an
 `#+ATTR_HTML: :alt`, short and in Portuguese, describing only the image.
 Photos: `magick in.jpg -strip -quality 85 out.jpg`.
 
+Diagrams are drawn as inline SVG, not pasted as frames or screenshots, so they
+follow the light/dark theme. Each one is an `#+begin_export html` block holding
+`<div class="figure"><div class="diagram"><svg class="dg">…</svg></div><p>caption</p></div>`,
+styled by the `.dg` classes in `assets/css/site.css` (`box`, `wire`, `tip`,
+`mark`, `lbl`, `acc`, `math`). Give the svg its natural `width` and `height`, a
+`min-width` when it is wider than about 400 px (phones then scroll it),
+`role="img"` and a `<title>` with the alt text. Number the captions by hand
+(`<span class="figure-number">Figura N: </span>`): Org numbers only its own
+images, so a post that mixes both gets duplicate numbers.
+
 ## Covers
 
 The cover is `cover.png` (or `.jpg`) in the post folder. The article frame is
@@ -121,7 +178,7 @@ by one need `+gravity` and a baseline `y`.
 1. `BLOG_OUTPUT_DIR=.scratch/preview ./build.sh` regenerates `content/blog.org`
    and the site. Then run `python3 tests/check_site.py .scratch/preview`.
 2. Inspect the post's HTML for stray markup: no `<del>`, only intended `<i>` and
-   `<b>`, every `<img>`, the expected number of `<table>`, and the
+   `<b>`, every `<img>` and `<svg class="dg">`, the expected number of `<table>`, and the
    `article-video` iframe when the post has `#+VIDEO:`.
 3. Start the local preview (below) and give the user each post's URL.
 
