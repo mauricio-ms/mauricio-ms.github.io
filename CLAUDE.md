@@ -2,6 +2,11 @@
 
 Use `AGENTS.md` for repository-specific agent instructions.
 
+Guidance that is not tied to one skill belongs in this file, not in a skill, so
+every task can use it. A skill keeps only its own workflow and points here for
+the rest. When a skill gains a rule that also applies outside it, move the rule
+here.
+
 # Temporary files
 
 Use `.scratch/` in the repository root for temporary work, including scratch
@@ -26,13 +31,102 @@ a separate git repository, `~/Personal/development/projects/canal`.
 To create a post from a video, use the `post-from-video` skill
 (`.claude/skills/post-from-video/`).
 
-# Linking posts
+# Writing posts
+
+A post is `content/posts/<slug>.org`, where the slug is the title lowercased,
+without accents, words joined by hyphens
+(`por-que-computadores-so-entendem-0s-e-1s`). Its assets go in
+`content/posts/<slug>/` and are linked by bare name, `[[file:rele.png]]`.
+
+```org
+#+TITLE: Por que computadores só entendem 0s e 1s?
+#+DATE: <2025-12-12>
+#+DESCRIPTION: One sentence; it becomes the card excerpt and page metadata.
+#+COVER: /blog/<slug>/cover.png
+#+VIDEO: https://youtu.be/fsUhCkr79Ys
+```
+
+`#+VIDEO:` is optional. It takes a youtu.be, watch?v=, shorts or embed link, or
+a bare ID, and the article page embeds it (youtube-nocookie) at the top of the
+text, beside the table of contents.
+
+## Fixing the author's text
+
+Typos and grammar errors are fixed, but only after the user confirms them: list
+every fix as `from → to` (`ínicio` → `início`, `destinada à funções` →
+`destinada a funções`) and apply only the confirmed ones. Check facts if useful,
+but report doubts about facts and code without changing them unless the user
+asks.
+
+## Linking posts
 
 Cite the blog's other posts wherever a post mentions their subject, such as a
-previous video or a concept another post explains, in every post, not only
-those made from videos. Link the mention itself with a relative Org link,
-`[[../<slug>/][texto]]`; `tests/check_site.py` fails on links whose target
-does not exist. List the links you added in the final message.
+previous video or a concept another post explains. Link the mention itself with
+a relative Org link, `[[../<slug>/][texto]]`; `tests/check_site.py` fails on
+links whose target does not exist. List the links you added in the final
+message.
+
+## Org pitfalls in this build
+
+- Consecutive lines join into one paragraph.
+- A line starting with `|` is a table, `* ` a heading, `#` a comment or
+  keyword, `- ` a list item.
+- `2^0` stays literal; sub- and superscripts are off.
+- `=…=` is verbatim. Emphasis needs whitespace before its opening marker, so
+  `P+E` and `sim/não` are safe.
+- Src blocks keep their indentation (`org-src-preserve-indentation`), and the
+  build does not run Babel.
+
+## Images
+
+Keep files small, in the post folder. Give each image a `#+CAPTION:` and an
+`#+ATTR_HTML: :alt`, short and in Portuguese, describing only the image.
+Photos: `magick in.jpg -strip -quality 85 out.jpg`.
+
+## Covers
+
+The cover is `cover.png` (or `.jpg`) in the post folder. The article frame is
+16:9 and the home cards are 1.9:1, so 16:9 covers show whole. Resize to
+1280x720 when a cover is over about 500 KB.
+
+A new cover is designed from the post's content, in a style that fits its
+subject. Do not copy the style of another post's cover: the home page shows the
+covers side by side, and a repeated style makes the grid monotonous. Look at the
+existing `content/posts/*/cover.*` first. Propose three or four distinct ideas,
+in words with a rough sketch, and let the user choose. The user may pick one, or
+ask to render a few of them in `.scratch/covers/` to compare. Do not install a
+cover before the user chooses.
+
+Keep to the blog's 8-bit identity: pixel font, the site palette
+(`assets/css/site.css`), the banner's yellow, and the pixel avatar
+(`assets/img/vida-em-8-bits-me.piskel`, a 32x32 PNG in base64 inside the JSON).
+Draw with ImageMagick at 640x360 with `+antialias` and scale 3x with
+`-sample 300%`, which keeps every pixel crisp. Pillow is not installed. The
+channel's pixel font, Press Start 2P, is not installed either, and Google Fonts
+and GitHub fail at the ai-jail proxy, but npm works:
+
+```sh
+mkdir -p .scratch/fonts && curl -sSL https://registry.npmjs.org/@fontsource/press-start-2p/-/press-start-2p-5.3.0.tgz \
+  | tar -xz -C .scratch/fonts --strip-components=2 package/files/press-start-2p-latin-400-normal.woff
+```
+
+Its accented capitals render as lowercase (`Í` looks like `í`). With
+`-gravity`, `-annotate` aligns each string by its own top, so glyphs placed one
+by one need `+gravity` and a baseline `y`.
+
+## Checking a post
+
+1. `BLOG_OUTPUT_DIR=.scratch/preview ./build.sh` regenerates `content/blog.org`
+   and the site. Then run `python3 tests/check_site.py .scratch/preview`.
+2. Inspect the post's HTML for stray markup: no `<del>`, only intended `<i>` and
+   `<b>`, every `<img>`, the expected number of `<table>`, and the
+   `article-video` iframe when the post has `#+VIDEO:`.
+3. Start the local preview (below) and give the user each post's URL.
+
+Do not commit unless asked. A commit that publishes a post also needs a
+`./build.sh` into `public/`, since the deploy publishes `public/` as checked in.
+That build also rewrites the other posts' pages, whose generated anchor IDs
+change on every build; commit them with the post.
 
 # Local preview
 
