@@ -66,7 +66,7 @@
 
     </div>
     <div class="article-grid site-wrap">
-<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#org41672ce"><span>01</span>Adicionando cabeçalho e rodapé</a><a href="#org17de612"><span>02</span>Melhorando o visual</a><a href="#org010de8b"><span>03</span>Organizando o download de pacotes</a><a href="#org697fa01"><span>04</span>Acessando o blog</a><a href="#org3ec4a5d"><span>05</span>Criando a listagem de posts</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
+<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#org51a46b5"><span>01</span>Adicionando cabeçalho e rodapé</a><a href="#org2327677"><span>02</span>Melhorando o visual</a><a href="#orgb7eb6e8"><span>03</span>Organizando o download de pacotes</a><a href="#orgefb38c7"><span>04</span>Acessando o blog</a><a href="#orga8b3ed5"><span>05</span>Criando a listagem de posts</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
       <div class="article-prose">
 
         <p>
@@ -169,9 +169,9 @@ o mesmo vale para recursos como imagens:
 <p>
 Para facilitar a adição de links, basta executar <code>C-c c-l</code> e interativamente informar o link e a descrição.
 </p>
-<div id="outline-container-org41672ce" class="outline-2">
-<h2 id="org41672ce"><a href="#org41672ce">Adicionando cabeçalho e rodapé</a></h2>
-<div class="outline-text-2" id="text-org41672ce">
+<div id="outline-container-org51a46b5" class="outline-2">
+<h2 id="org51a46b5"><a href="#org51a46b5">Adicionando cabeçalho e rodapé</a></h2>
+<div class="outline-text-2" id="text-org51a46b5">
 <p>
 Podemos querer modificar o estilo do blog como um todo para adicionar cabeçalho e rodapé em todas as páginas. Para isso podemos sobreescrever o <i>exporter</i> de <b>html</b> do Org Mode:
 </p>
@@ -231,9 +231,9 @@ a função <code>generate-page</code> está super simplificada para dar o entend
 </div>
 </div>
 </div>
-<div id="outline-container-org17de612" class="outline-2">
-<h2 id="org17de612"><a href="#org17de612">Melhorando o visual</a></h2>
-<div class="outline-text-2" id="text-org17de612">
+<div id="outline-container-org2327677" class="outline-2">
+<h2 id="org2327677"><a href="#org2327677">Melhorando o visual</a></h2>
+<div class="outline-text-2" id="text-org2327677">
 <p>
 Para um bom visual do seu blog, a instalação do pacote <code>htmlize</code> é essencial se você deseja utilizar blocos de código. O restante do <code>html</code> gerado pode ser customizado por meio de variáveis:
 </p>
@@ -261,9 +261,9 @@ para compreender o objetivo de cada variável, execute <code>M-x describe-variab
 </p>
 </div>
 </div>
-<div id="outline-container-org010de8b" class="outline-2">
-<h2 id="org010de8b"><a href="#org010de8b">Organizando o download de pacotes</a></h2>
-<div class="outline-text-2" id="text-org010de8b">
+<div id="outline-container-orgb7eb6e8" class="outline-2">
+<h2 id="orgb7eb6e8"><a href="#orgb7eb6e8">Organizando o download de pacotes</a></h2>
+<div class="outline-text-2" id="text-orgb7eb6e8">
 <p>
 Para evitar que pacotes obtidos na execução do script sejam instalados no seu diretório de configuração principal do Emacs, basta atualizar o valor da variável <code>package-user-dir</code> para apontar para um diretório oculto como por exemplo <code>.packages</code>:
 </p>
@@ -288,17 +288,17 @@ Para evitar que pacotes obtidos na execução do script sejam instalados no seu 
 </div>
 </div>
 </div>
-<div id="outline-container-org697fa01" class="outline-2">
-<h2 id="org697fa01"><a href="#org697fa01">Acessando o blog</a></h2>
-<div class="outline-text-2" id="text-org697fa01">
+<div id="outline-container-orgefb38c7" class="outline-2">
+<h2 id="orgefb38c7"><a href="#orgefb38c7">Acessando o blog</a></h2>
+<div class="outline-text-2" id="text-orgefb38c7">
 <p>
 Para acessar seu blog localmente você pode utilizar o pacote <a href="https://github.com/skeeto/emacs-web-server">simple-httpd</a> para subir um servidor local, após a instalação do pacote basta executar <code>M-x httpd-serve-directory</code>, selecionar o diretório de publicação e então acessar o blog via <a href="http://localhost:8080">http://localhost:8080</a>.
 </p>
 </div>
 </div>
-<div id="outline-container-org3ec4a5d" class="outline-2">
-<h2 id="org3ec4a5d"><a href="#org3ec4a5d">Criando a listagem de posts</a></h2>
-<div class="outline-text-2" id="text-org3ec4a5d">
+<div id="outline-container-orga8b3ed5" class="outline-2">
+<h2 id="orga8b3ed5"><a href="#orga8b3ed5">Criando a listagem de posts</a></h2>
+<div class="outline-text-2" id="text-orga8b3ed5">
 <p>
 Todo blog tem uma página listando todos os posts pela data mais recente. Bem, isso é simples de resolver, basta automatizar a geração de uma página <b>.org</b> contendo a listagem dos posts, o sistema de publicação tomará conta do restante. O primeiro passo é adicionar uma propriedade de data aos seus posts:
 </p>
