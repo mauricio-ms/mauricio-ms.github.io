@@ -1230,6 +1230,7 @@ body > main { flex: 1; }
   max-height: calc(100vh - 48px);
   overflow-y: auto;
   scrollbar-width: thin;
+  padding-right: 14px; /* room between the entries and the scrollbar */
 }
 .article-prose h2 > a,
 .article-prose h3 > a,
@@ -1276,6 +1277,20 @@ body > main { flex: 1; }
   line-height: 1.6;
 }
 .article-prose .figure > p { margin-bottom: 10px; }
+/* Diagrams as inline SVG (.figure > .diagram > svg.dg), in the theme's colors.
+   Each svg has its natural width and a min-width, so on phones it scrolls. */
+.article-prose .diagram { overflow-x: auto; margin-bottom: 10px; }
+.dg { display: block; margin-inline: auto; max-width: 100%; height: auto; font-family: Jet, monospace; }
+.dg rect { shape-rendering: crispEdges; }
+.dg .box { fill: var(--surface); stroke: var(--soft); stroke-width: 2; }
+.dg .wire { fill: none; stroke: var(--soft); stroke-width: 2; }
+.dg .tip { fill: var(--soft); }
+.dg .mark { fill: none; stroke: var(--syntax-warning); stroke-width: 3; }
+.dg text { fill: var(--text); font-size: 14px; }
+.dg .lbl { fill: var(--muted); font-size: 12px; }
+.dg .acc { fill: var(--accent); }
+.dg .math { font-size: 17px; }
+.dg .math .s { font-size: 11px; }
 .article-prose .article-video {
   aspect-ratio: 16 / 9;
   margin: 0 0 30px;
@@ -1312,7 +1327,7 @@ body > main { flex: 1; }
   .listing-heading > p:last-child { font-size: 16px; }
   .listing-page { padding-bottom: 40px; }
   .not-found { padding-block: 45px 60px; }
-  .contents { position: static; max-height: none; overflow: visible; }
+  .contents { position: static; max-height: none; overflow: visible; padding-right: 18px; }
   .article-prose pre { padding: 16px; font-size: 14px; }
   .article-prose h3 { font-size: 23px; }
 }
