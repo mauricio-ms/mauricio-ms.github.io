@@ -50,6 +50,25 @@
       (cons "title" (blog/title-html title))
       (cons "description" (blog/escape (plist-get post :description)))))))
 
+(defun blog/youtube-id (video)
+  "Extract the YouTube video ID from VIDEO, a URL or a bare ID."
+  (if (string-match (concat "\\(?:youtu\\.be/\\|[?&]v=\\|/embed/\\|/shorts/\\|\\`\\)"
+                            "\\([A-Za-z0-9_-]\\{11\\}\\)\\(?:[?&#]\\|\\'\\)")
+                    video)
+      (match-string 1 video)
+    (error "Unrecognized YouTube video: %s" video)))
+
+(defun blog/video-embed (post)
+  "Render the YouTube player for POST, or nil when it has no VIDEO."
+  (let ((video (plist-get post :video)))
+    (unless (string-empty-p video)
+      (format (concat "<figure class=\"article-video\">"
+                      "<iframe src=\"https://www.youtube-nocookie.com/embed/%s\" title=\"%s\" "
+                      "allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" "
+                      "referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe></figure>")
+              (blog/youtube-id video)
+              (blog/escape (concat "Vídeo do artigo " (plist-get post :title)))))))
+
 (defun blog/cards (posts &optional heading-level)
   "Render POSTS with the latest post featured."
   (cl-loop for post in posts for index from 1

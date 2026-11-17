@@ -10,6 +10,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 REPO = Path(__file__).resolve().parents[1]
 OUTPUT = Path(sys.argv[1] if len(sys.argv) > 1 else REPO / "public").resolve()
 ORIGIN = os.environ.get("BLOG_SITE_URL", "https://vidaem8bits.com").rstrip("/")
+YOUTUBE_EMBED = "https://www.youtube-nocookie.com/embed/"
 
 
 class Page(HTMLParser):
@@ -22,7 +23,7 @@ class Page(HTMLParser):
         self.lang = None
         self.canonical = None
         self.cards = []
-        self.iframe = False
+        self.iframes = []
         self.feed(text)
 
     def handle_starttag(self, tag, attributes):
@@ -35,7 +36,8 @@ class Page(HTMLParser):
             self.lang = attrs.get("lang")
         self.h1 += tag == "h1"
         self.main += tag == "main"
-        self.iframe |= tag == "iframe"
+        if tag == "iframe":
+            self.iframes.append(attrs.get("src", ""))
         if tag == "link" and attrs.get("rel") == "canonical":
             self.canonical = attrs.get("href")
         if "post-card" in attrs.get("class", "").split():
@@ -91,7 +93,7 @@ def main():
             errors.append(f"{route}: expected pt-BR, one H1 and one main")
         if page.canonical != ORIGIN + route:
             errors.append(f"{route}: incorrect canonical URL {page.canonical}")
-        if page.iframe:
+        if any(not src.startswith(YOUTUBE_EMBED) for src in page.iframes):
             errors.append(f"{route}: unexpected mockup iframe")
         if route in ("/", "/blog/") and page.cards != posts:
             errors.append(f"{route}: article list/order differs from published inventory")

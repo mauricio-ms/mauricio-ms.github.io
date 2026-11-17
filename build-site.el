@@ -130,6 +130,7 @@
                       (format "<figure class=\"article-cover\"><img src=\"%s\" alt=\"%s\" fetchpriority=\"high\"></figure>"
                               (blog/escape (plist-get page :cover))
                               (blog/escape (concat "Capa do artigo " title)))))
+              (cons "video" (blog/video-embed page))
               (cons "grid-class" (if toc "" " article-grid--single"))
               (cons "toc" toc)
               (cons "body" contents))))

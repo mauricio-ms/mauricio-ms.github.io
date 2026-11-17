@@ -2,6 +2,7 @@
 #+DATE: <2024-08-11>
 #+DESCRIPTION: Transformando um dicionário em PDF em um aplicativo de vocabulário, com uma pequena ajuda dos compiladores.
 #+COVER: /blog/do-dicionario-ao-app/cover.jpg
+#+VIDEO: https://youtu.be/dse7AP6iaDo
 
 Neste post, lhes contarei a saga de como digitalizei o PDF de um dicionário de Inglês para a criação de um App para o estudo de vocabulário utilizando compiladores.
 

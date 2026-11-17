@@ -56,8 +56,10 @@ it defaults to =https://vidaem8bits.com=. Assets always use local root-relative 
 
 * Authoring
 
-Posts live in =content/posts/*.org=. Use =TITLE=, =DATE=, optional =COVER= and
-=DESCRIPTION= keywords. =DESCRIPTION= supplies the card excerpt and page metadata.
+Posts live in =content/posts/*.org=. Use =TITLE=, =DATE=, optional =COVER=,
+=DESCRIPTION= and =VIDEO= keywords. =DESCRIPTION= supplies the card excerpt and
+page metadata. =VIDEO= takes a YouTube URL or ID and embeds the player at the top
+of the article.
 Set =#+DRAFT: t= to exclude a post from the listing and publication. The existing
 =[video].org= script is also excluded for compatibility.
 

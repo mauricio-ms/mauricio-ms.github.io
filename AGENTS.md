@@ -15,6 +15,7 @@
 - `BLOG_SITE_URL` overrides the canonical origin used in page metadata (default `https://vidaem8bits.com`); assets always use root-relative URLs.
 - `content/blog.org` is generated; edit post metadata or `templates/card.html` instead of hand-editing the post listing.
 - Published posts need `#+TITLE:` and `#+DATE: <YYYY-MM-DD>`; `#+DESCRIPTION:` feeds the card excerpt and metadata, and `#+COVER: /blog/<slug>/...` is optional for OpenGraph images.
+- `#+VIDEO: <YouTube URL or ID>` embeds the post's video (via `youtube-nocookie.com`) at the top of the article text; `tests/check_site.py` rejects any other iframe.
 - `#+DRAFT: t` excludes a post from the listing and publication; files ending in `[video].org` are always treated as drafts. The build deletes stale HTML for draft pages.
 - Post output paths come from the Org filename: `content/posts/foo.org` publishes to `public/blog/foo/index.html`; images beside the Org file are copied recursively into the matching `public/blog/foo/` tree.
 - Analytics is loaded from `templates/base.html`.
