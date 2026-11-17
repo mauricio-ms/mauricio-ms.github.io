@@ -33,7 +33,7 @@
   </div>
 </a>
 <a class="post-card" href="/blog/do-dicionario-ao-app/">
-  <div class="card-image"><img src="/blog/do-dicionario-ao-app/cover.jpg" alt="Ilustração do artigo Do dicionário ao App: Como digitalizar um dicionário em PDF utilizando Compiladores" loading="lazy"></div>
+  <div class="card-image"><img src="/blog/do-dicionario-ao-app/cover.png" alt="Ilustração do artigo Do dicionário ao App: Como digitalizar um dicionário em PDF utilizando Compiladores" loading="lazy"></div>
   <div class="card-content">
     <div class="card-meta"><time datetime="2024-08-11">11 AGO 2024</time></div>
     <h2 class="card-title">Do dicionário ao App<span class="card-subtitle">Como digitalizar um dicionário em PDF utilizando Compiladores</span></h2>

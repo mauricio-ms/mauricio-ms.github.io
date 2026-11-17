@@ -1,7 +1,7 @@
 #+TITLE: Do dicionário ao App: Como digitalizar um dicionário em PDF utilizando Compiladores
 #+DRAFT: t
 #+DATE: <2024-08-11>
-#+COVER: /blog/do-dicionario-ao-app/cover.jpg
+#+COVER: /blog/do-dicionario-ao-app/cover.png
 
 Fala, pessoal! Eu sou o Maurício, seja bem-vindo ao canal Vida em 8 Bits!
 
