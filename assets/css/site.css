@@ -34,6 +34,8 @@
   --youtube:#ed8974;
   --radius:7px;
   --content:1120px;
+  --header-bar:88px;
+  --header-bar-compact:60px;
   color-scheme:dark
 }
 html[data-theme=light] {
@@ -54,10 +56,11 @@ html[data-theme=light] {
 }
 html {
   scroll-behavior:smooth;
-  scroll-padding-top:30px
+  scroll-padding-top:calc(var(--header-bar-compact) + 31px)
 }
 body {
   margin:0;
+  padding-top:calc(var(--header-bar) + 1px);
   background:var(--bg);
   color:var(--text);
   font:16px/1.65 Aile,system-ui,sans-serif;
@@ -84,14 +87,28 @@ a,button {
   width:min(var(--content),calc(100% - 96px));
   margin-inline:auto
 }
+/* Fixed, so the theme switch and the menu stay at hand. The body is padded
+   by its full height, so the compact bar never shifts the page. */
 .site-header {
-  border-bottom:1px solid var(--line)
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:50;
+  overflow:hidden;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+  transition:background .2s
 }
 .header-inner {
   display:flex;
   align-items:center;
   gap:30px;
-  min-height:88px
+  height:var(--header-bar);
+  transition:height .2s
+}
+.site-header.is-compact .header-inner {
+  height:var(--header-bar-compact)
 }
 .site-brand {
   display:inline-flex;
@@ -105,7 +122,12 @@ a,button {
   width:34px;
   height:37.1px;
   flex-shrink:0;
-  overflow:hidden
+  overflow:hidden;
+  transition:width .2s,height .2s
+}
+.site-header.is-compact .brand-character {
+  width:28px;
+  height:30.5px
 }
 .brand-character image {
   image-rendering:pixelated
@@ -115,7 +137,11 @@ a,button {
   line-height:1.2;
   font-weight:400;
   letter-spacing:-.035em;
-  white-space:nowrap
+  white-space:nowrap;
+  transition:font-size .2s
+}
+.site-header.is-compact .brand-wordmark {
+  font-size:19px
 }
 .brand-wordmark b {
   font-weight:600
@@ -795,8 +821,11 @@ html[data-theme=light] .theme-switch-sun {
   .site-wrap {
     width:calc(100% - 40px)
   }
+  :root {
+    --header-bar:78px;
+    --header-bar-compact:56px
+  }
   .header-inner {
-    min-height:78px;
     gap:12px
   }
   .site-brand {
@@ -806,8 +835,15 @@ html[data-theme=light] .theme-switch-sun {
     width:28px;
     height:30.5px
   }
+  .site-header.is-compact .brand-character {
+    width:24px;
+    height:26.2px
+  }
   .brand-wordmark {
     font-size:19px
+  }
+  .site-header.is-compact .brand-wordmark {
+    font-size:17px
   }
   .primary-nav {
     gap:18px;
@@ -1091,11 +1127,14 @@ html[data-theme=light] .theme-switch-sun {
   .site-wrap {
     width:calc(100% - 32px)
   }
+  :root {
+    --header-bar:96px
+  }
   .header-inner {
     display:grid;
     grid-template-columns:1fr auto;
+    align-content:start;
     gap:0;
-    min-height:0;
     padding-top:15px
   }
   .site-brand {
@@ -1121,6 +1160,25 @@ html[data-theme=light] .theme-switch-sun {
   .primary-nav>a {
     font-size:14px;
     padding:7px 0
+  }
+  /* The compact bar is a single row. */
+  .site-header.is-compact .header-inner {
+    grid-template-columns:auto 1fr auto;
+    align-content:center;
+    column-gap:8px;
+    padding-top:0
+  }
+  .site-header.is-compact .brand-wordmark {
+    font-size:16px
+  }
+  .site-header.is-compact .primary-nav {
+    grid-column:2;
+    grid-row:1;
+    margin:0;
+    gap:12px
+  }
+  .site-header.is-compact .theme-toggle {
+    grid-column:3
   }
   .hero h1 {
     font-size:36px
@@ -1148,6 +1206,11 @@ html[data-theme=light] .theme-switch-sun {
   }
   .channel-cta {
     font-size:14px
+  }
+}
+@media(max-width:340px) {
+  .site-header.is-compact .brand-wordmark {
+    display:none
   }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -1226,8 +1289,8 @@ body > main { flex: 1; }
 .article-grid--single .article-prose { margin-inline: auto; }
 .contents {
   position: sticky;
-  top: 24px;
-  max-height: calc(100vh - 48px);
+  top: calc(var(--header-bar-compact) + 25px);
+  max-height: calc(100vh - var(--header-bar-compact) - 49px);
   overflow-y: auto;
   scrollbar-width: thin;
   padding-right: 14px; /* room between the entries and the scrollbar */
