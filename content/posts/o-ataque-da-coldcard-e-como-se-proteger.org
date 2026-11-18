@@ -1,6 +1,7 @@
 #+TITLE: O Ataque da ColdCard e como se proteger
 #+DATE: <2026-11-17>
 #+COVER: /blog/o-ataque-da-coldcard-e-como-se-proteger/cover.png
+#+VIDEO: https://youtu.be/Gpddj4nIppc
 #+DESCRIPTION: Como uma única linha de pré-processador fez a ColdCard gerar chaves com 40 bits de entropia em vez de 128, e as três defesas contra esse tipo de ataque: passphrase, entropia gerada na mão e multisig com fabricantes diferentes.
 
 * Introdução
@@ -278,7 +279,7 @@ Mas aí você deve estar pensando, como é que isso não foi pego no code-review
 * O bug, camada por camada
 Esse bug é um daqueles complicados, não tem um único lugar pra olhar. Ele está entre três lugares. Vamos entender uma camada por vez.
 
-** *Camada 1: a configuração da placa.*
+** Camada 1: a configuração da placa.
 A ColdCard usa MicroPython, e todo board de MicroPython tem um arquivo =mpconfigboard.h= com as opções daquela placa. Esse arquivo foi configurado pra desligar o RNG do MicroPython, com um comentário dizendo que existe uma implementação própria:
 
 #+begin_src C
@@ -287,7 +288,7 @@ A ColdCard usa MicroPython, e todo board de MicroPython tem um arquivo =mpconfig
   #define MICROPY_HW_ENABLE_RNG       (0)
 #+end_src
 
-** *Camada 2: o RNG da própria CoinKite.*
+** Camada 2: o RNG da própria CoinKite.
 E de fato, essa implementação existe, em =stm32/COLDCARD/rng.c=, com um cabeçalho que diz "baseado no rng.c do MicroPython, mas mais paranoico":
 
 #+begin_src C
@@ -313,7 +314,7 @@ Lê o hardware, e se não responder em 10ms, /lança uma exceção/ em vez de de
 
 Mas olha o =static= na definição. Essa função é privada do arquivo, nunca é exportada. O arquivo exporta funções como =random32()= e =random_buffer()=.  Mas nunca =rng_get()=.
 
-** *Camada 3: o fallback do MicroPython.*
+** Camada 3: o fallback do MicroPython.
 Enquanto isso, o MicroPython, no arquivo =ports/stm32/rng.c=, faz exatamente o que a CoinKite queria com a configuração em =mpconfigboard.h=, desabilita o seu RNG:
 
 #+begin_src C
@@ -364,7 +365,7 @@ Enquanto isso, o MicroPython, no arquivo =ports/stm32/rng.c=, faz exatamente o q
 
 Mas repara bem no que acontece quando o RNG do MicroPython é desligado, não é que o símbolo =rng_get()= não é exportado, é, mas com a implementação de um PRNG chamado Yasmarang. No comentário da função é explicado que mesmo placas que não possuem um TRNG à disposição precisam de gerador de números aleatórios. Isso significa que se o =rng_get()= da ColdCard tivesse sido exportado corretamente, o linker geraria um erro de símbolo duplicado, e a solução precisaria ser revista. Essa implementação do MicroPython é perfeitamente aceitável, roda em dezenas de microcontroladores, nunca foi pensada pra criptografia, e isso não é um problema, quem precisar usar pra criptografia é que tem a responsabilidade de se preocupar com isso.
 
-** *Camada 4: a trava que não travou.*
+** Camada 4: a trava que não travou.
 Aqui é onde todas as peças se encaixam, ou melhor, desencaixam. Na libNgu, no arquivo =ngu/random.c=, tem uma trava esperando que o RNG do MicroPython esteja habilitado, contradizendo a configuração definida no firmware:
 
 #+begin_src C
