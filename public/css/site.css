@@ -779,6 +779,12 @@ html[data-theme=light] .theme-switch-sun {
   text-decoration:none;
   color:var(--soft)
 }
+.article-comments {
+  margin-top:45px
+}
+.article-prose .article-comments h2 {
+  margin-top:0
+}
 @media(max-width:1000px) {
   .site-wrap {
     width:calc(100% - 64px)

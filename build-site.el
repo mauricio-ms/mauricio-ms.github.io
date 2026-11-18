@@ -94,16 +94,21 @@
                  (if (string-empty-p (plist-get page :cover))
                      "/img/vida-em-8-bits-banner.png"
                    (plist-get page :cover))))))
-    (format (concat "<meta name=\"description\" content=\"%s\">\n"
-                    "<link rel=\"canonical\" href=\"%s\">\n"
-                    "<meta property=\"og:locale\" content=\"pt_BR\">\n"
-                    "<meta property=\"og:site_name\" content=\"Vida em 8 Bits\">\n"
-                    "<meta property=\"og:title\" content=\"%s\">\n"
-                    "<meta property=\"og:description\" content=\"%s\">\n"
-                    "<meta property=\"og:type\" content=\"%s\">\n"
-                    "<meta property=\"og:url\" content=\"%s\">\n"
-                    "<meta property=\"og:image\" content=\"%s\">")
-            description url title description (if article "article" "website") url cover)))
+    (concat
+     (format (concat "<meta name=\"description\" content=\"%s\">\n"
+                     "<link rel=\"canonical\" href=\"%s\">\n"
+                     "<meta property=\"og:locale\" content=\"pt_BR\">\n"
+                     "<meta property=\"og:site_name\" content=\"Vida em 8 Bits\">\n"
+                     "<meta property=\"og:title\" content=\"%s\">\n"
+                     "<meta property=\"og:description\" content=\"%s\">\n"
+                     "<meta property=\"og:type\" content=\"%s\">\n"
+                     "<meta property=\"og:url\" content=\"%s\">\n"
+                     "<meta property=\"og:image\" content=\"%s\">")
+             description url title description (if article "article" "website") url cover)
+     ;; giscus links each GitHub discussion back to this URL, even when the
+     ;; first comment is posted from a local preview.
+     (when article
+       (format "\n<meta name=\"giscus:backlink\" content=\"%s\">" url)))))
 
 (defun blog/contents-nav (info)
   "Build navigation from the same references used by Org's headings."
