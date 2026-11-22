@@ -1,6 +1,35 @@
 <main id="content" class="not-found site-wrap">
-  <p class="eyebrow">ERRO 404</p>
   <h1>{{title}}<span>.</span></h1>
-  <div class="article-prose">{{body}}</div>
-  <a href="/" class="action-link">Voltar ao início <span aria-hidden="true">→</span></a>
+  <div class="not-found-art">
+    <template id="not-found-illustrations">
+      <img src="/img/404-mascote.webp" width="960" height="640"
+           alt="O mascote segura um cabo solto ao lado de um monitor de tubo que exibe 404.">
+      <img src="/img/404-cartucho.webp" width="960" height="640"
+           alt="O mascote sopra um cartucho de videogame com o número 404.">
+      <img src="/img/404-pasta.webp" width="960" height="640"
+           alt="O mascote espia dentro de uma pasta amarela marcada com o número 404.">
+      <img src="/img/404-ponte.webp" width="960" height="640"
+           alt="O mascote para na beira de uma plataforma. Do outro lado do vão, uma placa indica 404.">
+      <img src="/img/404-impressora.webp" width="960" height="640"
+           alt="O mascote examina o papel de uma impressora matricial. Na folha está impresso o número 404.">
+      <img src="/img/404-teclado.webp" width="960" height="640"
+           alt="O mascote segura uma tecla marcada com 404 acima de um teclado mecânico.">
+    </template>
+    <script>
+      (function () {
+        const template = document.getElementById('not-found-illustrations');
+        const images = template.content.querySelectorAll('img');
+        template.replaceWith(images[Math.floor(Math.random() * images.length)]);
+      })();
+    </script>
+    <noscript>
+      <img src="/img/404-mascote.webp" width="960" height="640"
+           alt="O mascote segura um cabo solto ao lado de um monitor de tubo que exibe 404.">
+    </noscript>
+  </div>
+  <div class="not-found-description">{{body}}</div>
+  <nav class="not-found-links" aria-label="Continuar no blog">
+    <a href="/blog/" class="action-link">Ver artigos <span aria-hidden="true">→</span></a>
+    <a href="/" class="back-link">Voltar ao início</a>
+  </nav>
 </main>

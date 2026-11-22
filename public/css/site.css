@@ -1289,8 +1289,43 @@ body > main { flex: 1; }
   font-size: 16px;
 }
 .listing-page { padding-bottom: 60px; }
-.not-found { padding-block: 70px 90px; }
-.not-found .article-prose { margin-bottom: 28px; }
+/* 404: the title above the random illustration, the message and the links
+   below it. */
+.not-found {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  padding-block: clamp(36px, 5vw, 64px);
+}
+.not-found h1 { margin: 0; text-wrap: balance; }
+.not-found-art {
+  width: min(100%, 400px);
+  margin-block: 28px 26px;
+}
+.not-found-art img { display: block; width: 100%; height: auto; }
+.not-found-description {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+.not-found-description p { margin: 0; }
+.not-found-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-top: 14px;
+}
+.not-found-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.not-found-links .back-link:hover { text-decoration: underline; }
 .article-grid--single { display: block; }
 .article-grid--single .article-prose { margin-inline: auto; }
 .contents {
@@ -1395,7 +1430,10 @@ body > main { flex: 1; }
   .listing-heading { padding-block: 31px 25px; }
   .listing-heading > p:last-child { font-size: 16px; }
   .listing-page { padding-bottom: 40px; }
-  .not-found { padding-block: 45px 60px; }
+  .not-found { padding-block: 28px 44px; }
+  .not-found-art { margin-block: 22px 20px; }
+  .not-found-description { font-size: 17px; }
+  .not-found-links { margin-top: 10px; }
   .contents { position: static; max-height: none; overflow: visible; padding-right: 18px; }
   .article-prose pre { padding: 16px; font-size: 14px; }
   .article-prose h3 { font-size: 23px; }
