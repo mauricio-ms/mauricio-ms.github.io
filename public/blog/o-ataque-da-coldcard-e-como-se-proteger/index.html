@@ -17,6 +17,7 @@
 <meta property="og:image" content="https://vidaem8bits.com/blog/o-ataque-da-coldcard-e-como-se-proteger/cover.png">
 <meta name="giscus:backlink" content="https://vidaem8bits.com/blog/o-ataque-da-coldcard-e-como-se-proteger/">
   <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="Vida em 8 Bits" href="/feed.xml">
   <script>
   (function () {
     var theme = 'light';
@@ -67,12 +68,12 @@
 <figure class="article-cover"><img src="/blog/o-ataque-da-coldcard-e-como-se-proteger/cover.png" alt="Capa do artigo O Ataque da ColdCard e como se proteger" fetchpriority="high"></figure>
     </div>
     <div class="article-grid site-wrap">
-<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#orgd264476"><span>01</span>Introdução</a><a href="#orgd1e05f9"><span>02</span>Onde os seus bitcoins realmente moram</a><a href="#org6fe71cf"><span>03</span>A estrutura de uma transação</a><a href="#org512a7c0"><span>04</span>O script</a><a href="#orga377a6c"><span>05</span>Um exemplo mínimo.</a><a href="#org07226ae"><span>06</span>Entropia: por que um computador não sabe sortear</a><a href="#orga9be3b6"><span>07</span>TRNG: onde a aleatoriedade de verdade entra</a><a href="#org5b6203e"><span>08</span>Gerando entropia na mão: dados, moedas e o preço de errar</a><a href="#org1f35c65"><span>09</span>A briga que reescreveu o firmware</a><a href="#org84901c8"><span>10</span>O bug, camada por camada</a><a href="#org31859c1"><span>11</span>Camada 1: a configuração da placa.</a><a href="#orge5ac65e"><span>12</span>Camada 2: o RNG da própria CoinKite.</a><a href="#orgab6c691"><span>13</span>Camada 3: o fallback do MicroPython.</a><a href="#org5845ab0"><span>14</span>Camada 4: a trava que não travou.</a><a href="#orgd783b2e"><span>15</span>A cereja: o reseed de 32 bits</a><a href="#orgd585ab6"><span>16</span>Por que ninguém viu isso em cinco anos</a><a href="#org247b55e"><span>17</span>Os testes que deveriam existir desde o primeiro dia</a><a href="#orga42d5b8"><span>18</span>Assinar, revisitado</a><a href="#orga4dccf0"><span>19</span>Conclusão</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
+<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#org449fdd9"><span>01</span>Introdução</a><a href="#org0b0e74b"><span>02</span>Onde os seus bitcoins realmente moram</a><a href="#org29c4dc3"><span>03</span>A estrutura de uma transação</a><a href="#org7ab3c33"><span>04</span>O script</a><a href="#orgf6b589a"><span>05</span>Um exemplo mínimo.</a><a href="#org9838974"><span>06</span>Entropia: por que um computador não sabe sortear</a><a href="#orgd975749"><span>07</span>TRNG: onde a aleatoriedade de verdade entra</a><a href="#org19697f7"><span>08</span>Gerando entropia na mão: dados, moedas e o preço de errar</a><a href="#orga9c6ac3"><span>09</span>A briga que reescreveu o firmware</a><a href="#org86b7177"><span>10</span>O bug, camada por camada</a><a href="#org4f0e47c"><span>11</span>Camada 1: a configuração da placa.</a><a href="#org51e0037"><span>12</span>Camada 2: o RNG da própria CoinKite.</a><a href="#org7dbeb03"><span>13</span>Camada 3: o fallback do MicroPython.</a><a href="#org139aac5"><span>14</span>Camada 4: a trava que não travou.</a><a href="#org9492996"><span>15</span>A cereja: o reseed de 32 bits</a><a href="#orgcc01df0"><span>16</span>Por que ninguém viu isso em cinco anos</a><a href="#orgec5a851"><span>17</span>Os testes que deveriam existir desde o primeiro dia</a><a href="#org914ea6d"><span>18</span>Assinar, revisitado</a><a href="#orge454994"><span>19</span>Conclusão</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
       <div class="article-prose">
 <figure class="article-video"><iframe src="https://www.youtube-nocookie.com/embed/Gpddj4nIppc" title="Vídeo do artigo O Ataque da ColdCard e como se proteger" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>
-        <div id="outline-container-orgd264476" class="outline-2">
-<h2 id="orgd264476"><a href="#orgd264476">Introdução</a></h2>
-<div class="outline-text-2" id="text-orgd264476">
+        <div id="outline-container-org449fdd9" class="outline-2">
+<h2 id="org449fdd9"><a href="#org449fdd9">Introdução</a></h2>
+<div class="outline-text-2" id="text-org449fdd9">
 <p>
 Então atacaram a ColdCard? A hardwallet mais segura de todas, o padrão de ouro, a queridinha dos bitcoiners.
 </p>
@@ -113,9 +114,9 @@ Um disclaimer importante, esse não é mais um vídeo boring de tutorial explica
 </p>
 </div>
 </div>
-<div id="outline-container-orgd1e05f9" class="outline-2">
-<h2 id="orgd1e05f9"><a href="#orgd1e05f9">Onde os seus bitcoins realmente moram</a></h2>
-<div class="outline-text-2" id="text-orgd1e05f9">
+<div id="outline-container-org0b0e74b" class="outline-2">
+<h2 id="org0b0e74b"><a href="#org0b0e74b">Onde os seus bitcoins realmente moram</a></h2>
+<div class="outline-text-2" id="text-org0b0e74b">
 <p>
 A primeira pergunta que surge é: mas como é que atacaram uma carteira que fica o tempo todo offline? Pra responder isso a gente precisa entender qual é o real papel de uma carteira de bitcoin. E por mais contraditório que possa parecer, não é guardar bitcoins.
 </p>
@@ -128,9 +129,9 @@ Sim, carteira é um nome infeliz. Bitcoin não mora dentro de carteira nenhuma. 
 Uma transação de Bitcoin não é transferir saldo de uma conta pra outra, como acontece no seu banco. Não existe conta. Não existe saldo guardado em campo nenhum. Uma transação <i>consome</i> saídas de transações anteriores e <i>cria</i> saídas novas. Não existe nada além disso.
 </p>
 </div>
-<div id="outline-container-org6fe71cf" class="outline-3">
-<h3 id="org6fe71cf"><a href="#org6fe71cf">A estrutura de uma transação</a></h3>
-<div class="outline-text-3" id="text-org6fe71cf">
+<div id="outline-container-org29c4dc3" class="outline-3">
+<h3 id="org29c4dc3"><a href="#org29c4dc3">A estrutura de uma transação</a></h3>
+<div class="outline-text-3" id="text-org29c4dc3">
 <p>
 A estrutura de uma transação não é nada muito complicado. Abre com 4 bytes de versão. Vem um contador de entradas, e depois as entradas. Cada entrada tem quatro campos: o hash da transação anterior, que são 32 bytes; o índice da saída lá dentro dela, mais 4 bytes; o script de desbloqueio, com o tamanho dele na frente; e um campo de sequência, outros 4 bytes. Acabaram as entradas, vem um contador de saídas e as saídas. Cada saída tem apenas dois campos: o valor, 8 bytes contados em satoshis, e o script de bloqueio, também com o tamanho na frente. No fim, 4 bytes de locktime. E acabou. É isso que trafega pela rede quando você manda bitcoin pra alguém.
 </p>
@@ -183,9 +184,9 @@ Em lugar nenhum dessa estrutura aparece a taxa. Ela é implícita - soma-se o va
 </p>
 </div>
 </div>
-<div id="outline-container-org512a7c0" class="outline-3">
-<h3 id="org512a7c0"><a href="#org512a7c0">O script</a></h3>
-<div class="outline-text-3" id="text-org512a7c0">
+<div id="outline-container-org7ab3c33" class="outline-3">
+<h3 id="org7ab3c33"><a href="#org7ab3c33">O script</a></h3>
+<div class="outline-text-3" id="text-org7ab3c33">
 <p>
 A saída contém o valor e um script de bloqueio - o campo <code>scriptPubKey</code>. Esse script é nada mais que um programa. Escrito em Script, a linguagem do próprio Bitcoin: baseada em pilha, estilo Forth, sem laços, sem recursão, deliberadamente não Turing-completa. E isso não é preguiça de quem projetou, é requisito: esse programa vai rodar em cada nodo da rede, pra sempre, toda vez que alguém revalidar a cadeia. Ninguém quer um laço infinito dentro da regra de consenso.
 </p>
@@ -195,9 +196,9 @@ Pra gastar uma saída, a entrada da nova transação precisa fornecer o script d
 </p>
 </div>
 </div>
-<div id="outline-container-orga377a6c" class="outline-3">
-<h3 id="orga377a6c"><a href="#orga377a6c">Um exemplo mínimo.</a></h3>
-<div class="outline-text-3" id="text-orga377a6c">
+<div id="outline-container-orgf6b589a" class="outline-3">
+<h3 id="orgf6b589a"><a href="#orgf6b589a">Um exemplo mínimo.</a></h3>
+<div class="outline-text-3" id="text-orgf6b589a">
 <p>
 Vamos pro menor exemplo possível: um bloqueio que libera o dinheiro pra quem apresentar um número que, somado a 1, dá 42. Ou seja, quem calcular esse número pode gastar aquela saída.
 </p>
@@ -304,9 +305,9 @@ A única coisa que separa esse atacante dos seus bitcoins é quantos números el
 </div>
 </div>
 </div>
-<div id="outline-container-org07226ae" class="outline-2">
-<h2 id="org07226ae"><a href="#org07226ae">Entropia: por que um computador não sabe sortear</a></h2>
-<div class="outline-text-2" id="text-org07226ae">
+<div id="outline-container-org9838974" class="outline-2">
+<h2 id="org9838974"><a href="#org9838974">Entropia: por que um computador não sabe sortear</a></h2>
+<div class="outline-text-2" id="text-org9838974">
 <p>
 Joga uma moeda pro alto. Enquanto está no ar existem dois resultados possíveis, e não tem como você saber qual vai sair. O tamanho dessa incerteza é 1 bit. No <a href="../por-que-computadores-so-entendem-0s-e-1s/">vídeo sobre por que computadores só entendem 0s e 1s</a> a gente viu que um bit é a menor unidade de informação que existe, uma escolha entre duas alternativas - é exatamente isso aqui: cara ou coroa.
 </p>
@@ -365,9 +366,9 @@ A saída de um algoritmo determinístico não pode ter mais entropia do que a en
 </p>
 </div>
 </div>
-<div id="outline-container-orga9be3b6" class="outline-2">
-<h2 id="orga9be3b6"><a href="#orga9be3b6">TRNG: onde a aleatoriedade de verdade entra</a></h2>
-<div class="outline-text-2" id="text-orga9be3b6">
+<div id="outline-container-orgd975749" class="outline-2">
+<h2 id="orgd975749"><a href="#orgd975749">TRNG: onde a aleatoriedade de verdade entra</a></h2>
+<div class="outline-text-2" id="text-orgd975749">
 <p>
 Bacana, mas então de onde vem a aleatoriedade de verdade?
 </p>
@@ -389,9 +390,9 @@ O problema do TRNG é que é lento e entrega pouca coisa por vez, então ningué
 </p>
 </div>
 </div>
-<div id="outline-container-org5b6203e" class="outline-2">
-<h2 id="org5b6203e"><a href="#org5b6203e">Gerando entropia na mão: dados, moedas e o preço de errar</a></h2>
-<div class="outline-text-2" id="text-org5b6203e">
+<div id="outline-container-org19697f7" class="outline-2">
+<h2 id="org19697f7"><a href="#org19697f7">Gerando entropia na mão: dados, moedas e o preço de errar</a></h2>
+<div class="outline-text-2" id="text-org19697f7">
 <p>
 Mas caso você não queira confiar no TRNG de nenhum fabricante, o caminho é gerar a entropia por conta própria.
 </p>
@@ -441,9 +442,9 @@ Entropia manual é uma ferramenta excelente, e é a única que não depende de v
 </p>
 </div>
 </div>
-<div id="outline-container-org1f35c65" class="outline-2">
-<h2 id="org1f35c65"><a href="#org1f35c65">A briga que reescreveu o firmware</a></h2>
-<div class="outline-text-2" id="text-org1f35c65">
+<div id="outline-container-orga9c6ac3" class="outline-2">
+<h2 id="orga9c6ac3"><a href="#orga9c6ac3">A briga que reescreveu o firmware</a></h2>
+<div class="outline-text-2" id="text-orga9c6ac3">
 <p>
 Antes de falar do bug propriamente dito, precisamos voltar no tempo - porque esse bug não caiu do céu, foi consequência direta de uma decisão de negócio.
 </p>
@@ -526,16 +527,16 @@ Mas aí você deve estar pensando, como é que isso não foi pego no code-review
 </p>
 </div>
 </div>
-<div id="outline-container-org84901c8" class="outline-2">
-<h2 id="org84901c8"><a href="#org84901c8">O bug, camada por camada</a></h2>
-<div class="outline-text-2" id="text-org84901c8">
+<div id="outline-container-org86b7177" class="outline-2">
+<h2 id="org86b7177"><a href="#org86b7177">O bug, camada por camada</a></h2>
+<div class="outline-text-2" id="text-org86b7177">
 <p>
 Esse bug é um daqueles complicados, não tem um único lugar pra olhar. Ele está entre três lugares. Vamos entender uma camada por vez.
 </p>
 </div>
-<div id="outline-container-org31859c1" class="outline-3">
-<h3 id="org31859c1"><a href="#org31859c1">Camada 1: a configuração da placa.</a></h3>
-<div class="outline-text-3" id="text-org31859c1">
+<div id="outline-container-org4f0e47c" class="outline-3">
+<h3 id="org4f0e47c"><a href="#org4f0e47c">Camada 1: a configuração da placa.</a></h3>
+<div class="outline-text-3" id="text-org4f0e47c">
 <p>
 A ColdCard usa MicroPython, e todo board de MicroPython tem um arquivo <code>mpconfigboard.h</code> com as opções daquela placa. Esse arquivo foi configurado pra desligar o RNG do MicroPython, com um comentário dizendo que existe uma implementação própria:
 </p>
@@ -548,9 +549,9 @@ A ColdCard usa MicroPython, e todo board de MicroPython tem um arquivo <code>mpc
 </div>
 </div>
 </div>
-<div id="outline-container-orge5ac65e" class="outline-3">
-<h3 id="orge5ac65e"><a href="#orge5ac65e">Camada 2: o RNG da própria CoinKite.</a></h3>
-<div class="outline-text-3" id="text-orge5ac65e">
+<div id="outline-container-org51e0037" class="outline-3">
+<h3 id="org51e0037"><a href="#org51e0037">Camada 2: o RNG da própria CoinKite.</a></h3>
+<div class="outline-text-3" id="text-org51e0037">
 <p>
 E de fato, essa implementação existe, em <code>stm32/COLDCARD/rng.c</code>, com um cabeçalho que diz "baseado no rng.c do MicroPython, mas mais paranoico":
 </p>
@@ -584,9 +585,9 @@ Mas olha o <code>static</code> na definição. Essa função é privada do arqui
 </p>
 </div>
 </div>
-<div id="outline-container-orgab6c691" class="outline-3">
-<h3 id="orgab6c691"><a href="#orgab6c691">Camada 3: o fallback do MicroPython.</a></h3>
-<div class="outline-text-3" id="text-orgab6c691">
+<div id="outline-container-org7dbeb03" class="outline-3">
+<h3 id="org7dbeb03"><a href="#org7dbeb03">Camada 3: o fallback do MicroPython.</a></h3>
+<div class="outline-text-3" id="text-org7dbeb03">
 <p>
 Enquanto isso, o MicroPython, no arquivo <code>ports/stm32/rng.c</code>, faz exatamente o que a CoinKite queria com a configuração em <code>mpconfigboard.h</code>, desabilita o seu RNG:
 </p>
@@ -643,9 +644,9 @@ Mas repara bem no que acontece quando o RNG do MicroPython é desligado, não é
 </p>
 </div>
 </div>
-<div id="outline-container-org5845ab0" class="outline-3">
-<h3 id="org5845ab0"><a href="#org5845ab0">Camada 4: a trava que não travou.</a></h3>
-<div class="outline-text-3" id="text-org5845ab0">
+<div id="outline-container-org139aac5" class="outline-3">
+<h3 id="org139aac5"><a href="#org139aac5">Camada 4: a trava que não travou.</a></h3>
+<div class="outline-text-3" id="text-org139aac5">
 <p>
 Aqui é onde todas as peças se encaixam, ou melhor, desencaixam. Na libNgu, no arquivo <code>ngu/random.c</code>, tem uma trava esperando que o RNG do MicroPython esteja habilitado, contradizendo a configuração definida no firmware:
 </p>
@@ -716,9 +717,9 @@ E depois disso, <i>nada mais entra</i>. A variável <code>seeded</code> vira <co
 </div>
 </div>
 </div>
-<div id="outline-container-orgd783b2e" class="outline-2">
-<h2 id="orgd783b2e"><a href="#orgd783b2e">A cereja: o reseed de 32 bits</a></h2>
-<div class="outline-text-2" id="text-orgd783b2e">
+<div id="outline-container-org9492996" class="outline-2">
+<h2 id="org9492996"><a href="#org9492996">A cereja: o reseed de 32 bits</a></h2>
+<div class="outline-text-2" id="text-org9492996">
 <p>
 Nos modelos mais recentes, Mk4, Mk5 e Q tinha uma proteção extra: misturar entropia dos dois elementos seguros do dispositivo no gerador de números aleatórios durante o boot:
 </p>
@@ -818,9 +819,9 @@ Os 32 bits do <code>reseed</code> eram usados pra sobrescrever <i>uma</i> das qu
 </div>
 </div>
 </div>
-<div id="outline-container-orgd585ab6" class="outline-2">
-<h2 id="orgd585ab6"><a href="#orgd585ab6">Por que ninguém viu isso em cinco anos</a></h2>
-<div class="outline-text-2" id="text-orgd585ab6">
+<div id="outline-container-orgcc01df0" class="outline-2">
+<h2 id="orgcc01df0"><a href="#orgcc01df0">Por que ninguém viu isso em cinco anos</a></h2>
+<div class="outline-text-2" id="text-orgcc01df0">
 <p>
 Agora chegou o momento de falarmos dos testes. Um software crítico como esse, que lida com a proteção do patrimônio dos seus usuários, tinha como <i>obrigação</i> ter ampla cobertura de testes. Vimos comentários no código do tipo: vamos substituir essa implementação por uma nossa, só que mais paranoica. O <i>primeiro lugar</i> em que eles precisavam ser paranoicos era nos testes.
 </p>
@@ -878,9 +879,9 @@ A pergunta certa nunca foi "esses bytes parecem aleatórios?". Essa pergunta é 
 </p>
 </div>
 </div>
-<div id="outline-container-org247b55e" class="outline-2">
-<h2 id="org247b55e"><a href="#org247b55e">Os testes que deveriam existir desde o primeiro dia</a></h2>
-<div class="outline-text-2" id="text-org247b55e">
+<div id="outline-container-orgec5a851" class="outline-2">
+<h2 id="orgec5a851"><a href="#orgec5a851">Os testes que deveriam existir desde o primeiro dia</a></h2>
+<div class="outline-text-2" id="text-orgec5a851">
 <p>
 A geração de chave é o caminho crítico de uma hardwallet, se falhar, falha silenciosamente e afeta todos os usuários sem possibilidade de recuperação, chave que nasceu fraca não tem recuperação a não ser jogar fora e criar uma nova, forte. Isso significa que a cobertura de testes da geração de chaves deveria ser grande, e revisada constantemente.
 </p>
@@ -1169,9 +1170,9 @@ A função <code>preprocess</code> usa o gcc pra rodar apenas o pré-processador
 </p>
 </div>
 </div>
-<div id="outline-container-orga42d5b8" class="outline-2">
-<h2 id="orga42d5b8"><a href="#orga42d5b8">Assinar, revisitado</a></h2>
-<div class="outline-text-2" id="text-orga42d5b8">
+<div id="outline-container-org914ea6d" class="outline-2">
+<h2 id="org914ea6d"><a href="#org914ea6d">Assinar, revisitado</a></h2>
+<div class="outline-text-2" id="text-org914ea6d">
 <p>
 Mas e por que mesmo sem gerar entropia manual, nem todo mundo que estava com ColdCard vulnerável perdeu fundos? A resposta é passphrase ou multisig ou as duas coisas juntas.
 </p>
@@ -1275,9 +1276,9 @@ Não vou entrar em detalhes técnicos do multisig: xpubs, descriptor, etc. Já t
 </p>
 </div>
 </div>
-<div id="outline-container-orga4dccf0" class="outline-2">
-<h2 id="orga4dccf0"><a href="#orga4dccf0">Conclusão</a></h2>
-<div class="outline-text-2" id="text-orga4dccf0">
+<div id="outline-container-orge454994" class="outline-2">
+<h2 id="orge454994"><a href="#orge454994">Conclusão</a></h2>
+<div class="outline-text-2" id="text-orge454994">
 <p>
 O ataque da ColdCard não foi um ataque à criptografia do Bitcoin, não foi malware, não foi phishing, não foi invasão. A criptografia funcionou perfeitamente. Foi um erro de integração de build, na fronteira entre três repositórios, que fez o linker escolher a função errada entre duas com a mesma assinatura. Um refactor gigante na camada mais crítica do produto motivado por uma briga de licenciamento, entrou sem revisão. E os testes não verificavam o caminho mais crítico do sistema.
 </p>
@@ -1333,6 +1334,7 @@ Don't trust, verify!
 </a>
 <a class="action-link external-link" href="https://github.com/mauricio-ms" target="_blank" title="Abre em nova aba" aria-label="GitHub (abre em nova aba)" rel="noopener noreferrer">GitHub <svg class="external-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M6 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3"/></svg>
 </a>
+<a class="action-link" href="/feed.xml" type="application/rss+xml" title="Assinar o feed RSS">RSS</a>
 <a class="footer-contact" href="mailto:ms.mauricio93@gmail.com">Contato</a>
 </nav>
 </div>

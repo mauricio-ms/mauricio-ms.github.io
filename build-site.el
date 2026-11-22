@@ -2,6 +2,7 @@
 (add-to-list 'load-path (file-name-directory (or load-file-name buffer-file-name)))
 (require 'site-data)
 (require 'site-render)
+(require 'site-feed)
 (require 'package)
 (setq package-user-dir (expand-file-name ".packages" blog/root))
 (package-initialize)
@@ -132,6 +133,8 @@
          (route (blog/page-route file))
          (article (blog/post-page-p file))
          (toc (and article (blog/contents-nav info)))
+         (_ (when article
+              (puthash (plist-get page :slug) contents blog/feed-bodies)))
          (body
           (cond
            (article
@@ -229,4 +232,7 @@
                :publishing-function #'org-publish-attachment))))
 
 (org-publish-all t)
+(blog/write-feed (expand-file-name "feed.xml" blog/output-directory)
+                 "/feed.xml" "Vida em 8 Bits"
+                 blog/default-description blog/site-origin blog/posts)
 (message "Published %d articles to %s" (length blog/posts) blog/output-directory)

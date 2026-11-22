@@ -18,6 +18,7 @@
 - `#+VIDEO: <YouTube URL or ID>` embeds the post's video (via `youtube-nocookie.com`) at the top of the article text; `tests/check_site.py` rejects any other iframe.
 - `#+DRAFT: t` excludes a post from the listing and publication; files ending in `[video].org` are always treated as drafts. The build deletes stale HTML for draft pages.
 - Post output paths come from the Org filename: `content/posts/foo.org` publishes to `public/blog/foo/index.html`; images beside the Org file are copied recursively into the matching `public/blog/foo/` tree.
+- The build writes an RSS 2.0 feed to `/feed.xml` from `site-feed.el`: every published post, newest first, with the summary as `description` and the whole article as `content:encoded` (absolute URLs, diagrams replaced by their alt text and a link). Its links use `BLOG_SITE_URL`, so a preview feed points at the local server only when the build sets it. `tests/check_site.py` checks the feed.
 - Analytics is loaded from `templates/base.html`.
 - Post comments use giscus, backed by the Discussions of `mauricio-ms/mauricio-ms.github.io` (category "Comentários"), with one discussion per page path. The config is the `.giscus` element in `templates/article.html`; `assets/js/site.js` loads it and keeps it in the site's light/dark theme. giscus reads `giscus.json` (allowed origins) from the repo root on `master`, so changes to it apply only once pushed. Its iframe is injected at runtime, so `tests/check_site.py` never sees it.
 

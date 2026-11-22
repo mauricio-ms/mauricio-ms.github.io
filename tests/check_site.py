@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Check actual published HTML, local assets, routes, and Org heading links."""
+"""Check actual published HTML, local assets, routes, Org heading links and the feed."""
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -11,6 +13,9 @@ REPO = Path(__file__).resolve().parents[1]
 OUTPUT = Path(sys.argv[1] if len(sys.argv) > 1 else REPO / "public").resolve()
 ORIGIN = os.environ.get("BLOG_SITE_URL", "https://vidaem8bits.com").rstrip("/")
 YOUTUBE_EMBED = "https://www.youtube-nocookie.com/embed/"
+FEED = "/feed.xml"
+ATOM_LINK = "{http://www.w3.org/2005/Atom}link"
+CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
 
 
 class Page(HTMLParser):
@@ -73,14 +78,67 @@ def published_posts():
         if not date:
             raise AssertionError(f"Published post lacks DATE: {source}")
         posts.append((date[1], f"/blog/{source.stem}/"))
-    return [route for _, route in sorted(posts, reverse=True)]
+    return sorted(posts, reverse=True)
+
+
+def check_feed(route, posts, pages):
+    """Check the RSS feed against the published posts, newest first."""
+    path = OUTPUT / route.lstrip("/")
+    if not path.is_file():
+        return [f"Missing feed: {route}"]
+    try:
+        channel = ET.parse(path).getroot().find("channel")
+    except ET.ParseError as error:
+        return [f"{route}: invalid XML: {error}"]
+    errors = []
+    self_link = channel.find(ATOM_LINK)
+    if self_link is None or self_link.get("href") != ORIGIN + route:
+        errors.append(f"{route}: missing or wrong atom:link self")
+    items = channel.findall("item")
+    if [item.findtext("link") for item in items] != [ORIGIN + post for _, post in posts]:
+        errors.append(f"{route}: item list/order differs from published inventory")
+    dates = {ORIGIN + post: date for date, post in posts}
+    for item in items:
+        link = item.findtext("link")
+        if item.findtext("guid") != link:
+            errors.append(f"{route}: guid differs from link {link}")
+        try:
+            published = parsedate_to_datetime(item.findtext("pubDate")).date().isoformat()
+        except (TypeError, ValueError):
+            published = None
+        if published != dates.get(link):
+            errors.append(f"{route}: wrong pubDate for {link}")
+        content = item.findtext(CONTENT)
+        if not content:
+            errors.append(f"{route}: content:encoded missing in {link}")
+        elif re.search(r"<[^>]*\sid=", content):
+            errors.append(f"{route}: id attribute (random per build) in {link}")
+        for html in (item.findtext("description"), content):
+            if not html:
+                continue
+            if re.search(r"<(svg|iframe|script)\b", html):
+                errors.append(f"{route}: svg, iframe or script in {link}")
+            for reference in Page(html).references:
+                if not urlsplit(reference).scheme:
+                    errors.append(f"{route}: relative URL {reference} in {link}")
+                    continue
+                result = local_target(reference, "/")
+                if result is None:
+                    continue
+                target, fragment = result
+                if not target.is_file():
+                    errors.append(f"{route}: missing {reference} in {link}")
+                elif fragment and target in pages and fragment not in pages[target].ids:
+                    errors.append(f"{route}: missing anchor {reference} in {link}")
+    return errors
 
 
 def main():
     if not OUTPUT.is_dir():
         raise SystemExit(f"Output directory does not exist: {OUTPUT}")
     errors = []
-    posts = published_posts()
+    dated = published_posts()
+    posts = [route for _, route in dated]
     routes = ["/", "/blog/", "/404.html", *posts]
     pages = {path: Page(path.read_text()) for path in OUTPUT.rglob("*.html")}
     for route in routes:
@@ -123,10 +181,11 @@ def main():
             result = local_target(reference, relative)
             if result and not result[0].is_file():
                 errors.append(f"{relative}: missing CSS asset {reference}")
+    errors.extend(check_feed(FEED, dated, pages))
     if errors:
         print("\n".join(errors))
         raise SystemExit(1)
-    print(f"PASS: {len(routes)} routes, {len(posts)} articles, local assets and heading anchors")
+    print(f"PASS: {len(routes)} routes, {len(posts)} articles, local assets, heading anchors and feed")
 
 
 if __name__ == "__main__":
