@@ -195,8 +195,11 @@ affected post (`http://127.0.0.1:8765/blog/<slug>/`):
 
 ```sh
 BLOG_OUTPUT_DIR=.scratch/preview ./build.sh
-python3 -m http.server 8765 --bind 127.0.0.1 --directory .scratch/preview
+python3 serve.py .scratch/preview
 ```
+
+`serve.py` answers a missing path with the site's `404.html` and status 404,
+like GitHub Pages; `python3 -m http.server` shows its own error page instead.
 
 Run the server in the background. If it is already running on port 8765, just
 rebuild; the server picks up the new files.
@@ -209,4 +212,4 @@ and kept only with `no_save_config = true`, since auto-save strips published
 ports) or `--publish-port 8765` on the command line. A running
 `ai-jail-landlock --publish-bridge 8765` process means the port is published. Without it, rebuild anyway and
 ask the user to serve `.scratch/preview` from a host terminal with the same
-`python3 -m http.server` command.
+`python3 serve.py` command.

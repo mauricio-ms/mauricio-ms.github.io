@@ -6,7 +6,7 @@
 
 ## Commands
 - Full rebuild: `./build.sh`, which runs `emacs -Q --script generate-blog-page.el` and `emacs -Q --script build-site.el`. It overwrites generated files but never deletes the output directory.
-- Isolated preview: `BLOG_OUTPUT_DIR=/tmp/vida-blog-ui-preview ./build.sh`, then `python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/vida-blog-ui-preview`. `build-site.el` refuses an output directory that is the repo root, contains it, or sits inside `content/`, `assets/`, `templates/`, `.git/`, or `.packages/`.
+- Isolated preview: `BLOG_OUTPUT_DIR=/tmp/vida-blog-ui-preview ./build.sh`, then `python3 serve.py /tmp/vida-blog-ui-preview` (port 8765 on 127.0.0.1; like GitHub Pages, it answers a missing path with `404.html`, which `python3 -m http.server` does not). `build-site.el` refuses an output directory that is the repo root, contains it, or sits inside `content/`, `assets/`, `templates/`, `.git/`, or `.packages/`.
 - Validate generated output: `python3 tests/check_site.py [output-dir]` (defaults to `public/`).
 - Focused post index refresh: `emacs -Q --script generate-blog-page.el` regenerates `content/blog.org` from `content/posts/*.org`.
 

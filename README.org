@@ -18,6 +18,7 @@ static assets in =assets/=, and the generated site deployed to GitHub Pages in
 - =generate-blog-page.el= - regenerates =content/blog.org= from post metadata.
 - =build-site.el= - publishes Org content and assets into the output directory.
 - =build.sh= - full rebuild wrapper.
+- =serve.py= - local preview server that answers missing paths with =404.html=.
 - =tests/check_site.py= - validates the generated output.
 - =public/= - generated output deployed to GitHub Pages.
 
@@ -37,7 +38,7 @@ Build an isolated preview without changing =public/=:
 
 #+begin_src sh
 BLOG_OUTPUT_DIR=/tmp/vida-blog-ui-preview ./build.sh
-python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/vida-blog-ui-preview
+python3 serve.py /tmp/vida-blog-ui-preview
 #+end_src
 
 Validate the generated routes, local assets and heading anchors with:
@@ -46,7 +47,9 @@ Validate the generated routes, local assets and heading anchors with:
 python3 tests/check_site.py /tmp/vida-blog-ui-preview
 #+end_src
 
-Open http://127.0.0.1:8765. Emacs users can also serve the output directory with
+Open http://127.0.0.1:8765. =serve.py= answers a missing path with =404.html= and
+status 404, as GitHub Pages does; =python3 -m http.server= shows its own error
+page instead. Emacs users can also serve the output directory with
 =M-x httpd-serve-directory=.
 
 The build overwrites generated files and removes known draft HTML pages. It does
