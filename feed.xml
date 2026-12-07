@@ -7,8 +7,216 @@
 <description>Sistemas, compiladores, algoritmos e ferramentas. Estudos e experiências de quem aprende construindo software.</description>
 <language>pt-BR</language>
 <atom:link href="https://vidaem8bits.com/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Tue, 17 Nov 2026 12:00:00 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 12:00:00 +0000</lastBuildDate>
 <image><url>https://vidaem8bits.com/img/favicon.png</url><title>Vida em 8 Bits</title><link>https://vidaem8bits.com/</link></image>
+<item>
+<title>A NSA mandou trocar a criptografia: o que aconteceu e onde entra o pós-quântico</title>
+<link>https://vidaem8bits.com/blog/a-nsa-mandou-trocar-a-criptografia/</link>
+<guid isPermaLink="true">https://vidaem8bits.com/blog/a-nsa-mandou-trocar-a-criptografia/</guid>
+<pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
+<category>Boletim Bit por Bit</category>
+<description><![CDATA[<p>A NSA mandou acelerar a migração para criptografia pós-quântica e big techs apoiaram o alerta. Entenda o que aconteceu, como funciona a criptografia da internet e onde entram os novos padrões do NIST.</p><p><img src="https://vidaem8bits.com/blog/a-nsa-mandou-trocar-a-criptografia/cover.jpg" alt="Capa do artigo A NSA mandou trocar a criptografia: o que aconteceu e onde entra o pós-quântico"></p><p><a href="https://www.youtube.com/watch?v=MyCjy8hJKo0">Assista ao vídeo no YouTube</a></p><p><a href="https://vidaem8bits.com/blog/a-nsa-mandou-trocar-a-criptografia/">Leia o artigo completo no site.</a></p>]]></description>
+<content:encoded><![CDATA[<p>A NSA mandou acelerar a migração para criptografia pós-quântica e big techs apoiaram o alerta. Entenda o que aconteceu, como funciona a criptografia da internet e onde entram os novos padrões do NIST.</p><p><img src="https://vidaem8bits.com/blog/a-nsa-mandou-trocar-a-criptografia/cover.jpg" alt="Capa do artigo A NSA mandou trocar a criptografia: o que aconteceu e onde entra o pós-quântico"></p><p><a href="https://www.youtube.com/watch?v=MyCjy8hJKo0">Assista ao vídeo no YouTube</a></p><div class="outline-2">
+<h2>Abertura</h2>
+<div class="outline-text-2">
+<p>
+A NSA mandou os sistemas de segurança nacional dos Estados Unidos acelerarem a migração pra criptografia pós-quântica - <b>imediatamente</b>. No mesmo dia, OpenAI, Anthropic, Google, Microsoft, Apple, Amazon, Cloudflare e Oracle assinaram uma nota conjunta apoiando o alerta.
+</p>
+
+<p>
+Dias antes, a <b>Anthropic</b> havia publicado quatro artigos teóricos gerados com um modelo de IA não lançado, investigando possíveis atalhos contra a matemática usada na criptografia pós-quântica. Os próprios autores chamam esses algoritmos quânticos de <b>galácticos</b>: o ganho só aparece com parâmetros astronômicos, muito maiores que os usados nos padrões atuais. Por isso, o resultado não quebra nada em uso hoje.
+</p>
+
+<p>
+Quem incendiou o debate foi Matthew Prince, CEO da <b>Cloudflare</b>. Mesmo com o governo negando ameaça imediata, ele foi ao X dizer que recebeu um briefing grave, sem dar detalhes, falou em criptografia <i>pós-IA</i> e sugeriu assumir que <code>RSA</code> e curvas elípticas estariam em risco. O Bitcoin despencou, vieram acusações de alarmismo e uma grande corretora de cripto anunciou planos pra sair da Cloudflare.
+</p>
+
+<p>
+Hoje é 6 de dezembro de 2026, e você está assistindo ao <b>Boletim Bit por Bit</b>.
+</p>
+</div>
+</div>
+<div class="outline-2">
+<h2>O que a criptografia faz - e como começou</h2>
+<div class="outline-text-2">
+<p>
+Criptografia garante <b>confidencialidade</b>. Ela transforma dados legíveis num bloco inútil pra quem interceptar a mensagem. Só quem tem a <b>chave</b> consegue reverter.
+</p>
+
+<p>
+A criptografia remonta à antiguidade. Na <b>Cifra de César</b>, usada por Júlio César no século I antes de Cristo, cada letra avançava três posições: A virava D, B virava E. Como existem só 25 deslocamentos possíveis, testar todas as combinações é trivial.
+</p>
+
+<div class="figure">
+<div class="diagram">
+<p>[Diagrama da Cifra de César com deslocamento de 3 posições: A vira D, B vira E, C vira F, D vira G e E vira H. <a href="https://vidaem8bits.com/blog/a-nsa-mandou-trocar-a-criptografia/">Veja o diagrama no site.</a>]</p>
+</div>
+<p><span class="figure-number">Figura 1: </span>Deslocamento de 3 posições na Cifra de César: cada letra avança três casas no alfabeto</p>
+</div>
+
+<p>
+Mesmo embaralhando o alfabeto inteiro, a cifra cai pela técnica de <b>análise de frequência</b>. No século IX, o estudioso árabe Al-Kindi notou que nenhuma língua distribui letras por igual - em português, A e E dominam sobre K ou W. Contando os símbolos mais repetidos, você descobre primeiro as letras mais frequentes e, a partir delas, as palavras e o resto do texto vão se revelando.
+</p>
+
+<p>
+Pra esconder esse padrão surgiram máquinas eletromecânicas como a <b>Enigma</b>, usada pela Alemanha nazista na Segunda Guerra. A cada tecla pressionada, rotores internos giravam e mudavam a tabela de substituição - então a mesma letra podia virar letras diferentes ao longo da mensagem. Ainda assim, partindo do trabalho de matemáticos poloneses, a equipe britânica de Bletchley Park, com Alan Turing entre os principais nomes, conseguiu quebrá-la automatizando testes de combinações e explorando falhas do design. A informação obtida ajudou os Aliados a vencer a guerra.
+</p>
+
+<p>
+Todos esses esquemas tinham o mesmo gargalo: a mesma chave tranca e destranca. Os dois lados precisavam combinar o segredo antes. Na internet isso não funciona - você não encontra um servidor bancário antes de mandar sua senha.
+</p>
+</div>
+</div>
+<div class="outline-2">
+<h2>A base matemática moderna</h2>
+<div class="outline-text-2">
+<p>
+A criptografia moderna não é inquebrável em teoria. A segurança dela está em tornar a quebra impossível em <b>tempo razoável</b>, apoiada em problemas matemáticos difíceis de inverter - as chamadas <b>funções de mão única</b>. Multiplicar dois primos gigantes leva milissegundos; pegar só o resultado e achar os primos originais pode levar mais tempo que a idade do universo.
+</p>
+
+<p>
+Essa força é medida em <b>bits de segurança</b>. 128 bits de segurança significam que um atacante precisaria de algo na ordem de 2¹²⁸ testes pra quebrar o esquema - um número impraticável pra qualquer computador convencional.
+</p>
+
+<p>
+Existe ainda a diferença entre segurança <b>comprovável</b> e <b>provável</b>. Às vezes dá pra provar matematicamente que quebrar um método é tão difícil quanto resolver um problema conhecido. Mas nem sempre: não existe prova de que quebrar o <code>RSA</code> seja tão difícil quanto fatorar números grandes. Aí entra a segurança <b>provável</b>. Nela, deixar o algoritmo público faz <b>parte</b> da proteção. Em 1883, Auguste Kerckhoffs formalizou essa regra: a segurança depende só da chave e da matemática. Com o método aberto, a confiança aumenta conforme especialistas habilidosos tentam quebrá-lo por anos e falham. Já esquemas secretos, como a criptografia original dos DVDs, caíram assim que o algoritmo vazou.
+</p>
+</div>
+</div>
+<div class="outline-2">
+<h2>Os principais esquemas usados hoje</h2>
+<div class="outline-text-2">
+<p>
+A criptografia moderna se divide em tipos de algoritmos, porque cada um <b>resolve um problema diferente</b>.
+</p>
+</div>
+<div class="outline-3">
+<h3>Criptografia simétrica: AES</h3>
+<div class="outline-text-3">
+<p>
+A <b>criptografia simétrica</b> usa uma chave única pra cifrar e decifrar. Ela protege <b>grandes volumes de dados</b> com velocidade: disco do computador, Wi-Fi, backups na nuvem e todo o tráfego <code>HTTPS</code> depois que a conexão abre.
+</p>
+
+<p>
+O padrão hoje é o <b>AES</b>, acelerado direto em instruções das CPUs modernas. Ele substituiu o <code>DES</code>, criado pela IBM e padronizado em 1977, cujas chaves de 56 bits ficaram curtas demais para computadores modernos. Em 1997, o <code>NIST</code> abriu uma competição global e escolheu em 2000 o <code>Rijndael</code>, dos belgas Joan Daemen e Vincent Rijmen.
+</p>
+</div>
+</div>
+<div class="outline-3">
+<h3>Troca de chaves: Diffie-Hellman</h3>
+<div class="outline-text-3">
+<p>
+O <code>AES</code> cifra dados em alta velocidade, mas exige que os dois lados já tenham a mesma chave. Pra resolver como combinar essa chave numa rede que qualquer um pode vigiar, entra a <b>troca de chaves</b> - o protocolo <b>Diffie-Hellman</b>. Ele roda na abertura de conexões <code>HTTPS</code>, <code>SSH</code>, <code>VPNs</code> e aplicativos de mensagem como WhatsApp e Signal.
+</p>
+
+<p>
+Cada ponta mistura parâmetros públicos com um segredo local e troca só o resultado parcial pela rede, chegando à mesma chave compartilhada sem enviar o segredo em aberto. A segurança vem do <b>logaritmo discreto</b> - fácil de calcular na ida, difícil de reverter na volta. Com essa chave pronta, o <code>AES</code> assume pra cifrar o tráfego.
+</p>
+
+<div class="figure">
+<div class="diagram">
+<p>[Diagrama da troca de chaves Diffie-Hellman: Alice com segredo a envia g^a mod p para Bob; Bob com segredo b envia g^b mod p para Alice; ambos chegam à mesma chave compartilhada g^ab mod p. <a href="https://vidaem8bits.com/blog/a-nsa-mandou-trocar-a-criptografia/">Veja o diagrama no site.</a>]</p>
+</div>
+<p><span class="figure-number">Figura 2: </span>Troca de chaves Diffie-Hellman: Alice e Bob trocam resultados parciais pela rede e chegam à mesma chave compartilhada sem expor os segredos locais</p>
+</div>
+
+<p>
+Esse protocolo foi publicado em 1976 em Stanford por Whitfield Diffie e Martin Hellman, apoiados nas ideias de Ralph Merkle, inaugurando a criptografia de chave pública moderna.
+</p>
+</div>
+</div>
+<div class="outline-3">
+<h3>Chave pública e assinaturas: RSA e Curvas Elípticas</h3>
+<div class="outline-text-3">
+<p>
+O terceiro pilar é a <b>criptografia assimétrica</b>, ou de chave pública. Ela permite que qualquer um cifre dados que só você abre e prova identidade com <b>assinaturas digitais</b>. Você gera um par ligado pela matemática: uma <b>chave pública</b>, visível pra todos, e uma <b>chave privada</b>, que nunca sai da sua máquina. Isso valida certificados <code>TLS</code>, atualizações de sistema, firmwares e criptomoedas.
+</p>
+
+<p>
+O primeiro grande padrão foi o <b>RSA</b>, criado em 1977 no MIT por Ron Rivest, Adi Shamir e Leonard Adleman. Ele se apoia no <b>problema da fatoração</b> de números grandes, exigindo chaves pesadas de 2 mil a 4 mil bits.
+</p>
+
+<p>
+Pra manter a proteção com chaves curtas, veio a criptografia de <b>Curvas Elípticas</b>, o <code>ECC</code>, que leva o problema do logaritmo discreto para pontos sobre uma curva matemática. 256 bits equivalem a cerca de 3 mil bits no <code>RSA</code>. Proposta em 1985 por Neal Koblitz e Victor Miller, essa eficiência levou as curvas elípticas a dominar a web moderna, o <code>SSH</code>, celulares e o <a href="https://vidaem8bits.com/blog/como-o-bitcoin-funciona/">Bitcoin</a>.
+</p>
+</div>
+</div>
+</div>
+<div class="outline-2">
+<h2>Onde o pós-quântico entra - e por que a NSA cobra isso agora</h2>
+<div class="outline-text-2">
+<p>
+É nessa camada que a <b>criptografia pós-quântica</b> entra. A criptografia simétrica resiste bem: o algoritmo quântico de Lov Grover, de 1996, só corta a força pela metade, então o <code>AES-256</code> segue seguro. O temor dos computadores quânticos vem principalmente do algoritmo descoberto por Peter Shor em 1995. Dado que exista um computador quântico grande e estável, ele resolve rapidamente uma classe de problemas ligados a <b>funções periódicas</b>. Essa classe abarca toda a criptografia de chave pública e troca de chaves usada hoje: <code>RSA</code>, <code>Diffie-Hellman</code> e <b>Curvas Elípticas</b>.
+</p>
+
+<p>
+A <b>criptografia pós-quântica</b> consiste em algoritmos que um computador quântico seja incapaz de quebrar. Quatro grandes famílias são estudadas: algoritmos baseados em códigos, em <code>lattices</code>, em equações multivariadas e baseados em <code>hash</code>. Em 2024, o <code>NIST</code> já padronizou algoritmos dessa nova geração pra troca de chaves e assinaturas, e servidores <code>HTTPS</code> e <code>SSH</code> já rodam em modo híbrido, somando curva elíptica com pós-quântico.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>$ echo | openssl s_client -connect cloudflare.com:443 -servername cloudflare.com 2&gt;/dev/null | grep -E 'Protocol|Negotiated'
+Negotiated TLS1.3 group: X25519MLKEM768
+Protocol: TLSv1.3
+</code></pre>
+</div>
+
+<p>
+E por que a NSA exige essa migração agora, sem a internet estar quebrada hoje? Primeiro, <code>harvest now, decrypt later</code>: adversários já gravam tráfego cifrado hoje pra decifrar no futuro. Segundo, hardware e firmware de longa vida: servidor web atualiza em minutos, mas raízes de confiança gravadas em roteadores, carros, satélites e infraestrutura crítica ficam mais de uma década em campo.
+</p>
+
+<p>
+Além disso, entra o fator IA. Os artigos da Anthropic não derrubam os padrões do <code>NIST</code>, mas mostraram que modelos avançados aceleram a descoberta de atalhos teóricos na criptoanálise e reduzem a margem de tempo. Por isso a NSA também cobra <b>agilidade criptográfica</b>: sistemas prontos pra trocar de algoritmo sem reconstruir toda a infraestrutura.
+</p>
+
+<p>
+Na prática, migrar agora resolve o risco antes da crise: impede que dados gravados hoje sejam abertos amanhã, blinda assinaturas de hardware que vão durar décadas e prepara a internet pra trocar de matemática sem pânico de última hora.
+</p>
+
+<p>
+Esse é um formato novo aqui no canal: vídeos mais curtos e diretos sobre o que está rolando no mundo da tecnologia, indo além da manchete. Não vai substituir os vídeos técnicos - é um conteúdo adicional pra acompanhar o que acontece de mais relevante. Se curtiu, deixa o like, se inscreve no canal e comenta o que achou desse formato. Valeu!
+</p>
+</div>
+</div>
+<div class="outline-2">
+<h2>Fontes e referências</h2>
+<div class="outline-text-2">
+<p>
+Notícias e comunicados (dez/2026):
+</p>
+<ul class="org-ul">
+<li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation">NSA — Press release sobre transição para criptografia pós-quântica</a></li>
+<li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">ONCD / NSA / CISA — Declaração conjunta</a></li>
+<li><a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Nota conjunta das empresas de tecnologia sobre pós-quântica</a></li>
+<li><a href="https://github.com/anthropics/formal-math/tree/main/lattices">Anthropic — Repositório formal-math (4 artigos sobre lattices e algoritmos galácticos)</a></li>
+<li><a href="https://blog.cloudflare.com/pq-is-still-safe/">Cloudflare — Post-quantum cryptography is still safe</a></li>
+<li><a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare — Project Quantum Leap (100% pós-quântica em 2027)</a></li>
+</ul>
+
+<p>
+Papers, padrões e referências históricas:
+</p>
+<ul class="org-ul">
+<li><a href="https://www.petitcolas.net/kerckhoffs/crypto_militaire_1.pdf">Auguste Kerckhoffs — La Cryptographie Militaire (1883)</a></li>
+<li><a href="https://www.cs.cmu.edu/~dst/DeCSS/FrankStevenson/analysis.html">Frank A. Stevenson — Cryptanalysis of DVD CSS (1999)</a></li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf">NIST FIPS 197 (AES)</a></li>
+<li><a href="https://ee.stanford.edu/~hellman/publications/24.pdf">Diffie &amp; Hellman — New Directions in Cryptography (1976)</a></li>
+<li><a href="https://people.csail.mit.edu/rivest/Rsapaper.pdf">Rivest, Shamir &amp; Adleman — Paper original do RSA (1978)</a></li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf">NIST SP 800-186 (Curvas Elípticas)</a> e <a href="https://www.rfc-editor.org/rfc/rfc7748.html">IETF RFC 7748 (X25519)</a></li>
+<li><a href="https://arxiv.org/pdf/quant-ph/9508027">Peter Shor (1995) — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms</a></li>
+<li><a href="https://arxiv.org/pdf/quant-ph/9605043">Lov Grover (1996) — A fast quantum mechanical algorithm for database search</a></li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf">NIST FIPS 203 (ML-KEM)</a> e <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf">NIST FIPS 204 (ML-DSA)</a></li>
+</ul>
+
+<p>
+Crédito da imagem de capa:
+</p>
+<ul class="org-ul">
+<li>Foto de Matthew Prince: <a href="https://commons.wikimedia.org/wiki/File:Matthew_Prince_(54921211639).jpg">Web Summit, CC BY 4.0 (Wikimedia Commons)</a></li>
+</ul>
+</div>
+</div>
+<p><a href="https://vidaem8bits.com/blog/a-nsa-mandou-trocar-a-criptografia/#comentarios">Comente no site.</a></p>]]></content:encoded>
+</item>
 <item>
 <title>O Ataque da ColdCard e como se proteger</title>
 <link>https://vidaem8bits.com/blog/o-ataque-da-coldcard-e-como-se-proteger/</link>
