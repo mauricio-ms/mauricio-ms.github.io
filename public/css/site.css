@@ -411,7 +411,8 @@ html[data-theme=light] .theme-switch-sun {
 }
 .card-meta {
   display:flex;
-  gap:16px;
+  flex-wrap:wrap;
+  gap:8px 14px;
   align-items:center;
   font:12px/1.5 Jet,monospace;
   letter-spacing:.04em;
@@ -420,6 +421,18 @@ html[data-theme=light] .theme-switch-sun {
 }
 .card-meta>span {
   color:var(--soft)
+}
+.card-meta .series-badge,
+.article-meta .series-badge {
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:3px;
+  background:var(--accent);
+  color:var(--accent-ink);
+  font:11px/1.4 Jet,monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  white-space:nowrap
 }
 .card-content .card-title {
   font:600 26px/1.14 Aile,system-ui,sans-serif;
@@ -580,7 +593,8 @@ html[data-theme=light] .theme-switch-sun {
 }
 .article-meta {
   display:flex;
-  gap:20px;
+  flex-wrap:wrap;
+  gap:10px 20px;
   align-items:center;
   font:12px/1.5 Jet,monospace;
   color:var(--muted);
@@ -613,6 +627,9 @@ html[data-theme=light] .theme-switch-sun {
   color:var(--muted);
   max-width:680px;
   margin:0 0 35px
+}
+.article-deck:last-child {
+  margin-bottom:0
 }
 .article-cover {
   margin:35px 0 0;
@@ -1040,6 +1057,11 @@ html[data-theme=light] .theme-switch-sun {
     display:block;
     font-size:12px;
     margin-top:9px
+  }
+  .article-meta>.series-badge {
+    display:inline-block;
+    margin:0 10px 10px 0;
+    font-size:11px
   }
   .article-masthead h1 {
     font-size:43px;

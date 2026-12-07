@@ -26,7 +26,7 @@ def prose(path):
             in_block = False
         elif in_block or not stripped or re.match(r"\*+ ", line):
             continue
-        elif stripped.startswith(("#", "|", "[[file:")):
+        elif stripped.startswith(("#", "|", "[[file:")) or re.match(r"^\[[^\[\]]+\]$", stripped):
             continue
         else:
             lines.append(stripped[2:] if stripped.startswith("- ") else stripped)

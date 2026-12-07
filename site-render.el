@@ -25,6 +25,12 @@
                 (blog/escape (substring title (+ split 2))) "</span>")
       (blog/escape title))))
 
+(defun blog/series-badge (post)
+  "Render the series badge for POST, or nil when it has no SERIES."
+  (let ((series (plist-get post :series)))
+    (unless (string-empty-p series)
+      (format "<span class=\"series-badge\">%s</span>" (blog/escape series)))))
+
 (defun blog/card (post &optional featured heading-level)
   "Render POST as a card, optionally FEATURED."
   (let* ((title (plist-get post :title))
@@ -46,6 +52,7 @@
       (cons "visual" visual)
       (cons "date" (blog/escape (plist-get post :date)))
       (cons "date-label" (blog/date-label (plist-get post :date) t))
+      (cons "series" (blog/series-badge post))
       (cons "heading-tag" (if (equal heading-level 3) "h3" "h2"))
       (cons "title" (blog/title-html title))
       (cons "description" (blog/escape (plist-get post :description)))))))

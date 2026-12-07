@@ -19,7 +19,7 @@
   (with-temp-buffer
     (insert-file-contents file)
     (delay-mode-hooks (org-mode))
-    (let* ((keywords (org-collect-keywords '("TITLE" "DATE" "COVER" "DESCRIPTION" "DRAFT" "VIDEO")))
+    (let* ((keywords (org-collect-keywords '("TITLE" "DATE" "COVER" "DESCRIPTION" "DRAFT" "VIDEO" "SERIES")))
            (get (lambda (key) (string-trim (or (cadr (assoc key keywords)) ""))))
            (raw-date (funcall get "DATE"))
            (draft (downcase (funcall get "DRAFT")))
@@ -34,6 +34,7 @@
                                         (string-to-number (substring iso 0 4))))
             :cover (funcall get "COVER") :description (funcall get "DESCRIPTION")
             :video (funcall get "VIDEO")
+            :series (funcall get "SERIES")
             :draft (or (member draft '("t" "true" "yes" "1"))
                        (string-match-p "\\[video\\]\\'" slug))
             :url (concat "/blog/" slug "/")))))

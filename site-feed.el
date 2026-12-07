@@ -130,6 +130,10 @@ as description and the whole article as content:encoded."
                   (format "<link>%s</link>\n" (blog/escape url))
                   (format "<guid isPermaLink=\"true\">%s</guid>\n" (blog/escape url))
                   (format "<pubDate>%s</pubDate>\n" (blog/feed-date (plist-get post :date)))
+                  (let ((series (plist-get post :series)))
+                    (if (and series (not (string-empty-p series)))
+                        (format "<category>%s</category>\n" (blog/escape series))
+                      ""))
                   (format "<description>%s</description>\n"
                           (blog/feed-cdata
                            (with-temp-buffer

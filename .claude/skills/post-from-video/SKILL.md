@@ -1,6 +1,6 @@
 ---
 name: post-from-video
-description: Create a blog post from a Vida em 8 Bits YouTube video, using the narration transcript, cover and images in the channel repo (~/Personal/development/projects/canal), and add the video to it once it is on YouTube. Use when the user asks to create, write or publish a post for a video, or sends the YouTube link of a video whose post is already published.
+description: Create a blog post from a Vida em 8 Bits YouTube video — either a long technical video (~/Personal/development/projects/canal) or a short Boletim Bit por Bit episode (~/development/projects/vida-em-8-bits-news) — and add the video to it once it is on YouTube. Use when the user asks to create, write or publish a post for a video, or sends the YouTube link of a video whose post is already published.
 ---
 
 # Post from a video
@@ -19,9 +19,12 @@ links to other posts, Org pitfalls, images, covers and checks.
 
 ## 1. Gather the material
 
-The channel repo is `~/Personal/development/projects/canal` (read-only from
-ai-jail), one folder per video, `<N>-<slug>/`.
+Videos come from two repositories:
 
+- **Long technical videos:** `~/Personal/development/projects/canal` (read-only from ai-jail), one folder per video, `<N>-<slug>/`.
+- **Short news/tech videos (*Boletim Bit por Bit*):** `~/development/projects/vida-em-8-bits-news`, one folder per episode, `episodes/<YYYY-MM-DD>-<slug>/`.
+
+For `canal`:
 - **Transcript:** `<video>/00_content/transcript*.org`. Several
   `transcript-<n>-*.org` files mean several parts: ask whether they become one
   post or several. `00_content/` also holds other text (`transcript-annotated.org`,
@@ -41,10 +44,34 @@ ai-jail), one folder per video, `<N>-<slug>/`.
 - **Date:** the day the video goes up on YouTube, never the day the post is
   written. `published/<YYYY-MM-DD>/` folders record it for some videos, not all.
   Ask the user when the video has no dated folder.
+
+For `vida-em-8-bits-news` (*Boletim Bit por Bit*):
+- **Series keyword:** set `#+SERIES: Boletim Bit por Bit` in the post header so
+  the card and article masthead show the series badge.
+- **Transcript:** `episodes/<ep>/01_script/transcript.org` (delivery cues like
+  `[DIDÁTICO]` / `[RÁPIDO]` and `#+BEGIN_COMMENT` blocks are stripped by
+  `build_post.py`, and production headings like `* Vinheta` can be dropped while
+  keeping the verbatim sentence).
+- **Visuals & sources:** `03_vstudio/*.vstudio/project.json` lists the actual
+  `@draw-*` diagrams and `@code-terminal` snippets used in the video;
+  `05_publish/youtube.md` holds the title, chapters and curated links to append
+  as `* Fontes e referências`.
+- **Cover:** `04_cover/` holds the 3 YouTube A/B covers. Ask the user which
+  cover to reuse (or copy the chosen one as `cover.jpg`, including image
+  credits in `* Fontes e referências` when applicable). For `Boletim Bit por
+  Bit`, `build-site.el` uses `#+COVER:` only on listing cards, OpenGraph and
+  feeds, omitting `.article-cover` on the article detail page (where the
+  embedded video already shows its thumbnail).
+- **YouTube description backlink:** update `05_publish/youtube.md` with the
+  post's public URL (`https://vidaem8bits.com/blog/<slug>/`) so the link is
+  ready when uploading the video.
+- **Date:** confirm the YouTube publication date with the user (often the date
+  spoken in the vinheta, not the dossier folder date).
+
 - **YouTube URL:** usually there is none yet, so do not wait for it: the post
   is published without `#+VIDEO:` (step 5). If the video is already up, ask for
   the link. YouTube is unreachable from ai-jail (yt-dlp and web fetches fail at
-  the proxy) and the channel repo stores no video links.
+  the proxy) and neither video repo stores video links.
 
 ## 2. Write the post
 
@@ -73,9 +100,10 @@ Only add structure:
   `- ` list.
 - **Images** from the video's material.
 
-Drop the transcript's production lines: `#+OPTIONS`, `#+PROPERTY`, `#+TITLE` and
-`# …` comments such as `# ASSET(…)` notes. Src block header arguments such as
-`:tangle` are harmless.
+Drop the transcript's production lines: `#+OPTIONS`, `#+PROPERTY`, `#+TITLE`,
+`#+DATE`, `#+BEGIN_COMMENT`/`#+END_COMMENT` blocks, standalone voice-delivery
+cues (`[DIDÁTICO]`, `[RÁPIDO]`, etc.), and `# …` comments such as `# ASSET(…)`
+notes. Src block header arguments such as `:tangle` are harmless.
 
 ### Build it with a script
 

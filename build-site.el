@@ -144,12 +144,14 @@
               (cons "title" (blog/title-html title))
               (cons "date" (blog/escape (plist-get page :date)))
               (cons "date-label" (blog/date-label (plist-get page :date)))
+              (cons "series" (blog/series-badge page))
               (cons "description"
                     (unless (string-empty-p (plist-get page :description))
                       (concat "<p class=\"article-deck\">"
                               (blog/escape (plist-get page :description)) "</p>")))
               (cons "cover"
-                    (unless (string-empty-p (plist-get page :cover))
+                    (unless (or (string-empty-p (plist-get page :cover))
+                                (string= (plist-get page :series) "Boletim Bit por Bit"))
                       (format "<figure class=\"article-cover\"><img src=\"%s\" alt=\"%s\" fetchpriority=\"high\"></figure>"
                               (blog/escape (plist-get page :cover))
                               (blog/escape (concat "Capa do artigo " title)))))

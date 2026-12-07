@@ -20,6 +20,8 @@ HEADER = """#+TITLE: TODO
 #+DESCRIPTION: TODO
 #+COVER: /blog/TODO/cover.png
 """
+# Optional for series posts (e.g. Boletim Bit por Bit):
+# #+SERIES: Boletim Bit por Bit
 
 # Fixes the user confirmed (typos, grammar) and links to other posts, as
 # (old, new); each old text must occur once.
@@ -54,6 +56,17 @@ class Post:
         hits = [i for i, line in enumerate(self.lines) if line.startswith(prefix)]
         assert len(hits) == 1, f"{prefix!r} matches lines {hits}"
         return hits[0]
+
+    def drop_line(self, exact):
+        """Remove the single line matching EXACT."""
+        hits = [i for i, line in enumerate(self.lines) if line == exact]
+        assert len(hits) == 1, f"{exact!r} matches lines {hits}"
+        del self.lines[hits[0]]
+
+    def insert_after(self, prefix, new_lines):
+        """Insert NEW_LINES right after the line starting with PREFIX."""
+        i = self.find(prefix) + 1
+        self.lines[i:i] = new_lines
 
     def block(self, prefix):
         """Return the (begin, end) line indexes of the block holding PREFIX."""
@@ -147,17 +160,26 @@ def load(path):
     for old, new in APPROVED_FIXES:
         assert text.count(old) == 1, f"{old!r} must occur once"
         text = text.replace(old, new)
-    lines, in_block = [], False
+    lines, in_block, in_comment = [], False, False
     for line in text.rstrip("\n").split("\n"):
-        lower = line.lower()
+        stripped = line.strip()
+        lower = stripped.lower()
+        if lower == "#+begin_comment":
+            in_comment = True
+            continue
+        if in_comment:
+            if lower == "#+end_comment":
+                in_comment = False
+            continue
         if lower.startswith("#+begin_"):
             in_block = True
         elif lower.startswith("#+end_"):
             in_block = False
         elif not in_block and (
-                lower.startswith(("#+options", "#+property", "#+title"))
-                or line == "#" or line.startswith("# ")):
-            continue  # transcript production lines, not narration
+                lower.startswith(("#+options", "#+property", "#+title", "#+date"))
+                or line == "#" or line.startswith("# ")
+                or re.match(r"^\[[^\[\]]+\]$", stripped)):
+            continue  # transcript production lines and delivery cues, not narration
         lines.append(line)
     return lines
 

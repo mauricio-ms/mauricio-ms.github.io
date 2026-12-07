@@ -72,8 +72,9 @@ the work moves, and delete it once the work is committed or dropped.
 
 This blog is the companion site for the Vida em 8 Bits YouTube channel,
 https://www.youtube.com/@vidaem8bits. The home hero (`templates/home.html`) and
-the footer (`templates/footer.html`) link to it. Video production files live in
-a separate git repository, `~/Personal/development/projects/canal`.
+the footer (`templates/footer.html`) link to it. Long technical video files live
+in `~/Personal/development/projects/canal`, and short *Boletim Bit por Bit*
+episodes live in `~/development/projects/vida-em-8-bits-news`.
 
 To create a post from a video, use the `post-from-video` skill
 (`.claude/skills/post-from-video/`).
@@ -88,12 +89,14 @@ without accents, words joined by hyphens
 ```org
 #+TITLE: Por que computadores só entendem 0s e 1s?
 #+DATE: <2025-12-12>
+#+SERIES: Boletim Bit por Bit
 #+DESCRIPTION: One sentence; it becomes the card excerpt and page metadata.
 #+COVER: /blog/<slug>/cover.png
 #+VIDEO: https://youtu.be/fsUhCkr79Ys
 ```
 
-`#+VIDEO:` is optional. It takes a youtu.be, watch?v=, shorts or embed link, or
+`#+SERIES:` is optional; when set, the post card and article masthead show a
+series badge (and the RSS feeds emit `<category>`). `#+VIDEO:` is optional. It takes a youtu.be, watch?v=, shorts or embed link, or
 a bare ID, and the article page embeds it (youtube-nocookie) at the top of the
 text, beside the table of contents.
 

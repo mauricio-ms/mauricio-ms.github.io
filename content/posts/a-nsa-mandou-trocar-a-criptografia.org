@@ -1,0 +1,161 @@
+#+TITLE: A NSA mandou trocar a criptografia: o que aconteceu e onde entra o pós-quântico
+#+DATE: <2026-12-06>
+#+SERIES: Boletim Bit por Bit
+#+DESCRIPTION: A NSA mandou acelerar a migração para criptografia pós-quântica e big techs apoiaram o alerta. Entenda o que aconteceu, como funciona a criptografia da internet e onde entram os novos padrões do NIST.
+#+COVER: /blog/a-nsa-mandou-trocar-a-criptografia/cover.jpg
+#+VIDEO: https://www.youtube.com/watch?v=MyCjy8hJKo0
+
+* Abertura
+
+A NSA mandou os sistemas de segurança nacional dos Estados Unidos acelerarem a migração pra criptografia pós-quântica - *imediatamente*. No mesmo dia, OpenAI, Anthropic, Google, Microsoft, Apple, Amazon, Cloudflare e Oracle assinaram uma nota conjunta apoiando o alerta.
+
+Dias antes, a *Anthropic* havia publicado quatro artigos teóricos gerados com um modelo de IA não lançado, investigando possíveis atalhos contra a matemática usada na criptografia pós-quântica. Os próprios autores chamam esses algoritmos quânticos de *galácticos*: o ganho só aparece com parâmetros astronômicos, muito maiores que os usados nos padrões atuais. Por isso, o resultado não quebra nada em uso hoje.
+
+Quem incendiou o debate foi Matthew Prince, CEO da *Cloudflare*. Mesmo com o governo negando ameaça imediata, ele foi ao X dizer que recebeu um briefing grave, sem dar detalhes, falou em criptografia /pós-IA/ e sugeriu assumir que ~RSA~ e curvas elípticas estariam em risco. O Bitcoin despencou, vieram acusações de alarmismo e uma grande corretora de cripto anunciou planos pra sair da Cloudflare.
+
+Hoje é 6 de dezembro de 2026, e você está assistindo ao *Boletim Bit por Bit*.
+
+* O que a criptografia faz - e como começou
+
+Criptografia garante *confidencialidade*. Ela transforma dados legíveis num bloco inútil pra quem interceptar a mensagem. Só quem tem a *chave* consegue reverter.
+
+A criptografia remonta à antiguidade. Na *Cifra de César*, usada por Júlio César no século I antes de Cristo, cada letra avançava três posições: A virava D, B virava E. Como existem só 25 deslocamentos possíveis, testar todas as combinações é trivial.
+
+#+begin_export html
+<div class="figure">
+<div class="diagram">
+<svg class="dg" width="520" height="142" viewBox="0 0 520 142" style="min-width: 380px" role="img" aria-labelledby="dg-cesar-t">
+<title id="dg-cesar-t">Diagrama da Cifra de César com deslocamento de 3 posições: A vira D, B vira E, C vira F, D vira G e E vira H</title>
+<defs><marker id="dg-cesar-tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="lbl" x="18" y="34">original</text>
+<text class="lbl" x="18" y="114">cifrado (+3)</text>
+<text x="165" y="34" text-anchor="middle">A</text>
+<text x="241" y="34" text-anchor="middle">B</text>
+<text x="317" y="34" text-anchor="middle">C</text>
+<text x="393" y="34" text-anchor="middle">D</text>
+<text x="469" y="34" text-anchor="middle">E</text>
+<line class="wire" x1="165" y1="46" x2="165" y2="82" marker-end="url(#dg-cesar-tip)"/>
+<line class="wire" x1="241" y1="46" x2="241" y2="82" marker-end="url(#dg-cesar-tip)"/>
+<line class="wire" x1="317" y1="46" x2="317" y2="82" marker-end="url(#dg-cesar-tip)"/>
+<line class="wire" x1="393" y1="46" x2="393" y2="82" marker-end="url(#dg-cesar-tip)"/>
+<line class="wire" x1="469" y1="46" x2="469" y2="82" marker-end="url(#dg-cesar-tip)"/>
+<rect class="box" x="127" y="88" width="76" height="44"/><text class="acc" x="165" y="115" text-anchor="middle">D</text>
+<rect class="box" x="203" y="88" width="76" height="44"/><text class="acc" x="241" y="115" text-anchor="middle">E</text>
+<rect class="box" x="279" y="88" width="76" height="44"/><text class="acc" x="317" y="115" text-anchor="middle">F</text>
+<rect class="box" x="355" y="88" width="76" height="44"/><text class="acc" x="393" y="115" text-anchor="middle">G</text>
+<rect class="box" x="431" y="88" width="76" height="44"/><text class="acc" x="469" y="115" text-anchor="middle">H</text>
+</svg>
+</div>
+<p><span class="figure-number">Figura 1: </span>Deslocamento de 3 posições na Cifra de César: cada letra avança três casas no alfabeto</p>
+</div>
+#+end_export
+
+Mesmo embaralhando o alfabeto inteiro, a cifra cai pela técnica de *análise de frequência*. No século IX, o estudioso árabe Al-Kindi notou que nenhuma língua distribui letras por igual - em português, A e E dominam sobre K ou W. Contando os símbolos mais repetidos, você descobre primeiro as letras mais frequentes e, a partir delas, as palavras e o resto do texto vão se revelando.
+
+Pra esconder esse padrão surgiram máquinas eletromecânicas como a *Enigma*, usada pela Alemanha nazista na Segunda Guerra. A cada tecla pressionada, rotores internos giravam e mudavam a tabela de substituição - então a mesma letra podia virar letras diferentes ao longo da mensagem. Ainda assim, partindo do trabalho de matemáticos poloneses, a equipe britânica de Bletchley Park, com Alan Turing entre os principais nomes, conseguiu quebrá-la automatizando testes de combinações e explorando falhas do design. A informação obtida ajudou os Aliados a vencer a guerra.
+
+Todos esses esquemas tinham o mesmo gargalo: a mesma chave tranca e destranca. Os dois lados precisavam combinar o segredo antes. Na internet isso não funciona - você não encontra um servidor bancário antes de mandar sua senha.
+
+* A base matemática moderna
+
+A criptografia moderna não é inquebrável em teoria. A segurança dela está em tornar a quebra impossível em *tempo razoável*, apoiada em problemas matemáticos difíceis de inverter - as chamadas *funções de mão única*. Multiplicar dois primos gigantes leva milissegundos; pegar só o resultado e achar os primos originais pode levar mais tempo que a idade do universo.
+
+Essa força é medida em *bits de segurança*. 128 bits de segurança significam que um atacante precisaria de algo na ordem de 2¹²⁸ testes pra quebrar o esquema - um número impraticável pra qualquer computador convencional.
+
+Existe ainda a diferença entre segurança *comprovável* e *provável*. Às vezes dá pra provar matematicamente que quebrar um método é tão difícil quanto resolver um problema conhecido. Mas nem sempre: não existe prova de que quebrar o ~RSA~ seja tão difícil quanto fatorar números grandes. Aí entra a segurança *provável*. Nela, deixar o algoritmo público faz *parte* da proteção. Em 1883, Auguste Kerckhoffs formalizou essa regra: a segurança depende só da chave e da matemática. Com o método aberto, a confiança aumenta conforme especialistas habilidosos tentam quebrá-lo por anos e falham. Já esquemas secretos, como a criptografia original dos DVDs, caíram assim que o algoritmo vazou.
+
+* Os principais esquemas usados hoje
+
+A criptografia moderna se divide em tipos de algoritmos, porque cada um *resolve um problema diferente*.
+
+** Criptografia simétrica: AES
+A *criptografia simétrica* usa uma chave única pra cifrar e decifrar. Ela protege *grandes volumes de dados* com velocidade: disco do computador, Wi-Fi, backups na nuvem e todo o tráfego ~HTTPS~ depois que a conexão abre.
+
+O padrão hoje é o *AES*, acelerado direto em instruções das CPUs modernas. Ele substituiu o ~DES~, criado pela IBM e padronizado em 1977, cujas chaves de 56 bits ficaram curtas demais para computadores modernos. Em 1997, o ~NIST~ abriu uma competição global e escolheu em 2000 o ~Rijndael~, dos belgas Joan Daemen e Vincent Rijmen.
+
+** Troca de chaves: Diffie-Hellman
+O ~AES~ cifra dados em alta velocidade, mas exige que os dois lados já tenham a mesma chave. Pra resolver como combinar essa chave numa rede que qualquer um pode vigiar, entra a *troca de chaves* - o protocolo *Diffie-Hellman*. Ele roda na abertura de conexões ~HTTPS~, ~SSH~, ~VPNs~ e aplicativos de mensagem como WhatsApp e Signal.
+
+Cada ponta mistura parâmetros públicos com um segredo local e troca só o resultado parcial pela rede, chegando à mesma chave compartilhada sem enviar o segredo em aberto. A segurança vem do *logaritmo discreto* - fácil de calcular na ida, difícil de reverter na volta. Com essa chave pronta, o ~AES~ assume pra cifrar o tráfego.
+
+#+begin_export html
+<div class="figure">
+<div class="diagram">
+<svg class="dg" width="620" height="320" viewBox="0 0 620 320" style="min-width: 460px" role="img" aria-labelledby="dg-dh-t">
+<title id="dg-dh-t">Diagrama da troca de chaves Diffie-Hellman: Alice com segredo a envia g^a mod p para Bob; Bob com segredo b envia g^b mod p para Alice; ambos chegam à mesma chave compartilhada g^ab mod p</title>
+<defs><marker id="dg-dh-tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="lbl" x="310" y="18" text-anchor="middle">troca pública pela rede</text>
+<rect class="box" x="20" y="102" width="104" height="44"/><text x="72" y="129" text-anchor="middle">Alice</text>
+<rect class="box" x="496" y="102" width="104" height="44"/><text x="548" y="129" text-anchor="middle">Bob</text>
+<circle class="box" cx="72" cy="224" r="22"/><circle class="mark" cx="72" cy="224" r="22"/><text x="72" y="229" text-anchor="middle">a</text>
+<text class="lbl" x="72" y="264" text-anchor="middle">segredo local</text>
+<circle class="box" cx="548" cy="224" r="22"/><circle class="mark" cx="548" cy="224" r="22"/><text x="548" y="229" text-anchor="middle">b</text>
+<text class="lbl" x="548" y="264" text-anchor="middle">segredo local</text>
+<rect class="box" x="235" y="34" width="150" height="44"/><text class="math" x="310" y="61" text-anchor="middle">g<tspan class="s" dy="-5">a</tspan><tspan dy="5"> mod p</tspan></text>
+<rect class="box" x="235" y="138" width="150" height="44"/><text class="math" x="310" y="165" text-anchor="middle">g<tspan class="s" dy="-5">b</tspan><tspan dy="5"> mod p</tspan></text>
+<rect class="box" x="220" y="242" width="180" height="44"/><text class="math acc" x="310" y="269" text-anchor="middle">g<tspan class="s" dy="-5">ab</tspan><tspan dy="5"> mod p</tspan></text>
+<text class="lbl" x="310" y="308" text-anchor="middle">chave compartilhada</text>
+<line class="wire" x1="124" y1="112" x2="231" y2="62" marker-end="url(#dg-dh-tip)"/>
+<line class="wire" x1="385" y1="62" x2="492" y2="112" marker-end="url(#dg-dh-tip)"/>
+<line class="wire" x1="496" y1="136" x2="389" y2="156" marker-end="url(#dg-dh-tip)"/>
+<line class="wire" x1="235" y1="156" x2="128" y2="136" marker-end="url(#dg-dh-tip)"/>
+<line class="wire" x1="94" y1="230" x2="216" y2="258" marker-end="url(#dg-dh-tip)"/>
+<line class="wire" x1="526" y1="230" x2="404" y2="258" marker-end="url(#dg-dh-tip)"/>
+</svg>
+</div>
+<p><span class="figure-number">Figura 2: </span>Troca de chaves Diffie-Hellman: Alice e Bob trocam resultados parciais pela rede e chegam à mesma chave compartilhada sem expor os segredos locais</p>
+</div>
+#+end_export
+
+Esse protocolo foi publicado em 1976 em Stanford por Whitfield Diffie e Martin Hellman, apoiados nas ideias de Ralph Merkle, inaugurando a criptografia de chave pública moderna.
+
+** Chave pública e assinaturas: RSA e Curvas Elípticas
+O terceiro pilar é a *criptografia assimétrica*, ou de chave pública. Ela permite que qualquer um cifre dados que só você abre e prova identidade com *assinaturas digitais*. Você gera um par ligado pela matemática: uma *chave pública*, visível pra todos, e uma *chave privada*, que nunca sai da sua máquina. Isso valida certificados ~TLS~, atualizações de sistema, firmwares e criptomoedas.
+
+O primeiro grande padrão foi o *RSA*, criado em 1977 no MIT por Ron Rivest, Adi Shamir e Leonard Adleman. Ele se apoia no *problema da fatoração* de números grandes, exigindo chaves pesadas de 2 mil a 4 mil bits.
+
+Pra manter a proteção com chaves curtas, veio a criptografia de *Curvas Elípticas*, o ~ECC~, que leva o problema do logaritmo discreto para pontos sobre uma curva matemática. 256 bits equivalem a cerca de 3 mil bits no ~RSA~. Proposta em 1985 por Neal Koblitz e Victor Miller, essa eficiência levou as curvas elípticas a dominar a web moderna, o ~SSH~, celulares e o [[../como-o-bitcoin-funciona/][Bitcoin]].
+
+* Onde o pós-quântico entra - e por que a NSA cobra isso agora
+
+É nessa camada que a *criptografia pós-quântica* entra. A criptografia simétrica resiste bem: o algoritmo quântico de Lov Grover, de 1996, só corta a força pela metade, então o ~AES-256~ segue seguro. O temor dos computadores quânticos vem principalmente do algoritmo descoberto por Peter Shor em 1995. Dado que exista um computador quântico grande e estável, ele resolve rapidamente uma classe de problemas ligados a *funções periódicas*. Essa classe abarca toda a criptografia de chave pública e troca de chaves usada hoje: ~RSA~, ~Diffie-Hellman~ e *Curvas Elípticas*.
+
+A *criptografia pós-quântica* consiste em algoritmos que um computador quântico seja incapaz de quebrar. Quatro grandes famílias são estudadas: algoritmos baseados em códigos, em ~lattices~, em equações multivariadas e baseados em ~hash~. Em 2024, o ~NIST~ já padronizou algoritmos dessa nova geração pra troca de chaves e assinaturas, e servidores ~HTTPS~ e ~SSH~ já rodam em modo híbrido, somando curva elíptica com pós-quântico.
+
+#+begin_src text
+$ echo | openssl s_client -connect cloudflare.com:443 -servername cloudflare.com 2>/dev/null | grep -E 'Protocol|Negotiated'
+Negotiated TLS1.3 group: X25519MLKEM768
+Protocol: TLSv1.3
+#+end_src
+
+E por que a NSA exige essa migração agora, sem a internet estar quebrada hoje? Primeiro, ~harvest now, decrypt later~: adversários já gravam tráfego cifrado hoje pra decifrar no futuro. Segundo, hardware e firmware de longa vida: servidor web atualiza em minutos, mas raízes de confiança gravadas em roteadores, carros, satélites e infraestrutura crítica ficam mais de uma década em campo.
+
+Além disso, entra o fator IA. Os artigos da Anthropic não derrubam os padrões do ~NIST~, mas mostraram que modelos avançados aceleram a descoberta de atalhos teóricos na criptoanálise e reduzem a margem de tempo. Por isso a NSA também cobra *agilidade criptográfica*: sistemas prontos pra trocar de algoritmo sem reconstruir toda a infraestrutura.
+
+Na prática, migrar agora resolve o risco antes da crise: impede que dados gravados hoje sejam abertos amanhã, blinda assinaturas de hardware que vão durar décadas e prepara a internet pra trocar de matemática sem pânico de última hora.
+
+Esse é um formato novo aqui no canal: vídeos mais curtos e diretos sobre o que está rolando no mundo da tecnologia, indo além da manchete. Não vai substituir os vídeos técnicos - é um conteúdo adicional pra acompanhar o que acontece de mais relevante. Se curtiu, deixa o like, se inscreve no canal e comenta o que achou desse formato. Valeu!
+
+* Fontes e referências
+
+Notícias e comunicados (dez/2026):
+- [[https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation][NSA — Press release sobre transição para criptografia pós-quântica]]
+- [[https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/][ONCD / NSA / CISA — Declaração conjunta]]
+- [[https://www.anthropic.com/news/joint-statement-post-quantum-cryptography][Nota conjunta das empresas de tecnologia sobre pós-quântica]]
+- [[https://github.com/anthropics/formal-math/tree/main/lattices][Anthropic — Repositório formal-math (4 artigos sobre lattices e algoritmos galácticos)]]
+- [[https://blog.cloudflare.com/pq-is-still-safe/][Cloudflare — Post-quantum cryptography is still safe]]
+- [[https://blog.cloudflare.com/project-quantum-leap/][Cloudflare — Project Quantum Leap (100% pós-quântica em 2027)]]
+
+Papers, padrões e referências históricas:
+- [[https://www.petitcolas.net/kerckhoffs/crypto_militaire_1.pdf][Auguste Kerckhoffs — La Cryptographie Militaire (1883)]]
+- [[https://www.cs.cmu.edu/~dst/DeCSS/FrankStevenson/analysis.html][Frank A. Stevenson — Cryptanalysis of DVD CSS (1999)]]
+- [[https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf][NIST FIPS 197 (AES)]]
+- [[https://ee.stanford.edu/~hellman/publications/24.pdf][Diffie & Hellman — New Directions in Cryptography (1976)]]
+- [[https://people.csail.mit.edu/rivest/Rsapaper.pdf][Rivest, Shamir & Adleman — Paper original do RSA (1978)]]
+- [[https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf][NIST SP 800-186 (Curvas Elípticas)]] e [[https://www.rfc-editor.org/rfc/rfc7748.html][IETF RFC 7748 (X25519)]]
+- [[https://arxiv.org/pdf/quant-ph/9508027][Peter Shor (1995) — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms]]
+- [[https://arxiv.org/pdf/quant-ph/9605043][Lov Grover (1996) — A fast quantum mechanical algorithm for database search]]
+- [[https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf][NIST FIPS 203 (ML-KEM)]] e [[https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf][NIST FIPS 204 (ML-DSA)]]
+
+Crédito da imagem de capa:
+- Foto de Matthew Prince: [[https://commons.wikimedia.org/wiki/File:Matthew_Prince_(54921211639).jpg][Web Summit, CC BY 4.0 (Wikimedia Commons)]]
