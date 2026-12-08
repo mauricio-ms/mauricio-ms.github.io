@@ -26,6 +26,13 @@
       if (saved === 'dark' || saved === 'light') theme = saved;
     } catch (error) {}
     document.documentElement.dataset.theme = theme;
+    // Christmas decoration: Dec 1 to Jan 6. ?natal=1 or ?natal=0 forces it for a preview.
+    var now = new Date(), forced = /[?&]natal=([01])/.exec(location.search);
+    var natal = forced ? forced[1] === '1' : now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
+    if (natal) {
+      document.documentElement.dataset.natal = '';
+      document.querySelector('link[rel=icon]').href = '/img/favicon-natal.png';
+    }
   })();
   </script>
   <link rel="stylesheet" href="/css/site.css">
@@ -38,9 +45,7 @@
   <header class="site-header">
 <div class="site-wrap header-inner">
 <a href="/" class="site-brand" aria-label="Vida em 8 Bits — início">
-<svg class="brand-character" viewBox="4 12 88 96" aria-hidden="true">
-<image href="/img/vida-em-8-bits.png" width="360" height="128"/>
-</svg>
+<span class="brand-character" aria-hidden="true"><img class="brand-sprite" src="/img/personagem.svg" width="38" height="34" alt=""><img class="brand-sprite-natal" src="/img/personagem-natal.svg" width="44" height="46" alt=""></span>
 <span class="brand-wordmark">Vida em <b>8 Bits</b>
 </span>
 </a>
@@ -56,6 +61,7 @@
   </span>
 </button>
 </div>
+<div class="garland" aria-hidden="true"><i></i><i></i><i></i></div>
 </header>
 
   <main id="content">
@@ -68,7 +74,7 @@
 <figure class="article-cover"><img src="/blog/criando-um-blog-no-emacs/cover.png" alt="Capa do artigo Criando um blog no Emacs" fetchpriority="high"></figure>
     </div>
     <div class="article-grid site-wrap">
-<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#org6e6279e"><span>01</span>Adicionando cabeçalho e rodapé</a><a href="#org5bad1a3"><span>02</span>Melhorando o visual</a><a href="#orgabf31a7"><span>03</span>Organizando o download de pacotes</a><a href="#org48a8548"><span>04</span>Acessando o blog</a><a href="#org6f3735d"><span>05</span>Criando a listagem de posts</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
+<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#orgd49ffd9"><span>01</span>Adicionando cabeçalho e rodapé</a><a href="#orged3e4e9"><span>02</span>Melhorando o visual</a><a href="#org43c59b5"><span>03</span>Organizando o download de pacotes</a><a href="#orgf22a580"><span>04</span>Acessando o blog</a><a href="#orgb982fad"><span>05</span>Criando a listagem de posts</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
       <div class="article-prose">
 
         <p>
@@ -171,9 +177,9 @@ o mesmo vale para recursos como imagens:
 <p>
 Para facilitar a adição de links, basta executar <code>C-c c-l</code> e interativamente informar o link e a descrição.
 </p>
-<div id="outline-container-org6e6279e" class="outline-2">
-<h2 id="org6e6279e"><a href="#org6e6279e">Adicionando cabeçalho e rodapé</a></h2>
-<div class="outline-text-2" id="text-org6e6279e">
+<div id="outline-container-orgd49ffd9" class="outline-2">
+<h2 id="orgd49ffd9"><a href="#orgd49ffd9">Adicionando cabeçalho e rodapé</a></h2>
+<div class="outline-text-2" id="text-orgd49ffd9">
 <p>
 Podemos querer modificar o estilo do blog como um todo para adicionar cabeçalho e rodapé em todas as páginas. Para isso podemos sobreescrever o <i>exporter</i> de <b>html</b> do Org Mode:
 </p>
@@ -233,9 +239,9 @@ a função <code>generate-page</code> está super simplificada para dar o entend
 </div>
 </div>
 </div>
-<div id="outline-container-org5bad1a3" class="outline-2">
-<h2 id="org5bad1a3"><a href="#org5bad1a3">Melhorando o visual</a></h2>
-<div class="outline-text-2" id="text-org5bad1a3">
+<div id="outline-container-orged3e4e9" class="outline-2">
+<h2 id="orged3e4e9"><a href="#orged3e4e9">Melhorando o visual</a></h2>
+<div class="outline-text-2" id="text-orged3e4e9">
 <p>
 Para um bom visual do seu blog, a instalação do pacote <code>htmlize</code> é essencial se você deseja utilizar blocos de código. O restante do <code>html</code> gerado pode ser customizado por meio de variáveis:
 </p>
@@ -263,9 +269,9 @@ para compreender o objetivo de cada variável, execute <code>M-x describe-variab
 </p>
 </div>
 </div>
-<div id="outline-container-orgabf31a7" class="outline-2">
-<h2 id="orgabf31a7"><a href="#orgabf31a7">Organizando o download de pacotes</a></h2>
-<div class="outline-text-2" id="text-orgabf31a7">
+<div id="outline-container-org43c59b5" class="outline-2">
+<h2 id="org43c59b5"><a href="#org43c59b5">Organizando o download de pacotes</a></h2>
+<div class="outline-text-2" id="text-org43c59b5">
 <p>
 Para evitar que pacotes obtidos na execução do script sejam instalados no seu diretório de configuração principal do Emacs, basta atualizar o valor da variável <code>package-user-dir</code> para apontar para um diretório oculto como por exemplo <code>.packages</code>:
 </p>
@@ -290,17 +296,17 @@ Para evitar que pacotes obtidos na execução do script sejam instalados no seu 
 </div>
 </div>
 </div>
-<div id="outline-container-org48a8548" class="outline-2">
-<h2 id="org48a8548"><a href="#org48a8548">Acessando o blog</a></h2>
-<div class="outline-text-2" id="text-org48a8548">
+<div id="outline-container-orgf22a580" class="outline-2">
+<h2 id="orgf22a580"><a href="#orgf22a580">Acessando o blog</a></h2>
+<div class="outline-text-2" id="text-orgf22a580">
 <p>
 Para acessar seu blog localmente você pode utilizar o pacote <a href="https://github.com/skeeto/emacs-web-server">simple-httpd</a> para subir um servidor local, após a instalação do pacote basta executar <code>M-x httpd-serve-directory</code>, selecionar o diretório de publicação e então acessar o blog via <a href="http://localhost:8080">http://localhost:8080</a>.
 </p>
 </div>
 </div>
-<div id="outline-container-org6f3735d" class="outline-2">
-<h2 id="org6f3735d"><a href="#org6f3735d">Criando a listagem de posts</a></h2>
-<div class="outline-text-2" id="text-org6f3735d">
+<div id="outline-container-orgb982fad" class="outline-2">
+<h2 id="orgb982fad"><a href="#orgb982fad">Criando a listagem de posts</a></h2>
+<div class="outline-text-2" id="text-orgb982fad">
 <p>
 Todo blog tem uma página listando todos os posts pela data mais recente. Bem, isso é simples de resolver, basta automatizar a geração de uma página <b>.org</b> contendo a listagem dos posts, o sistema de publicação tomará conta do restante. O primeiro passo é adicionar uma propriedade de data aos seus posts:
 </p>

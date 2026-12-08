@@ -120,17 +120,32 @@ a,button {
 .brand-character {
   display:block;
   width:34px;
-  height:37.1px;
+  aspect-ratio:38/34;
+  position:relative;
   flex-shrink:0;
-  overflow:hidden;
   transition:width .2s,height .2s
 }
 .site-header.is-compact .brand-character {
-  width:28px;
-  height:30.5px
+  width:28px
 }
-.brand-character image {
+.brand-character img {
+  display:block;
+  width:100%;
+  height:auto;
   image-rendering:pixelated
+}
+.brand-character .brand-sprite-natal {
+  display:none;
+  position:absolute;
+  left:-15.79%;
+  top:-35.29%;
+  width:115.79%
+}
+html[data-natal] .brand-sprite {
+  visibility:hidden
+}
+html[data-natal] .brand-sprite-natal {
+  display:block
 }
 .brand-wordmark {
   font-size:23px;
@@ -855,12 +870,10 @@ html[data-theme=light] .theme-switch-sun {
     gap:10px
   }
   .brand-character {
-    width:28px;
-    height:30.5px
+    width:28px
   }
   .site-header.is-compact .brand-character {
-    width:24px;
-    height:26.2px
+    width:24px
   }
   .brand-wordmark {
     font-size:19px
@@ -1169,8 +1182,7 @@ html[data-theme=light] .theme-switch-sun {
     gap:9px
   }
   .brand-character {
-    width:28px;
-    height:30.5px
+    width:28px
   }
   .brand-wordmark {
     font-size:19px
@@ -1459,4 +1471,47 @@ body > main { flex: 1; }
   .contents { position: static; max-height: none; overflow: visible; padding-right: 18px; }
   .article-prose pre { padding: 16px; font-size: 14px; }
   .article-prose h3 { font-size: 23px; }
+}
+
+/* Christmas string lights, along the header's lower edge (Dec 1 to Jan 6). */
+.garland {
+  display:none
+}
+html[data-natal] .site-header {
+  overflow:visible
+}
+html[data-natal] .garland {
+  display:block;
+  position:absolute;
+  left:0;
+  right:0;
+  top:100%;
+  height:44px;
+  pointer-events:none
+}
+.garland i {
+  position:absolute;
+  inset:0;
+  background-repeat:repeat-x;
+  background-position:left top
+}
+.garland i:nth-child(1) {
+  background-image:url('/img/luzes-fio.svg')
+}
+.garland i:nth-child(2) {
+  background-image:url('/img/luzes-a.svg');
+  animation:garland-blink 2.4s ease-in-out infinite alternate
+}
+.garland i:nth-child(3) {
+  background-image:url('/img/luzes-b.svg');
+  animation:garland-blink 2.4s ease-in-out -1.2s infinite alternate
+}
+@keyframes garland-blink {
+  from {opacity:1}
+  to {opacity:.4}
+}
+@media(prefers-reduced-motion:reduce) {
+  .garland i {
+    animation:none
+  }
 }

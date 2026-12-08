@@ -17,6 +17,13 @@
       if (saved === 'dark' || saved === 'light') theme = saved;
     } catch (error) {}
     document.documentElement.dataset.theme = theme;
+    // Christmas decoration: Dec 1 to Jan 6. ?natal=1 or ?natal=0 forces it for a preview.
+    var now = new Date(), forced = /[?&]natal=([01])/.exec(location.search);
+    var natal = forced ? forced[1] === '1' : now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
+    if (natal) {
+      document.documentElement.dataset.natal = '';
+      document.querySelector('link[rel=icon]').href = '/img/favicon-natal.png';
+    }
   })();
   </script>
   <link rel="stylesheet" href="/css/site.css">

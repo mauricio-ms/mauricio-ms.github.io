@@ -26,6 +26,13 @@
       if (saved === 'dark' || saved === 'light') theme = saved;
     } catch (error) {}
     document.documentElement.dataset.theme = theme;
+    // Christmas decoration: Dec 1 to Jan 6. ?natal=1 or ?natal=0 forces it for a preview.
+    var now = new Date(), forced = /[?&]natal=([01])/.exec(location.search);
+    var natal = forced ? forced[1] === '1' : now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
+    if (natal) {
+      document.documentElement.dataset.natal = '';
+      document.querySelector('link[rel=icon]').href = '/img/favicon-natal.png';
+    }
   })();
   </script>
   <link rel="stylesheet" href="/css/site.css">
@@ -38,9 +45,7 @@
   <header class="site-header">
 <div class="site-wrap header-inner">
 <a href="/" class="site-brand" aria-label="Vida em 8 Bits — início">
-<svg class="brand-character" viewBox="4 12 88 96" aria-hidden="true">
-<image href="/img/vida-em-8-bits.png" width="360" height="128"/>
-</svg>
+<span class="brand-character" aria-hidden="true"><img class="brand-sprite" src="/img/personagem.svg" width="38" height="34" alt=""><img class="brand-sprite-natal" src="/img/personagem-natal.svg" width="44" height="46" alt=""></span>
 <span class="brand-wordmark">Vida em <b>8 Bits</b>
 </span>
 </a>
@@ -56,6 +61,7 @@
   </span>
 </button>
 </div>
+<div class="garland" aria-hidden="true"><i></i><i></i><i></i></div>
 </header>
 
   <main id="content">
@@ -68,15 +74,15 @@
 <figure class="article-cover"><img src="/blog/por-que-computadores-so-entendem-0s-e-1s/cover.png" alt="Capa do artigo Por que computadores só entendem 0s e 1s?" fetchpriority="high"></figure>
     </div>
     <div class="article-grid site-wrap">
-<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#orgb1158e1"><span>01</span>Sistemas de numeração</a><a href="#orge3287ed"><span>02</span>Outras bases</a><a href="#org389ca87"><span>03</span>O sistema binário</a><a href="#org2d1c3d5"><span>04</span>Códigos binários antes dos computadores</a><a href="#orgcf0d7a6"><span>05</span>Álgebra booleana</a><a href="#orge60605a"><span>06</span>Da lógica aos circuitos</a><a href="#org7d4f69d"><span>07</span>Dos teares aos primeiros computadores</a><a href="#orgbedb69f"><span>08</span>O transistor</a><a href="#org9835779"><span>09</span>Código de barras</a><a href="#org58b66da"><span>10</span>QR Code</a><a href="#orga241b11"><span>11</span>Bytes e hexadecimal</a><a href="#org67dbcd9"><span>12</span>Texto e a tabela ASCII</a><a href="#org583ae1a"><span>13</span>Unicode e encodings</a><a href="#orgb428d44"><span>14</span>Imagens e vídeos</a><a href="#org35f9202"><span>15</span>Aprender a programar de verdade</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
+<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#orgd4a40dd"><span>01</span>Sistemas de numeração</a><a href="#org7a18ce9"><span>02</span>Outras bases</a><a href="#orgbf52e5e"><span>03</span>O sistema binário</a><a href="#org615376b"><span>04</span>Códigos binários antes dos computadores</a><a href="#org1912856"><span>05</span>Álgebra booleana</a><a href="#org949b0e7"><span>06</span>Da lógica aos circuitos</a><a href="#org738fcb0"><span>07</span>Dos teares aos primeiros computadores</a><a href="#org5ba78a7"><span>08</span>O transistor</a><a href="#orgbd5590c"><span>09</span>Código de barras</a><a href="#org8c96373"><span>10</span>QR Code</a><a href="#orga41b71c"><span>11</span>Bytes e hexadecimal</a><a href="#orgc71dbf0"><span>12</span>Texto e a tabela ASCII</a><a href="#org9d7679d"><span>13</span>Unicode e encodings</a><a href="#org465706f"><span>14</span>Imagens e vídeos</a><a href="#org25d304f"><span>15</span>Aprender a programar de verdade</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
       <div class="article-prose">
 <figure class="article-video"><iframe src="https://www.youtube-nocookie.com/embed/fsUhCkr79Ys" title="Vídeo do artigo Por que computadores só entendem 0s e 1s?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>
         <p>
 Certamente você já ouviu a expressão "por baixo dos panos computadores só entendem 0s e 1s", ou então lembra daquela imagem de 0s e 1s pra cima e pra baixo do filme Matrix. Mas como é que míseros 0s e 1s podem ser organizados de tal forma a gerar os textos que você lê no Twitter, as imagens que você curte no Instagram, e mais incrível ainda, esse vídeo do Vida em 8 Bits, com aúdio e tudo? Pra entender isso precisamos falar sobre representação de informação. A melhor maneira de representar qualquer tipo de dado é com números, pensa comigo, se eu quero representar um texto, posso definir que cada número representa uma letra, aí o A pode ser representado pelo 0, o B pelo 1, o C pelo 2, e assim por diante.
 </p>
-<div id="outline-container-orgb1158e1" class="outline-2">
-<h2 id="orgb1158e1"><a href="#orgb1158e1">Sistemas de numeração</a></h2>
-<div class="outline-text-2" id="text-orgb1158e1">
+<div id="outline-container-orgd4a40dd" class="outline-2">
+<h2 id="orgd4a40dd"><a href="#orgd4a40dd">Sistemas de numeração</a></h2>
+<div class="outline-text-2" id="text-orgd4a40dd">
 <p>
 Estamos acostumados a manipular números utilizando 10 símbolos, com os algarismos de 0 a 9, e isso não é por acaso, começamos a contar coisas utilizando nossos 10 dedos. Tanto que a palavra dígito vem do Latim digitus que significa dedo. Nos primórdios não havia nenhum sistema de numeração, os registros eram feitos com desenhos, com o passar tempo se percebeu que o trabalho de desenhar a mesma coisa inúmeras vezes era perda de tempo, bastava desenhar a coisa 1 vez e representar a quantidade com riscos, mas aí alguém percebeu que tinha um jeito ainda mais fácil e assim nasceram os primeiros sistemas de numeração. De todos os sistemas primitivos, o único que ainda é de uso comum é o sistema de números romanos, vemos em datas, numeração de Papas, páginas de livros e horas no relógio. Subtrair e adicionar números romanos é razoavelmente simples, basta juntar tudo, mas multiplicação e divisão é bem complicado. O sistema numérico que utilizamos hoje em dia é o indo-arábico, que diferentemente dos antigos é um sistema posicional - um mesmo dígito dependendo da posição que ocupa no número equivale a um valor diferente. Vamos supor que você ganha R$ 2900, seria muito bom trocar o 9 e o 2 de lugar, mas você certamente não ficaria muito feliz em mexer os 0s de lugar. Aproveitando esse assunto, imagine que você recebeu como tarefa escrever um programinha pra somar dois números, x e y. Normalmente esses valores vão vir como texto, antes de somar é necessário converter de texto pra número, mas como resolvemos isso? Como o sistema decimal é posicional, cada posição tem um significado, na primeira posição temos a quantidade de unidades, na segunda a quantidade de dezenas, na terceira a quantidade de centenas e assim por diante. Por exemplo, considere o número 248, temos 2 centenas + 4 dezenas + 8 unidades.
 </p>
@@ -86,9 +92,9 @@ Embora esse sistema seja extremamente conveniente pro nosso uso no dia-a-dia, n�
 </p>
 </div>
 </div>
-<div id="outline-container-orge3287ed" class="outline-2">
-<h2 id="orge3287ed"><a href="#orge3287ed">Outras bases</a></h2>
-<div class="outline-text-2" id="text-orge3287ed">
+<div id="outline-container-org7a18ce9" class="outline-2">
+<h2 id="org7a18ce9"><a href="#org7a18ce9">Outras bases</a></h2>
+<div class="outline-text-2" id="text-org7a18ce9">
 <p>
 Pra entender como isso é possível temos que falar de uma característica muito importante presente no sistema decimal, note que pra representar o 10 não temos nenhum símbolo especial, utilizamos 2 símbolos existentes, o 1 e o 0. Mas imagine que tívessemos apenas 4 dedos em cada mão, contaríamos 1, 2, 3, 4, 5, 6, 7, &hellip; e aqui esgotamos nossos símbolos, teríamos que recorrer novamente ao 10. E esse é o sistema octal:
 </p>
@@ -180,9 +186,9 @@ Pra entender como isso é possível temos que falar de uma característica muito
 </table>
 </div>
 </div>
-<div id="outline-container-org389ca87" class="outline-2">
-<h2 id="org389ca87"><a href="#org389ca87">O sistema binário</a></h2>
-<div class="outline-text-2" id="text-org389ca87">
+<div id="outline-container-orgbf52e5e" class="outline-2">
+<h2 id="orgbf52e5e"><a href="#orgbf52e5e">O sistema binário</a></h2>
+<div class="outline-text-2" id="text-orgbf52e5e">
 <p>
 Agora sabemos que é possível definir múltiplos sistemas de numeração com bases diferentes, mas vamos logo pro que nos interessa, o mais extremo e ao mesmo tempo o mais simples de todos, aquele que tem apenas 2 símbolos, o 0 e o 1, o sistema binário. É fácil perceber que esse é o sistema numérico mais simples possível, pois se removermos o 1, ficamos apenas com o 0 e já não conseguimos mais representar nada. Ou seja esse 0 ou 1 representa a menor quantidade possível de informação, e isso tem um nome, um bit, um bit de informação. Nesse sistema os símbolos acabam muito rapidamente: 0, 1 e fim. Qual é a sequência lógica? Sim, o 10. A partir daqui seguimos a mesma lógica dos demais sistemas, no decimal, incrementamos o número menos significativo até que temos símbolos à disposição, 10, 11, 12, até o 19. No binário a lógica é a mesma, podemos ir de 10 para 11, e novamente já esgotamos as possibilidades para os 2 dígitos, pode não parecer à primeira vista, mas a exata mesma coisa acontece no sistema decimal. Quando chegamos no número 99 qual é o próximo número? 100. No sistema binário é exatamente a mesma coisa, 10, 11 e 100.
 </p>
@@ -297,9 +303,9 @@ Agora pegamos os restos de baixo pra cima pra obter a representação binária: 
 </p>
 </div>
 </div>
-<div id="outline-container-org2d1c3d5" class="outline-2">
-<h2 id="org2d1c3d5"><a href="#org2d1c3d5">Códigos binários antes dos computadores</a></h2>
-<div class="outline-text-2" id="text-org2d1c3d5">
+<div id="outline-container-org615376b" class="outline-2">
+<h2 id="org615376b"><a href="#org615376b">Códigos binários antes dos computadores</a></h2>
+<div class="outline-text-2" id="text-org615376b">
 <p>
 Pra demonstrar a importância do sistema binário na história da computação vou pegar emprestado alguns trechos do excelente livro Code, de Charles Petzold - fica aqui a recomendação de leitura.
 </p>
@@ -332,9 +338,9 @@ Samuel Morse não inventou apenas o código Morse, na sua época não existia na
 </p>
 </div>
 </div>
-<div id="outline-container-orgcf0d7a6" class="outline-2">
-<h2 id="orgcf0d7a6"><a href="#orgcf0d7a6">Álgebra booleana</a></h2>
-<div class="outline-text-2" id="text-orgcf0d7a6">
+<div id="outline-container-org1912856" class="outline-2">
+<h2 id="org1912856"><a href="#org1912856">Álgebra booleana</a></h2>
+<div class="outline-text-2" id="text-org1912856">
 <p>
 Um novo corpo de conhecimento evoluiu em torno do estudo da representação binária, tudo iniciou com o trabalho de George Boole (1815-1864), ele inventou um novo tipo de álgebra que hoje conhecemos por álgebra booleana, ao contrário da álgebra convencional as letras não referem-se à números, mas sim à grupos de coisas como classes ou conjuntos. Por exemplo, L pode representar o conjunto de todos os livros, P todos os livros de programação, e E todos os livros de economia. Assim como na álgebra convencional temos os operadores de adição (<code>+</code>) e multiplicação (<code>x</code>). Só que não estamos mais lidando com números, não faz sentido multiplicarmos ou somarmos conjuntos, ao invés disso usamos esses operadores para gerar novas classes. O <code>+</code> é usado para unir classes, podemos dizer que P+E representa o conjunto de todos os livros de programação e economia. O <code>x</code> por outro lado é a interesecção, é usado para obter tudo o que está em duas classes, nesse caso PxE retornaria um conjunto vazio, pois as classes não possuem nenhum livro em comum. Na álgebra booleana temos o operador de negação, aplicando esse operador <code>¬</code> em <code>L</code> temos todas as coisas exceto os livros, podemos substituir essa notação por <code>1-L</code>, <code>1</code> em álgebra booleana representa o conjunto universo, outro exemplo pra deixar mais claro como esse operador funciona é <code>L + (1 - L) = 1</code>, ou seja, o conjunto de todos os livros unidos com o conjunto de todas as coisas que não são livros retorna o conjunto universo.
 </p>
@@ -509,9 +515,9 @@ E sim, as luzes vão acender pois é noite de natal e a árvore está montada, c
 </p>
 </div>
 </div>
-<div id="outline-container-orge60605a" class="outline-2">
-<h2 id="orge60605a"><a href="#orge60605a">Da lógica aos circuitos</a></h2>
-<div class="outline-text-2" id="text-orge60605a">
+<div id="outline-container-org949b0e7" class="outline-2">
+<h2 id="org949b0e7"><a href="#org949b0e7">Da lógica aos circuitos</a></h2>
+<div class="outline-text-2" id="text-org949b0e7">
 <p>
 George Boole não imaginou que no século seguinte seu sistema algébrico seria a base para um enorme salto tecnológico. Claude Elwood Shannon publicou em 1938 sua tese de mestrado pelo M.I.T entitulada "A Symbolic Analysis of Relay and Switching Circuits" na qual apresentou como os relés poderiam ser utilizados para executar operações booleanas.
 </p>
@@ -521,7 +527,7 @@ Um relé consiste de um switch que pode ser fechado pra gerar corrente em uma bo
 </p>
 
 
-<div id="org5de82f5" class="figure">
+<div id="org8e3900b" class="figure">
 <p><img src="rele.png" alt="Diagrama de um relé com um switch e uma lâmpada" />
 </p>
 <p><span class="figure-number">Figura 1: </span>Um relé controlando uma lâmpada</p>
@@ -532,21 +538,21 @@ Shannon demonstrou que dois relés conectados em série podem executar a operaç
 </p>
 
 
-<div id="org2ce1fcf" class="figure">
+<div id="orgbed57ff" class="figure">
 <p><img src="rele-and.png" alt="Diagrama de dois relés ligados em série a uma lâmpada" />
 </p>
 <p><span class="figure-number">Figura 2: </span>AND: dois relés em série</p>
 </div>
 
 
-<div id="org8d723c7" class="figure">
+<div id="org145e1c0" class="figure">
 <p><img src="rele-or.png" alt="Diagrama de dois relés ligados em paralelo a uma lâmpada" />
 </p>
 <p><span class="figure-number">Figura 3: </span>OR: dois relés em paralelo</p>
 </div>
 
 
-<div id="org49e2f12" class="figure">
+<div id="orgcf01f33" class="figure">
 <p><img src="rele-not.png" alt="Diagrama de um relé ligado pelo contato normalmente fechado, com a lâmpada acesa" />
 </p>
 <p><span class="figure-number">Figura 4: </span>NOT</p>
@@ -557,9 +563,9 @@ Essa união da matemática com a eletricidade foi o nascimento das portas lógic
 </p>
 </div>
 </div>
-<div id="outline-container-org7d4f69d" class="outline-2">
-<h2 id="org7d4f69d"><a href="#org7d4f69d">Dos teares aos primeiros computadores</a></h2>
-<div class="outline-text-2" id="text-org7d4f69d">
+<div id="outline-container-org738fcb0" class="outline-2">
+<h2 id="org738fcb0"><a href="#org738fcb0">Dos teares aos primeiros computadores</a></h2>
+<div class="outline-text-2" id="text-org738fcb0">
 <p>
 A história da computação pode começar a ser contada pela máquina analítica de Charles Babbage (1791-1871), que foi tirada do papel apenas após a sua morte. Era programável por meio de cartões perfurados, conceito esse que Babbage tirou da máquina de tear de Joseph-Marie Jacquard, que cansado da tediosa tarefa de ter de mudar os novelos a toda hora para poder gerar os desenhos coloridos solicitados pelos clientes, Jacquard criou uma máquina de tear totalmente programável por meio de cartões perfurados, um buraco no cartão indicava que um fio deveria ser levantado, enquanto que a ausência do buraco indicava que o fio permaneceria abaixado.
 </p>
@@ -607,9 +613,9 @@ Bora lá ligar esses 2 bits.
 </p>
 </div>
 </div>
-<div id="outline-container-orgbedb69f" class="outline-2">
-<h2 id="orgbedb69f"><a href="#orgbedb69f">O transistor</a></h2>
-<div class="outline-text-2" id="text-orgbedb69f">
+<div id="outline-container-org5ba78a7" class="outline-2">
+<h2 id="org5ba78a7"><a href="#org5ba78a7">O transistor</a></h2>
+<div class="outline-text-2" id="text-org5ba78a7">
 <p>
 A computação e a eletrônica evoluiram muito desde então, essas máquinas ocupavam andares inteiros, geravam um calor absurdo e consumiam muita energia, hoje temos computadores extremamente poderosos que cabem no nosso bolso, o que possibilitou esse grande avanço da computação foi uma invenção gestada no Bell Labs. De lá surgiram inúmeras invenções, desde o laser à linguagem de programação C, mas nada se compara a descoberta do transistor. Em 16 de dezembro de 1947, os físicos John Bardeen (1908-1991) e Walter Brattain (1902-1987) trabalhando para William Shockley (1910-1989) descobriram um novo tipo de amplificador sem a necessidade de vácuo usando germânio e uma tira de folha de ouro. Semicondutores como o Germânio possuem uma estrutura cristalina e praticamente não conduzem energia em condições normais, a grande sacada é que podem ser dopados adicionando impurezas pra conduzir mais ou menos energia, a partir disso os físicos criaram uma estrutura pra permitir controlar a saída do sinal via aplicação de uma voltagem de energia na base do componente. Comparados com válvulas, transistores são muito menores (mesmo nas primeiras versões), demandam menos energia, geram menos calor e têm uma durabilidade muito maior. Em 1956, Shockley deixou a Bell Labs para criar a Shockley Semiconductor Laboratories em Palo Alto, California, desde então muitas empresas de semicondutores e de tecnologia em geral se estabeleceram lá, área essa conhecida hoje como Vale do Sílicio. Atualmente processadores têm bilhões de transistores, o processo de construção é extremamente complexo, mas no nível mais baixo, assim como as válvulas das antigas máquinas, transistores podem assumir dois estados: 0 ou 1.
 </p>
@@ -619,9 +625,9 @@ E agora deve estar claro porque a representação binária é tão importante em
 </p>
 </div>
 </div>
-<div id="outline-container-org9835779" class="outline-2">
-<h2 id="org9835779"><a href="#org9835779">Código de barras</a></h2>
-<div class="outline-text-2" id="text-org9835779">
+<div id="outline-container-orgbd5590c" class="outline-2">
+<h2 id="orgbd5590c"><a href="#orgbd5590c">Código de barras</a></h2>
+<div class="outline-text-2" id="text-orgbd5590c">
 <p>
 Códigos binários são eficientes para representar informação e não apenas dentro de computadores. Já falamos do código Morse e do Braille, mas agora vamos ver alguns exemplos mais próximos dos 0s e 1s.
 </p>
@@ -635,7 +641,7 @@ Existem vários formatos de códigos de barras, o UPC utilizado nos Estados Unid
 </p>
 
 
-<div id="org0481ac6" class="figure">
+<div id="org6b7b208" class="figure">
 <p><img src="codigo-de-barras.jpg" alt="Código de barras" />
 </p>
 <p><span class="figure-number">Figura 5: </span>Código de barras gerado para o exemplo</p>
@@ -657,15 +663,15 @@ Pra ver na prática gerei um código de barras qualquer, comecei inserindo o bin
 </div>
 </div>
 </div>
-<div id="outline-container-org58b66da" class="outline-2">
-<h2 id="org58b66da"><a href="#org58b66da">QR Code</a></h2>
-<div class="outline-text-2" id="text-org58b66da">
+<div id="outline-container-org8c96373" class="outline-2">
+<h2 id="org8c96373"><a href="#org8c96373">QR Code</a></h2>
+<div class="outline-text-2" id="text-org8c96373">
 <p>
 Pra codificar mais do que apenas alguns números foi criado o QRCode. É um código de 2 dimensões composto por módulos que armazenam 1 bit cada. Dentre as várias versões a maior é a 40, possui 177 módulos de altura e de largura, poderia armazenar até 31.329 bits, mas uma grande parte disso é destinada pra correção de erros. Os 4 quadrados foram projetados para auxiliar na leitura do código, os 3 maiores são padrões de localização separados por uma zona com quadrados brancos para facilitar a detecção, o quadrado menor é um padrão utilizado pra alinhamento em caso de distorções durante a leitura. Pra descobrir o número de células no QRCode são utilizadas estas sequências horizontal e vertical de quadrados pretos e brancos alternados. Esses 15 bits próximos aos quadrados maiores definem dados sobre o formato do código, isso pode ser utilizado pelos geradores de QRCode pra definir coisas como o nível de correção de erro desejado.
 </p>
 
 
-<div id="orgd3c909b" class="figure">
+<div id="org6f965fb" class="figure">
 <p><img src="qrcode.png" alt="QR Code com os padrões de localização e de alinhamento em destaque" />
 </p>
 <p><span class="figure-number">Figura 6: </span>O QR Code do blog Vida em 8 Bits</p>
@@ -733,9 +739,9 @@ A seguir cada caractere é codificado como um valor de 8 bits utilizando a repre
 </p>
 </div>
 </div>
-<div id="outline-container-orga241b11" class="outline-2">
-<h2 id="orga241b11"><a href="#orga241b11">Bytes e hexadecimal</a></h2>
-<div class="outline-text-2" id="text-orga241b11">
+<div id="outline-container-orga41b71c" class="outline-2">
+<h2 id="orga41b71c"><a href="#orga41b71c">Bytes e hexadecimal</a></h2>
+<div class="outline-text-2" id="text-orga41b71c">
 <p>
 Bits não são manipulados isoladamente, a menor unidade de memória é um bloco de 8 bits, ao que chamamos de 1 byte, termo esse originado dentro da IBM. Um byte (00000000 - 11111111) consegue representar até 256 valores, de 0 a 255, mas a manipulação de bytes na memória é feita a partir de um tamanho que em Ciência da Computação chamamos de word size, os computadores pessoais da década de 70 e início da década de 80 eram de 8 bits, aí evoluímos pra 16 bits, 32 bits, e hoje temos computadores de 64 bits. Isso significa que no nível do hardware temos registradores capazes de manipular até 8 bytes em uma única instrução.
 </p>
@@ -858,9 +864,9 @@ Iniciamos a conversão da direita pra esquerda, primeiro temos 8, depois 8 + 2, 
 </p>
 </div>
 </div>
-<div id="outline-container-org67dbcd9" class="outline-2">
-<h2 id="org67dbcd9"><a href="#org67dbcd9">Texto e a tabela ASCII</a></h2>
-<div class="outline-text-2" id="text-org67dbcd9">
+<div id="outline-container-orgc71dbf0" class="outline-2">
+<h2 id="orgc71dbf0"><a href="#orgc71dbf0">Texto e a tabela ASCII</a></h2>
+<div class="outline-text-2" id="text-orgc71dbf0">
 <p>
 Podemos pensar na representação de informação como bits + contexto, no exemplo das lâmpadas cada lâmpada representa um bit e naquele contexto interpretamos os bits para a representação de números. Mas sabemos que computadores podem representar outros tipos de dados como textos por exemplo. Se computadores internamente possuem apenas 0s e 1s, cada letra do alfabeto pode ser mapeada para uma representação binária, e é exatamente isso que a tabela ASCII faz, é uma representação de 7 bits que vai de 00h até 7Fh em hexadecimal, permite representar até 128 valores, o suficiente para mapear letras da língua inglesa, dígitos, pontuação e alguns códigos de controle. As letras maiúsculas e minúsculas possuem uma diferença de 20h em hexa entre cada uma, isso significa que pra converter de lower case pra upper case basta diminuir 20h em hexa de cada caractere. A ordenação alfabética é super simples pois todas as letras seguem uma sequência sem qualquer outro tipo de caractere entre elas, por exemplo no antigo EBCDIC criado pela IBM pra utilizar nos cartões perfurados do IBM System/360 havia gaps entre as letras, aí ordenar utilizando apenas o valor do código de cada caractere geraria resultados estranhos.
 </p>
@@ -959,9 +965,9 @@ e no final do arquivo novamente o byte de Line Feed.
 </p>
 </div>
 </div>
-<div id="outline-container-org583ae1a" class="outline-2">
-<h2 id="org583ae1a"><a href="#org583ae1a">Unicode e encodings</a></h2>
-<div class="outline-text-2" id="text-org583ae1a">
+<div id="outline-container-org9d7679d" class="outline-2">
+<h2 id="org9d7679d"><a href="#org9d7679d">Unicode e encodings</a></h2>
+<div class="outline-text-2" id="text-org9d7679d">
 <p>
 O ASCII foi criado pra representar textos da língua inglesa, pra suportar outras línguas começou-se definindo novos mapeamentos exclusivos para cada país. Mesmo utilizando 7 bits, a grande maioria dos sistemas já armazenava os dados utilizando 8 bits, então a primeira coisa que foi feita foi criar extensões do código ASCII, o Windows definiu inicialmente o ANSI pra representar símbolos e caracteres acentuados de línguas europeias, pra isso utilizou os códigos de A0h até FFh e posteriormente extendeu esse padrão pra utilizar os códigos restantes de 80h até 9Fh ao que chamou de Windows-1252. Na Ásia surgiram mais extensões para representar ideógrafos das suas línguas.
 </p>
@@ -1006,9 +1012,9 @@ No Unicode esse byte é um código de controle, então ao abrir com UTF-8 vai ge
 </p>
 </div>
 </div>
-<div id="outline-container-orgb428d44" class="outline-2">
-<h2 id="orgb428d44"><a href="#orgb428d44">Imagens e vídeos</a></h2>
-<div class="outline-text-2" id="text-orgb428d44">
+<div id="outline-container-org465706f" class="outline-2">
+<h2 id="org465706f"><a href="#org465706f">Imagens e vídeos</a></h2>
+<div class="outline-text-2" id="text-org465706f">
 <p>
 Mas nem só de texto vive um computador, pra começar a falar de imagens e vídeos temos que dar um passo pra trás pra entender como as cores são representadas no computador. A ideia é basicamente a mesma do texto, números armazenados em bytes e interpretados de acordo com algumas regras. Nesse caso são 3 bytes, um pra cada cor do sistema RGB: Red, Green e Blue. Cada pixel na tela emite luz nessas cores primárias que misturadas permitem a criação de inúmeras outras cores, um byte pra cada cor significa que podemos definir 256 intensidades para cada cor, 256^3 é o número de cores que podem ser criadas com todas as combinações, ou 16.777.216 cores diferentes.  Por exemplo R=72, G=73 e B=33 produz esse amarelo. Isso significa que sua câmera de 10 MP gera 10 milhões de pixels, cada pixel tendo 3 bytes, temos 30 milhões de bytes ou 30 megabytes. Mas na prática o arquivo gerado é muito menor graças a algoritmos de compressão. Dois tipos muito comuns de imagens são JPEG e PNG. JPEG usa algoritmos de compressão lossy, esses algoritmos exploram a forma como o olho humano percebe imagens descartando informação que não afeta nossa percepção da qualidade da imagem, isso possibilita grandes reduções nos tamanhos dos arquivos. PNG por outro lado usa algoritmos de compressão lossless, esses algoritmos não jogam fora nenhum dado, apenas removem redundâncias, a desvantagem é que a redução no tamanho dos arquivos é muito menor, mas garante a manutenção da qualidade da imagem original.
 </p>
@@ -1022,9 +1028,9 @@ Com o conceito de imagens compreendido, vídeos vêm de graça, um vídeo consis
 </p>
 </div>
 </div>
-<div id="outline-container-org35f9202" class="outline-2">
-<h2 id="org35f9202"><a href="#org35f9202">Aprender a programar de verdade</a></h2>
-<div class="outline-text-2" id="text-org35f9202">
+<div id="outline-container-org25d304f" class="outline-2">
+<h2 id="org25d304f"><a href="#org25d304f">Aprender a programar de verdade</a></h2>
+<div class="outline-text-2" id="text-org25d304f">
 <p>
 Se você tava pensando que esse vídeo era só mais um sobre história da computação, você foi enganado com sucesso. Esse foi apenas o primeiro de uma série de vídeos pra te ensinar a programar. Eu poderia começar te ensinando programação com o clássico Hello World, você ia decorar algumas instruções, ver um programa de verdade fazendo alguma coisa, mas você não ia aprender a programar, no máximo ia aprender uma receita de bolo. Poderiamos continuar, de exemplo em exemplo, criando programas mais complexos, mas dificilmente você iria aprender a programar, você iria na melhor das hipóteses decorar um punhado de instruções em uma linguagem específica, usadas de formas específicas para resolver problemas específicos. Cada problema novo que te aparecer na frente e você vai estar lá completamente perdido. Para todo problema, vai pensar sempre de um jeito que se encaixe naquelas fórmulas prontas que você já viu.
 </p>

@@ -26,6 +26,13 @@
       if (saved === 'dark' || saved === 'light') theme = saved;
     } catch (error) {}
     document.documentElement.dataset.theme = theme;
+    // Christmas decoration: Dec 1 to Jan 6. ?natal=1 or ?natal=0 forces it for a preview.
+    var now = new Date(), forced = /[?&]natal=([01])/.exec(location.search);
+    var natal = forced ? forced[1] === '1' : now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
+    if (natal) {
+      document.documentElement.dataset.natal = '';
+      document.querySelector('link[rel=icon]').href = '/img/favicon-natal.png';
+    }
   })();
   </script>
   <link rel="stylesheet" href="/css/site.css">
@@ -38,9 +45,7 @@
   <header class="site-header">
 <div class="site-wrap header-inner">
 <a href="/" class="site-brand" aria-label="Vida em 8 Bits — início">
-<svg class="brand-character" viewBox="4 12 88 96" aria-hidden="true">
-<image href="/img/vida-em-8-bits.png" width="360" height="128"/>
-</svg>
+<span class="brand-character" aria-hidden="true"><img class="brand-sprite" src="/img/personagem.svg" width="38" height="34" alt=""><img class="brand-sprite-natal" src="/img/personagem-natal.svg" width="44" height="46" alt=""></span>
 <span class="brand-wordmark">Vida em <b>8 Bits</b>
 </span>
 </a>
@@ -56,6 +61,7 @@
   </span>
 </button>
 </div>
+<div class="garland" aria-hidden="true"><i></i><i></i><i></i></div>
 </header>
 
   <main id="content">
@@ -68,20 +74,20 @@
 <figure class="article-cover"><img src="/blog/aprendendo-a-programar-em-c-o-inicio/cover.png" alt="Capa do artigo Aprendendo a Programar em C - O início" fetchpriority="high"></figure>
     </div>
     <div class="article-grid site-wrap">
-<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#orgecce8d7"><span>01</span>Introdução</a><a href="#org06c99fd"><span>02</span>Hello World</a><a href="#org6de3b0c"><span>03</span>Variáveis, expressões, laços de iteração, comentários e aprendendo a fazer teste de mesa</a><a href="#org1a60cf0"><span>04</span>Entrada e Saída</a><a href="#org84ac899"><span>05</span>Funções</a><a href="#orgc18fcd0"><span>06</span>Passagem de parâmetros</a><a href="#org88fd1c8"><span>07</span>Escopos</a><a href="#orged92989"><span>08</span>Conclusão</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
+<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#org4168abe"><span>01</span>Introdução</a><a href="#orgaf9e61d"><span>02</span>Hello World</a><a href="#orgdb4587f"><span>03</span>Variáveis, expressões, laços de iteração, comentários e aprendendo a fazer teste de mesa</a><a href="#org94f1b2e"><span>04</span>Entrada e Saída</a><a href="#orgf1076cb"><span>05</span>Funções</a><a href="#org6fe7fdc"><span>06</span>Passagem de parâmetros</a><a href="#org4b61e45"><span>07</span>Escopos</a><a href="#org4075f67"><span>08</span>Conclusão</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
       <div class="article-prose">
 <figure class="article-video"><iframe src="https://www.youtube-nocookie.com/embed/rKxw8hGSBNI" title="Vídeo do artigo Aprendendo a Programar em C - O início" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>
-        <div id="outline-container-orgecce8d7" class="outline-2">
-<h2 id="orgecce8d7"><a href="#orgecce8d7">Introdução</a></h2>
-<div class="outline-text-2" id="text-orgecce8d7">
+        <div id="outline-container-org4168abe" class="outline-2">
+<h2 id="org4168abe"><a href="#org4168abe">Introdução</a></h2>
+<div class="outline-text-2" id="text-org4168abe">
 <p>
 Ponteiros, structs, alocação de memória, manipulação de bits - tudo muito assustador - mas é por estar tão perto do hardware que o C é uma das melhores linguagens pra se aprender a programar, sem abstrações que escondem conceitos fundamentais. Precisa de uma simples lista? Aloque memória para cada nodo, use ponteiros para encadear os nodos na memória do computador, armazene o ponteiro do primeiro nodo para conseguir iterar a lista. Mas chega de spoiler, bora pro vídeo.
 </p>
 </div>
 </div>
-<div id="outline-container-org06c99fd" class="outline-2">
-<h2 id="org06c99fd"><a href="#org06c99fd">Hello World</a></h2>
-<div class="outline-text-2" id="text-org06c99fd">
+<div id="outline-container-orgaf9e61d" class="outline-2">
+<h2 id="orgaf9e61d"><a href="#orgaf9e61d">Hello World</a></h2>
+<div class="outline-text-2" id="text-orgaf9e61d">
 <p>
 Não podemos começar de outro jeito senão criando o clássico hello world, um programa que simplesmente imprime <code>hello, world</code> na tela, começamos criando um arquivo <code>hello</code> com a extensão <code>.c</code>:
 </p>
@@ -148,9 +154,9 @@ Só falta explicar um detalhe do nosso hello world, o famigerado <code>;</code>.
 </p>
 </div>
 </div>
-<div id="outline-container-org6de3b0c" class="outline-2">
-<h2 id="org6de3b0c"><a href="#org6de3b0c">Variáveis, expressões, laços de iteração, comentários e aprendendo a fazer teste de mesa</a></h2>
-<div class="outline-text-2" id="text-org6de3b0c">
+<div id="outline-container-orgdb4587f" class="outline-2">
+<h2 id="orgdb4587f"><a href="#orgdb4587f">Variáveis, expressões, laços de iteração, comentários e aprendendo a fazer teste de mesa</a></h2>
+<div class="outline-text-2" id="text-orgdb4587f">
 <p>
 Agora vamos falar sobre variáveis e expressões aritméticas, esse programa realiza a conversão de decimal pra binário dos números 0 a 15. Nesse programa temos comentários, variáveis, expressões aritméticas e loops:
 </p>
@@ -355,9 +361,9 @@ Apenas uma linha não é muito preciso, o correto mesmo é apenas uma instruçã
 </div>
 </div>
 </div>
-<div id="outline-container-org1a60cf0" class="outline-2">
-<h2 id="org1a60cf0"><a href="#org1a60cf0">Entrada e Saída</a></h2>
-<div class="outline-text-2" id="text-org1a60cf0">
+<div id="outline-container-org94f1b2e" class="outline-2">
+<h2 id="org94f1b2e"><a href="#org94f1b2e">Entrada e Saída</a></h2>
+<div class="outline-text-2" id="text-org94f1b2e">
 <p>
 Precisamos aprender o mínimo sobre entrada e saída pra conseguir ler e escrever dados. A biblioteca padrão do C, conhecida como libc, modela dados de entrada e saída como streams de caracteres divididos em linhas. Várias funções pra lidar com IO são fornecidas, mas com apenas duas delas já conseguimos resolver muitos problemas: <code>getchar</code> e <code>putchar</code>. <code>getchar</code> lê o próximo caractere da entrada, <code>putchar(c)</code> imprime o caractere <code>c</code> passado como parâmetro. Com essas duas funções já é possível escrever um programa para copiar a entrada para a saída:
 </p>
@@ -543,9 +549,9 @@ Outro conceito que podemos introduzir a partir desse programa é o de constantes
 </div>
 </div>
 </div>
-<div id="outline-container-org84ac899" class="outline-2">
-<h2 id="org84ac899"><a href="#org84ac899">Funções</a></h2>
-<div class="outline-text-2" id="text-org84ac899">
+<div id="outline-container-orgf1076cb" class="outline-2">
+<h2 id="orgf1076cb"><a href="#orgf1076cb">Funções</a></h2>
+<div class="outline-text-2" id="text-orgf1076cb">
 <p>
 Já usamos várias funções, <code>printf</code>, <code>getchar</code>, <code>putchar</code>, e até mesmo criamos novas como no programa de conversão de decimal pra binário, mas falta entender como uma função é definida, o que é e o que não é permitido. Em C, a definição de função especifica o tipo do retorno, o nome, uma lista opcional de parâmetros, abertura e fechamento de chaves pra delimitar o corpo da função, e entre as chaves um conjunto de instruções:
 </p>
@@ -624,9 +630,9 @@ Qualquer tipo de retorno diferente de <code>void</code> requer uma declaração 
 </div>
 </div>
 </div>
-<div id="outline-container-orgc18fcd0" class="outline-2">
-<h2 id="orgc18fcd0"><a href="#orgc18fcd0">Passagem de parâmetros</a></h2>
-<div class="outline-text-2" id="text-orgc18fcd0">
+<div id="outline-container-org6fe7fdc" class="outline-2">
+<h2 id="org6fe7fdc"><a href="#org6fe7fdc">Passagem de parâmetros</a></h2>
+<div class="outline-text-2" id="text-org6fe7fdc">
 <p>
 Até aqui tenho usado os termos parâmetro e argumento pra me referir aos dados passados para funções, o motivo disso é poder diferenciar quando estamos falando da declaração da função e da chamada da função com valores específicos. Parâmetro é usado pra se referir ao que está na declaração da função, por exemplo, a função <code>maximo</code> especifica dois parâmetros, <code>x</code> e <code>y</code>, ambos do tipo <code>int</code>. Enquanto que argumento é usado pra se referir a uma chamada específica da função, exemplo, a chamada <code>maximo(70, 20)</code> passa os valores 70 e 20 como argumentos da função <code>maximo</code>.
 </p>
@@ -751,9 +757,9 @@ Agora já conseguimos criar funções para trabalhar com Strings, por exemplo, c
 </div>
 </div>
 </div>
-<div id="outline-container-org88fd1c8" class="outline-2">
-<h2 id="org88fd1c8"><a href="#org88fd1c8">Escopos</a></h2>
-<div class="outline-text-2" id="text-org88fd1c8">
+<div id="outline-container-org4b61e45" class="outline-2">
+<h2 id="org4b61e45"><a href="#org4b61e45">Escopos</a></h2>
+<div class="outline-text-2" id="text-org4b61e45">
 <p>
 Antes de concluir precisamos falar sobre escopos de variáveis. Variáveis vivem apenas no escopo em que foram definidas. Por exemplo, uma variável declarada no início da função é dita como uma variável local, pode ser referenciada em qualquer ponto daquela função, mas uma vez que a função termina, a variável não pode mais ser referenciada. Isso também significa que variáveis de mesmo nome em funções diferentes não possuem qualquer relação. Variáveis podem ser declaradas em escopos menores, por exemplo dentro de um <code>for</code>, nesse caso a variável só pode ser referenciada naquele <code>for</code> ou em qualquer estrutura aninhada dentro dele. Quando é necessário referenciar a variável após o término do for, a declaração tem que ser feita antes. Mas podemos também declarar variáveis globais que podem ser acessadas em qualquer parte do programa (acho que eu não devia estar ensinando isso).
 </p>
@@ -763,9 +769,9 @@ Se o programa consiste de apenas um arquivo, podemos declarar a variável e aces
 </p>
 </div>
 </div>
-<div id="outline-container-orged92989" class="outline-2">
-<h2 id="orged92989"><a href="#orged92989">Conclusão</a></h2>
-<div class="outline-text-2" id="text-orged92989">
+<div id="outline-container-org4075f67" class="outline-2">
+<h2 id="org4075f67"><a href="#org4075f67">Conclusão</a></h2>
+<div class="outline-text-2" id="text-org4075f67">
 <p>
 Pra esse vídeo eu segui a abordagem de Brian Kernighan e Dennis Ritchie no livro <i>The C Programming Language</i>, em que fazem uma exposição da linguagem no primeiro capítulo e se aprofundam nos conceitos no restante do livro. Eu gostei bastante desta abordagem porque permite explicar cada conceito sem se preocupar em explicar um detalhezinho de sintaxe que ainda não tenha sido introduzido. Essa foi a minha introdução à linguagem C, nos próximos vídeos vou explicar em detalhes cada conceito da linguagem: tipos, operadores, expressões, estruturas de controle, funções, ponteiros, arrays e structs. Se gostou do vídeo, deixa seu like e seu hype, se inscreve no canal pra não perder os próximos vídeos, ativa o sino das notificações, e se tiver sugestões de assuntos, deixa aí nos comentários. Valeeu!
 </p>
