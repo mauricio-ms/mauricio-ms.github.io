@@ -26,6 +26,13 @@
       if (saved === 'dark' || saved === 'light') theme = saved;
     } catch (error) {}
     document.documentElement.dataset.theme = theme;
+    // Christmas decoration: Dec 1 to Jan 6. ?natal=1 or ?natal=0 forces it for a preview.
+    var now = new Date(), forced = /[?&]natal=([01])/.exec(location.search);
+    var natal = forced ? forced[1] === '1' : now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
+    if (natal) {
+      document.documentElement.dataset.natal = '';
+      document.querySelector('link[rel=icon]').href = '/img/favicon-natal.png';
+    }
   })();
   </script>
   <link rel="stylesheet" href="/css/site.css">
@@ -38,9 +45,7 @@
   <header class="site-header">
 <div class="site-wrap header-inner">
 <a href="/" class="site-brand" aria-label="Vida em 8 Bits — início">
-<svg class="brand-character" viewBox="4 12 88 96" aria-hidden="true">
-<image href="/img/vida-em-8-bits.png" width="360" height="128"/>
-</svg>
+<span class="brand-character" aria-hidden="true"><img class="brand-sprite" src="/img/personagem.svg" width="38" height="34" alt=""><img class="brand-sprite-natal" src="/img/personagem-natal.svg" width="44" height="46" alt=""></span>
 <span class="brand-wordmark">Vida em <b>8 Bits</b>
 </span>
 </a>
@@ -56,6 +61,7 @@
   </span>
 </button>
 </div>
+<div class="garland" aria-hidden="true"><i></i><i></i><i></i></div>
 </header>
 
   <main id="content">
@@ -68,12 +74,12 @@
 
     </div>
     <div class="article-grid site-wrap">
-<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#orge2edeed"><span>01</span>Abertura</a><a href="#org7940d1d"><span>02</span>O que a criptografia faz - e como começou</a><a href="#org7b7b129"><span>03</span>A base matemática moderna</a><a href="#org1447213"><span>04</span>Os principais esquemas usados hoje</a><a href="#orgaad3820"><span>05</span>Criptografia simétrica: AES</a><a href="#org70b1ab5"><span>06</span>Troca de chaves: Diffie-Hellman</a><a href="#orge20828e"><span>07</span>Chave pública e assinaturas: RSA e Curvas Elípticas</a><a href="#orga5a1f01"><span>08</span>Onde o pós-quântico entra - e por que a NSA cobra isso agora</a><a href="#org2422b33"><span>09</span>Fontes e referências</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
+<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#org337c317"><span>01</span>Abertura</a><a href="#orgfec5776"><span>02</span>O que a criptografia faz - e como começou</a><a href="#org63cd4df"><span>03</span>A base matemática moderna</a><a href="#org9d800ee"><span>04</span>Os principais esquemas usados hoje</a><a href="#org0f972cf"><span>05</span>Criptografia simétrica: AES</a><a href="#org03ab582"><span>06</span>Troca de chaves: Diffie-Hellman</a><a href="#org78d3044"><span>07</span>Chave pública e assinaturas: RSA e Curvas Elípticas</a><a href="#org7b91b5b"><span>08</span>Onde o pós-quântico entra - e por que a NSA cobra isso agora</a><a href="#org364caa0"><span>09</span>Fontes e referências</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
       <div class="article-prose">
 <figure class="article-video"><iframe src="https://www.youtube-nocookie.com/embed/MyCjy8hJKo0" title="Vídeo do artigo A NSA mandou trocar a criptografia: o que aconteceu e onde entra o pós-quântico" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>
-        <div id="outline-container-orge2edeed" class="outline-2">
-<h2 id="orge2edeed"><a href="#orge2edeed">Abertura</a></h2>
-<div class="outline-text-2" id="text-orge2edeed">
+        <div id="outline-container-org337c317" class="outline-2">
+<h2 id="org337c317"><a href="#org337c317">Abertura</a></h2>
+<div class="outline-text-2" id="text-org337c317">
 <p>
 A NSA mandou os sistemas de segurança nacional dos Estados Unidos acelerarem a migração pra criptografia pós-quântica - <b>imediatamente</b>. No mesmo dia, OpenAI, Anthropic, Google, Microsoft, Apple, Amazon, Cloudflare e Oracle assinaram uma nota conjunta apoiando o alerta.
 </p>
@@ -91,9 +97,9 @@ Hoje é 6 de dezembro de 2026, e você está assistindo ao <b>Boletim Bit por Bi
 </p>
 </div>
 </div>
-<div id="outline-container-org7940d1d" class="outline-2">
-<h2 id="org7940d1d"><a href="#org7940d1d">O que a criptografia faz - e como começou</a></h2>
-<div class="outline-text-2" id="text-org7940d1d">
+<div id="outline-container-orgfec5776" class="outline-2">
+<h2 id="orgfec5776"><a href="#orgfec5776">O que a criptografia faz - e como começou</a></h2>
+<div class="outline-text-2" id="text-orgfec5776">
 <p>
 Criptografia garante <b>confidencialidade</b>. Ela transforma dados legíveis num bloco inútil pra quem interceptar a mensagem. Só quem tem a <b>chave</b> consegue reverter.
 </p>
@@ -142,9 +148,9 @@ Todos esses esquemas tinham o mesmo gargalo: a mesma chave tranca e destranca. O
 </p>
 </div>
 </div>
-<div id="outline-container-org7b7b129" class="outline-2">
-<h2 id="org7b7b129"><a href="#org7b7b129">A base matemática moderna</a></h2>
-<div class="outline-text-2" id="text-org7b7b129">
+<div id="outline-container-org63cd4df" class="outline-2">
+<h2 id="org63cd4df"><a href="#org63cd4df">A base matemática moderna</a></h2>
+<div class="outline-text-2" id="text-org63cd4df">
 <p>
 A criptografia moderna não é inquebrável em teoria. A segurança dela está em tornar a quebra impossível em <b>tempo razoável</b>, apoiada em problemas matemáticos difíceis de inverter - as chamadas <b>funções de mão única</b>. Multiplicar dois primos gigantes leva milissegundos; pegar só o resultado e achar os primos originais pode levar mais tempo que a idade do universo.
 </p>
@@ -158,16 +164,16 @@ Existe ainda a diferença entre segurança <b>comprovável</b> e <b>provável</b
 </p>
 </div>
 </div>
-<div id="outline-container-org1447213" class="outline-2">
-<h2 id="org1447213"><a href="#org1447213">Os principais esquemas usados hoje</a></h2>
-<div class="outline-text-2" id="text-org1447213">
+<div id="outline-container-org9d800ee" class="outline-2">
+<h2 id="org9d800ee"><a href="#org9d800ee">Os principais esquemas usados hoje</a></h2>
+<div class="outline-text-2" id="text-org9d800ee">
 <p>
 A criptografia moderna se divide em tipos de algoritmos, porque cada um <b>resolve um problema diferente</b>.
 </p>
 </div>
-<div id="outline-container-orgaad3820" class="outline-3">
-<h3 id="orgaad3820"><a href="#orgaad3820">Criptografia simétrica: AES</a></h3>
-<div class="outline-text-3" id="text-orgaad3820">
+<div id="outline-container-org0f972cf" class="outline-3">
+<h3 id="org0f972cf"><a href="#org0f972cf">Criptografia simétrica: AES</a></h3>
+<div class="outline-text-3" id="text-org0f972cf">
 <p>
 A <b>criptografia simétrica</b> usa uma chave única pra cifrar e decifrar. Ela protege <b>grandes volumes de dados</b> com velocidade: disco do computador, Wi-Fi, backups na nuvem e todo o tráfego <code>HTTPS</code> depois que a conexão abre.
 </p>
@@ -177,9 +183,9 @@ O padrão hoje é o <b>AES</b>, acelerado direto em instruções das CPUs modern
 </p>
 </div>
 </div>
-<div id="outline-container-org70b1ab5" class="outline-3">
-<h3 id="org70b1ab5"><a href="#org70b1ab5">Troca de chaves: Diffie-Hellman</a></h3>
-<div class="outline-text-3" id="text-org70b1ab5">
+<div id="outline-container-org03ab582" class="outline-3">
+<h3 id="org03ab582"><a href="#org03ab582">Troca de chaves: Diffie-Hellman</a></h3>
+<div class="outline-text-3" id="text-org03ab582">
 <p>
 O <code>AES</code> cifra dados em alta velocidade, mas exige que os dois lados já tenham a mesma chave. Pra resolver como combinar essa chave numa rede que qualquer um pode vigiar, entra a <b>troca de chaves</b> - o protocolo <b>Diffie-Hellman</b>. Ele roda na abertura de conexões <code>HTTPS</code>, <code>SSH</code>, <code>VPNs</code> e aplicativos de mensagem como WhatsApp e Signal.
 </p>
@@ -220,9 +226,9 @@ Esse protocolo foi publicado em 1976 em Stanford por Whitfield Diffie e Martin H
 </p>
 </div>
 </div>
-<div id="outline-container-orge20828e" class="outline-3">
-<h3 id="orge20828e"><a href="#orge20828e">Chave pública e assinaturas: RSA e Curvas Elípticas</a></h3>
-<div class="outline-text-3" id="text-orge20828e">
+<div id="outline-container-org78d3044" class="outline-3">
+<h3 id="org78d3044"><a href="#org78d3044">Chave pública e assinaturas: RSA e Curvas Elípticas</a></h3>
+<div class="outline-text-3" id="text-org78d3044">
 <p>
 O terceiro pilar é a <b>criptografia assimétrica</b>, ou de chave pública. Ela permite que qualquer um cifre dados que só você abre e prova identidade com <b>assinaturas digitais</b>. Você gera um par ligado pela matemática: uma <b>chave pública</b>, visível pra todos, e uma <b>chave privada</b>, que nunca sai da sua máquina. Isso valida certificados <code>TLS</code>, atualizações de sistema, firmwares e criptomoedas.
 </p>
@@ -237,9 +243,9 @@ Pra manter a proteção com chaves curtas, veio a criptografia de <b>Curvas Elí
 </div>
 </div>
 </div>
-<div id="outline-container-orga5a1f01" class="outline-2">
-<h2 id="orga5a1f01"><a href="#orga5a1f01">Onde o pós-quântico entra - e por que a NSA cobra isso agora</a></h2>
-<div class="outline-text-2" id="text-orga5a1f01">
+<div id="outline-container-org7b91b5b" class="outline-2">
+<h2 id="org7b91b5b"><a href="#org7b91b5b">Onde o pós-quântico entra - e por que a NSA cobra isso agora</a></h2>
+<div class="outline-text-2" id="text-org7b91b5b">
 <p>
 É nessa camada que a <b>criptografia pós-quântica</b> entra. A criptografia simétrica resiste bem: o algoritmo quântico de Lov Grover, de 1996, só corta a força pela metade, então o <code>AES-256</code> segue seguro. O temor dos computadores quânticos vem principalmente do algoritmo descoberto por Peter Shor em 1995. Dado que exista um computador quântico grande e estável, ele resolve rapidamente uma classe de problemas ligados a <b>funções periódicas</b>. Essa classe abarca toda a criptografia de chave pública e troca de chaves usada hoje: <code>RSA</code>, <code>Diffie-Hellman</code> e <b>Curvas Elípticas</b>.
 </p>
@@ -272,9 +278,9 @@ Esse é um formato novo aqui no canal: vídeos mais curtos e diretos sobre o que
 </p>
 </div>
 </div>
-<div id="outline-container-org2422b33" class="outline-2">
-<h2 id="org2422b33"><a href="#org2422b33">Fontes e referências</a></h2>
-<div class="outline-text-2" id="text-org2422b33">
+<div id="outline-container-org364caa0" class="outline-2">
+<h2 id="org364caa0"><a href="#org364caa0">Fontes e referências</a></h2>
+<div class="outline-text-2" id="text-org364caa0">
 <p>
 Notícias e comunicados (dez/2026):
 </p>

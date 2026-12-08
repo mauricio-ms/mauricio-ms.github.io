@@ -26,6 +26,13 @@
       if (saved === 'dark' || saved === 'light') theme = saved;
     } catch (error) {}
     document.documentElement.dataset.theme = theme;
+    // Christmas decoration: Dec 1 to Jan 6. ?natal=1 or ?natal=0 forces it for a preview.
+    var now = new Date(), forced = /[?&]natal=([01])/.exec(location.search);
+    var natal = forced ? forced[1] === '1' : now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
+    if (natal) {
+      document.documentElement.dataset.natal = '';
+      document.querySelector('link[rel=icon]').href = '/img/favicon-natal.png';
+    }
   })();
   </script>
   <link rel="stylesheet" href="/css/site.css">
@@ -38,9 +45,7 @@
   <header class="site-header">
 <div class="site-wrap header-inner">
 <a href="/" class="site-brand" aria-label="Vida em 8 Bits — início">
-<svg class="brand-character" viewBox="4 12 88 96" aria-hidden="true">
-<image href="/img/vida-em-8-bits.png" width="360" height="128"/>
-</svg>
+<span class="brand-character" aria-hidden="true"><img class="brand-sprite" src="/img/personagem.svg" width="38" height="34" alt=""><img class="brand-sprite-natal" src="/img/personagem-natal.svg" width="44" height="46" alt=""></span>
 <span class="brand-wordmark">Vida em <b>8 Bits</b>
 </span>
 </a>
@@ -56,6 +61,7 @@
   </span>
 </button>
 </div>
+<div class="garland" aria-hidden="true"><i></i><i></i><i></i></div>
 </header>
 
   <main id="content">
@@ -68,7 +74,7 @@
 <figure class="article-cover"><img src="/blog/como-o-bitcoin-funciona/cover.png" alt="Capa do artigo Como o Bitcoin funciona?" fetchpriority="high"></figure>
     </div>
     <div class="article-grid site-wrap">
-<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#org3cac269"><span>01</span>Segurança da Rede</a><a href="#org82a538d"><span>02</span>Consenso da Rede</a><a href="#orgfd19c5c"><span>03</span>Participando da rede</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
+<aside class="contents"><p>NESTE ARTIGO</p><nav aria-label="Índice do artigo"><a href="#org4725ebc"><span>01</span>Segurança da Rede</a><a href="#org1114e81"><span>02</span>Consenso da Rede</a><a href="#orgb5310f5"><span>03</span>Participando da rede</a></nav><span class="contents-rule"></span><a href="#top" class="contents-top">Voltar ao topo ↑</a></aside>
       <div class="article-prose">
 
         <p>
@@ -80,7 +86,7 @@ O Bitcoin é o protocolo de um sistema distribuído P2P (<i>peer-to-peer</i>) co
 </p>
 
 
-<div id="org8ac91ab" class="figure">
+<div id="org5f25084" class="figure">
 <p><img src="pk-sk-btc.png" alt="Assinatura digital" />
 </p>
 <p><span class="figure-number">Figura 1: </span>Assinatura digital</p>
@@ -89,9 +95,9 @@ O Bitcoin é o protocolo de um sistema distribuído P2P (<i>peer-to-peer</i>) co
 <p>
 Este processo remove a necessidade de bancos como entidades de custódia no Bitcoin, todos os bitcoins são protegidos pela rede. Logo, por meio da auto-custódia de suas chaves você se transforma no seu próprio banco. Mas como nos ensinou Tio Ben - Com grandes poderes vêm grandes responsabilidades. As chaves podem ser armazenadas de inúmeras maneiras: na sua cabeça via memorização, em um pedaço de papel ou em uma placa metálica, ou em dispositivos projetados para esse fim conhecidos como <i>Hard-Wallets</i>. Dependendo do capital que planeja proteger, uma única chave pode ser arriscado, caso seja roubada, adeus para seus fundos. Para resolver este problema existe a possibilidade de criar suas transações com endereços multisig que requerem assinaturas de múltiplas chaves para destravar os bitcoins contidos nas transações.
 </p>
-<div id="outline-container-org3cac269" class="outline-2">
-<h2 id="org3cac269"><a href="#org3cac269">Segurança da Rede</a></h2>
-<div class="outline-text-2" id="text-org3cac269">
+<div id="outline-container-org4725ebc" class="outline-2">
+<h2 id="org4725ebc"><a href="#org4725ebc">Segurança da Rede</a></h2>
+<div class="outline-text-2" id="text-org4725ebc">
 <p>
 Mas você pode estar se perguntando, como é que a rede garante a segurança de todas as transações. Isso é trabalho de todos os nodos da rede. Cada nodo recebe todas as transações enviadas através da rede e verifica uma por uma. Esta verificação deve garantir que a assinatura realizada por quem transmitiu a transação para a rede é válida, ou seja, quem assinou a transação é o dono da chave privada relacionada com a chave pública presente na transação. Uma transação têm vários campos, mas para o entendimento do processo de verificação, basta considerarmos o seguinte:
 </p>
@@ -111,15 +117,15 @@ Agora espero que tenho ficado claro o motivo pelo qual se diz que a natureza des
 </p>
 </div>
 </div>
-<div id="outline-container-org82a538d" class="outline-2">
-<h2 id="org82a538d"><a href="#org82a538d">Consenso da Rede</a></h2>
-<div class="outline-text-2" id="text-org82a538d">
+<div id="outline-container-org1114e81" class="outline-2">
+<h2 id="org1114e81"><a href="#org1114e81">Consenso da Rede</a></h2>
+<div class="outline-text-2" id="text-org1114e81">
 <p>
 Com transações sendo transmitidas de nodo para nodo sem qualquer ordem, como é que a rede chega a um consenso para que todos os nodos concordem com as mesmas transações válidas na mesma ordem? Este foi o maior problema que Satoshi Nakamoto resolveu, e o fez por meio do algoritmo de <i>proof-of-work</i> (prova de trabalho). Quando uma transação é transmitida para a rede, ela é validada, mas ainda não faz parte do livro-razão do Bitcoin, mais conhecido como <i>blockchain</i> - este nome se dá pois a estrutura de dados utilizada para armazenar as transações é uma lista encadeada de blocos. Para a inclusão de um novo bloco na <i>blockchain</i> é necessário uma prova de trabalho que confirme que recursos computacionais foram investidos para a validação de todas as transações presentes naquele bloco. O algoritmo <i>proof-of-work</i> consiste na descoberta de um número que aplicado à uma função de hash juntamente com os dados de todas as transações selecionadas para fazerem parte do bloco, gere como resultado uma saída que satisfaça a dificuldade da rede. Ao conseguir este número o bloco pode ser retransmitido para a rede, todos os nodos irão validar a prova de trabalho, e uma vez confirmada, irão incluir aquele bloco em suas <i>blockchains</i>, tornando assim possível o consenso entre todos os nodos da rede. A função hash aplicada não é qualquer função, é uma função de hash criptográfica, o <code>SHA256</code>, isso significa que não existe maneira de acelerar o processo de descoberta do valor sendo buscado, a única maneira é aplicar a função a todos os valores possíveis. A seguir está ilustrado um exemplo da descoberta do número para a validação de um bloco:
 </p>
 
 
-<div id="orgbdde534" class="figure">
+<div id="orgdd8c537" class="figure">
 <p><img src="proof-of-work.png" alt="Proof-of-work" />
 </p>
 <p><span class="figure-number">Figura 2: </span>Proof-of-work</p>
@@ -134,7 +140,7 @@ Assim como transações são válidas apenas se contiverem assinaturas válidas,
 </p>
 
 
-<div id="orgc36c9bb" class="figure">
+<div id="org6dd29db" class="figure">
 <p><img src="blockchain.png" alt="Blockchain" />
 </p>
 <p><span class="figure-number">Figura 3: </span>Blockchain</p>
@@ -149,7 +155,7 @@ Para recompensar o criador do bloco por todo o trabalho realizado, o protocolo p
 </p>
 
 
-<div id="org02b5420" class="figure">
+<div id="orgd04ad24" class="figure">
 <p><img src="mining.png" alt="Mineração" />
 </p>
 <p><span class="figure-number">Figura 4: </span>Mineração</p>
@@ -164,9 +170,9 @@ Quando algum minerador resolve a prova de trabalho, ele retransmite o bloco para
 </p>
 </div>
 </div>
-<div id="outline-container-orgfd19c5c" class="outline-2">
-<h2 id="orgfd19c5c"><a href="#orgfd19c5c">Participando da rede</a></h2>
-<div class="outline-text-2" id="text-orgfd19c5c">
+<div id="outline-container-orgb5310f5" class="outline-2">
+<h2 id="orgb5310f5"><a href="#orgb5310f5">Participando da rede</a></h2>
+<div class="outline-text-2" id="text-orgb5310f5">
 <p>
 O ponto mais importante é definir quem você quer ser na rede, alguém que delega a responsabilidade da custódia das suas chaves para outras entidades, alguém que delega a responsabilidade da validação das transações para outros nodos, ou um verdadeiro soberano dos seus bitcoins. Estas três opções podem ser acessadas das seguintes maneiras:
 </p>
